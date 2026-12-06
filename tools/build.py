@@ -30,7 +30,6 @@ DONOR_WEIGHT = {"Regular": 450, "Italic": 450}
 CASKS = {"LimenMono": ("font-limen-mono", "Limen Mono"), "LimenMonoTerm": ("font-limen-mono-term", "Limen Mono Term")}
 ZIPS = ["LimenMono", "LimenMonoTerm", "LimenMonoNL"]  # each holds its family in both widths
 sys.path.insert(0, str(ROOT / "tools"))
-import transplant  # noqa: E402
 
 
 def split_style(file_stem):
@@ -63,6 +62,8 @@ def zip_fonts(folder, prefix):
 
 def render_cask(template, token, name, zip_path, version):
     """Fill the cask template from the zip itself: its real sha256 and its font files."""
+    import transplant
+
     with zipfile.ZipFile(zip_path) as z:
         fonts = sorted(n for n in z.namelist() if n.endswith(".ttf"))
     return string.Template(template).substitute(
@@ -119,6 +120,7 @@ def jetbrains(work):
 def transplant_all(work, ligatures):
     """Write every final font into work/fonts as <PostScript name>.ttf: the transplanted
     Limen Mono and Limen Mono Term, and Limen Mono NL renamed (SemiCondensed -&gt; "... Condensed")."""
+    import transplant
     from fontTools.ttLib import TTFont
 
     jb, out = jetbrains(work), work / "fonts"
