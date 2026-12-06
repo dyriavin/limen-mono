@@ -1,7 +1,8 @@
-"""Unit tests for tools/build.py: style names, donor mapping, cask rendering, weight instancing.
+"""Unit tests for tools/build.py and the naming in tools/transplant.py: style names, donor mapping,
+font names and style bits, zip contents, cask rendering, weight instancing.
 
 No Docker and no built fonts needed; the instancing test skips without JetBrains Mono's variable font
-(set SIGNAL_JB_VARIABLE to its JetBrainsMono[wght].ttf).
+(set LIMEN_JB_VARIABLE to its JetBrainsMono[wght].ttf).
 """
 import hashlib
 import os
@@ -14,67 +15,124 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
+import transplant  # noqa: E402
 
-VARIABLE = os.environ.get("SIGNAL_JB_VARIABLE")
+VARIABLE = os.environ.get("LIMEN_JB_VARIABLE")
 
 
 class StyleTests(unittest.TestCase):
     def test_split_style(self):
         cases = {
-            "SignalMonoNL-Regular": ("", "Regular"),
-            "SignalMonoNL-Italic": ("", "Italic"),
-            "SignalMonoNL-Bold": ("", "Bold"),
-            "SignalMonoNL-SemiCondensed": ("SemiCondensed", ""),
-            "SignalMonoNL-SemiCondensedItalic": ("SemiCondensed", "Italic"),
-            "SignalMonoTermNL-SemiCondensedBoldItalic": ("SemiCondensed", "BoldItalic"),
-            "SignalMonoNL-ExtraLightItalic": ("", "ExtraLightItalic"),
+            "LimenMonoNL-Regular": ("", "Regular"),
+            "LimenMonoNL-Italic": ("", "Italic"),
+            "LimenMonoNL-Bold": ("", "Bold"),
+            "LimenMonoNL-SemiCondensed": ("SemiCondensed", ""),
+            "LimenMonoNL-SemiCondensedItalic": ("SemiCondensed", "Italic"),
+            "LimenMonoTermNL-SemiCondensedBoldItalic": ("SemiCondensed", "BoldItalic"),
+            "LimenMonoNL-ExtraLightItalic": ("", "ExtraLightItalic"),
         }
         for stem, expected in cases.items():
             self.assertEqual(build.split_style(stem), expected, stem)
 
     def test_donor_name(self):
         cases = {
-            "SignalMonoNL-Regular": "JetBrainsMono-Regular.ttf",
-            "SignalMonoNL-SemiCondensed": "JetBrainsMono-Regular.ttf",
-            "SignalMonoNL-Italic": "JetBrainsMono-Italic.ttf",
-            "SignalMonoNL-SemiCondensedItalic": "JetBrainsMono-Italic.ttf",
-            "SignalMonoNL-SemiCondensedBold": "JetBrainsMono-Bold.ttf",
-            "SignalMonoTermNL-SemiCondensedExtraBoldItalic": "JetBrainsMono-ExtraBoldItalic.ttf",
+            "LimenMonoNL-Regular": "JetBrainsMono-Regular.ttf",
+            "LimenMonoNL-SemiCondensed": "JetBrainsMono-Regular.ttf",
+            "LimenMonoNL-Italic": "JetBrainsMono-Italic.ttf",
+            "LimenMonoNL-SemiCondensedItalic": "JetBrainsMono-Italic.ttf",
+            "LimenMonoNL-SemiCondensedBold": "JetBrainsMono-Bold.ttf",
+            "LimenMonoTermNL-SemiCondensedExtraBoldItalic": "JetBrainsMono-ExtraBoldItalic.ttf",
         }
         for stem, expected in cases.items():
             self.assertEqual(build.donor_name(stem), expected, stem)
 
 
+class NameTests(unittest.TestCase):
+    def test_ribbi_styles_share_one_family(self):
+        cases = {
+            (400, False): ("Regular", 0x40, 0, "LimenMonoTermCond-Regular"),
+            (400, True): ("Italic", 0x01, 2, "LimenMonoTermCond-Italic"),
+            (700, False): ("Bold", 0x20, 1, "LimenMonoTermCond-Bold"),
+            (700, True): ("Bold Italic", 0x21, 3, "LimenMonoTermCond-BoldItalic"),
+        }
+        for (weight, italic), (style, fs, mac, ps) in cases.items():
+            names, fs_selection, mac_style = transplant.style_names("Limen Mono Term", weight, italic, 4)
+            self.assertEqual((names[1], names[2], names[6]), ("Limen Mono Term Cond", style, ps))
+            self.assertEqual((fs_selection, mac_style), (fs, mac))
+            self.assertNotIn(16, names)
+
+    def test_other_weights_get_a_legacy_family_and_typographic_names(self):
+        names, fs_selection, mac_style = transplant.style_names("Limen Mono", 200, True, 5)
+        self.assertEqual(names, {
+            1: "Limen Mono ExtraLight", 2: "Italic", 4: "Limen Mono ExtraLight Italic",
+            6: "LimenMono-ExtraLightItalic", 16: "Limen Mono", 17: "ExtraLight Italic",
+        })
+        self.assertEqual((fs_selection, mac_style), (0x01, 2))
+        names, fs_selection, _ = transplant.style_names("Limen Mono NL", 600, False, 4)
+        self.assertEqual((names[1], names[2], names[6], names[16], names[17]),
+                         ("Limen Mono NL Cond SemiBold", "Regular", "LimenMonoNLCond-SemiBold",
+                          "Limen Mono NL Cond", "SemiBold"))
+        self.assertEqual(fs_selection, 0x40)
+
+    def test_nl_description_has_no_ligatures(self):
+        from fontTools.fontBuilder import FontBuilder
+
+        fb = FontBuilder(1000)
+        fb.setupGlyphOrder([".notdef"])
+        fb.setupNameTable({})
+        fb.setupHorizontalMetrics({".notdef": (600, 0)})
+        fb.setupCharacterMap({})
+        fb.setupOS2(usWeightClass=400, usWidthClass=5)
+        fb.setupHead()
+        for family, ligatures in (("Limen Mono NL", False), ("Limen Mono", True)):
+            transplant.set_names(fb.font, family)
+            self.assertEqual("JetBrains" in fb.font["name"].getDebugName(10), ligatures, family)
+
+    def test_every_legacy_family_fits_31_chars(self):
+        longest = max((transplant.style_names(f, w, i, wd)[0][1] for f in ("Limen Mono", "Limen Mono Term", "Limen Mono NL")
+                       for w in transplant.WEIGHTS for i in (False, True) for wd in (4, 5)), key=len)
+        self.assertEqual(longest, "Limen Mono Term Cond ExtraLight")
+        self.assertLessEqual(len(longest), 31)
+
+    def test_zip_takes_the_family_and_its_condensed_twin_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for n in ("LimenMono-Bold", "LimenMonoCond-Bold", "LimenMonoTerm-Bold", "LimenMonoTermCond-Bold"):
+                (Path(tmp) / f"{n}.ttf").write_bytes(b"")
+            got = [p.stem for p in build.zip_fonts(Path(tmp), "LimenMono")]
+        self.assertEqual(got, ["LimenMono-Bold", "LimenMonoCond-Bold"])
+
+
 class CaskTests(unittest.TestCase):
     def test_render_cask(self):
         with tempfile.TemporaryDirectory() as tmp:
-            zip_path = Path(tmp) / "SignalMono-1.2.3.zip"
+            zip_path = Path(tmp) / "LimenMono-1.2.3.zip"
             with zipfile.ZipFile(zip_path, "w") as z:
                 z.writestr("LICENSE", "x")
-                z.writestr("SignalMono-Italic.ttf", "b")
-                z.writestr("SignalMono-Bold.ttf", "a")
+                z.writestr("LimenMono-Italic.ttf", "b")
+                z.writestr("LimenMono-Bold.ttf", "a")
             template = (ROOT / "packaging" / "homebrew" / "cask.rb.in").read_text()
-            text = build.render_cask(template, "font-signal-mono", "Signal Mono", zip_path, "1.2.3")
-        self.assertIn('cask "font-signal-mono" do', text)
+            text = build.render_cask(template, "font-limen-mono", "Limen Mono", zip_path, "1.2.3")
+        self.assertIn('cask "font-limen-mono" do', text)
         self.assertIn('version "1.2.3"', text)
-        self.assertIn("/v#{version}/SignalMono-#{version}.zip", text)
-        self.assertIn('  font "SignalMono-Bold.ttf"\n  font "SignalMono-Italic.ttf"\nend', text)
+        self.assertIn(f'homepage "https://github.com/{transplant.REPO}"', text)
+        self.assertIn("/v#{version}/LimenMono-#{version}.zip", text)
+        self.assertIn('  font "LimenMono-Bold.ttf"\n  font "LimenMono-Italic.ttf"\nend', text)
         self.assertNotIn("LICENSE", text)
         self.assertNotIn("$", text)
 
     def test_sha256_is_of_the_zip(self):
         with tempfile.TemporaryDirectory() as tmp:
-            zip_path = Path(tmp) / "SignalMonoTerm-0.1.0.zip"
+            zip_path = Path(tmp) / "LimenMonoTerm-0.1.0.zip"
             with zipfile.ZipFile(zip_path, "w") as z:
-                z.writestr("SignalMonoTerm-Regular.ttf", "a")
+                z.writestr("LimenMonoTerm-Regular.ttf", "a")
             digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
             template = (ROOT / "packaging" / "homebrew" / "cask.rb.in").read_text()
-            text = build.render_cask(template, "font-signal-mono-term", "Signal Mono Term", zip_path, "0.1.0")
+            text = build.render_cask(template, "font-limen-mono-term", "Limen Mono Term", zip_path, "0.1.0")
         self.assertIn(f'sha256 "{digest}"', text)
-        self.assertIn("SignalMonoTerm-#{version}.zip", text)
+        self.assertIn("LimenMonoTerm-#{version}.zip", text)
 
 
-@unittest.skipUnless(VARIABLE and Path(VARIABLE).exists(), "SIGNAL_JB_VARIABLE not set")
+@unittest.skipUnless(VARIABLE and Path(VARIABLE).exists(), "LIMEN_JB_VARIABLE not set")
 class InstanceTests(unittest.TestCase):
     def test_instance_at_450(self):
         from fontTools.ttLib import TTFont

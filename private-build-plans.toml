@@ -1,21 +1,21 @@
-# Signal Mono build plans. Iosevka compiles these; tools/transplant.py then adds
+# Limen Mono build plans. Iosevka compiles these; tools/transplant.py then adds
 # JetBrains Mono's ligatures, so both plans switch Iosevka's own ligatures off.
-#   SignalMonoNL      normal spacing  -> "Signal Mono" (after transplant) and "Signal Mono NL" (as built)
-#   SignalMonoTermNL  term spacing    -> "Signal Mono Term" (after transplant)
+#   LimenMonoNL      normal spacing  -> "Limen Mono" (after transplant) and "Limen Mono NL" (as built)
+#   LimenMonoTermNL  term spacing    -> "Limen Mono Term" (after transplant)
 # Eight weights, the ones JetBrains Mono also has, so every ligature has a matching donor.
 # Two widths: Normal (600) and SemiCondensed (540, the "condensed" cut).
 # Regular is drawn at weight 450 (named Regular, usWeightClass 400); tools/build.py
 # instances JetBrains Mono at 450 for its donor.
 
-[buildPlans.SignalMonoNL]
-family = "Signal Mono NL"
+[buildPlans.LimenMonoNL]
+family = "Limen Mono NL"
 spacing = "normal"
 serifs = "sans"
 noCvSs = true
 noLigation = true
 exportGlyphNames = true
 
-[buildPlans.SignalMonoNL.variants.design]
+[buildPlans.LimenMonoNL.variants.design]
 one = "no-base"
 two = "straight-neck-serifless"
 three = "flat-top-serifless"
@@ -113,42 +113,42 @@ lig-single-arrow-bar = "without-notch"
 # WEIGHTS: 100-800, the JetBrains Mono axis (Regular drawn at 450)
 # ============================================================
 
-[buildPlans.SignalMonoNL.weights.Thin]
+[buildPlans.LimenMonoNL.weights.Thin]
 shape = 100
 menu = 100
 css = 100
 
-[buildPlans.SignalMonoNL.weights.ExtraLight]
+[buildPlans.LimenMonoNL.weights.ExtraLight]
 shape = 200
 menu = 200
 css = 200
 
-[buildPlans.SignalMonoNL.weights.Light]
+[buildPlans.LimenMonoNL.weights.Light]
 shape = 300
 menu = 300
 css = 300
 
-[buildPlans.SignalMonoNL.weights.Regular]
+[buildPlans.LimenMonoNL.weights.Regular]
 shape = 450
 menu = 400
 css = 400
 
-[buildPlans.SignalMonoNL.weights.Medium]
+[buildPlans.LimenMonoNL.weights.Medium]
 shape = 500
 menu = 500
 css = 500
 
-[buildPlans.SignalMonoNL.weights.SemiBold]
+[buildPlans.LimenMonoNL.weights.SemiBold]
 shape = 600
 menu = 600
 css = 600
 
-[buildPlans.SignalMonoNL.weights.Bold]
+[buildPlans.LimenMonoNL.weights.Bold]
 shape = 700
 menu = 700
 css = 700
 
-[buildPlans.SignalMonoNL.weights.ExtraBold]
+[buildPlans.LimenMonoNL.weights.ExtraBold]
 shape = 800
 menu = 800
 css = 800
@@ -158,12 +158,12 @@ css = 800
 # SemiCondensed is 540 (10% narrower)
 # ============================================================
 
-[buildPlans.SignalMonoNL.widths.Normal]
+[buildPlans.LimenMonoNL.widths.Normal]
 shape = 600
 menu = 5
 css = "normal"
 
-[buildPlans.SignalMonoNL.widths.SemiCondensed]
+[buildPlans.LimenMonoNL.widths.SemiCondensed]
 shape = 540
 menu = 4
 css = "semi-condensed"
@@ -172,13 +172,13 @@ css = "semi-condensed"
 # SLOPES
 # ============================================================
 
-[buildPlans.SignalMonoNL.slopes.Upright]
+[buildPlans.LimenMonoNL.slopes.Upright]
 angle = 0
 shape = "upright"
 menu = "upright"
 css = "normal"
 
-[buildPlans.SignalMonoNL.slopes.Italic]
+[buildPlans.LimenMonoNL.slopes.Italic]
 angle = 11.8
 shape = "italic"
 menu = "italic"
@@ -188,7 +188,7 @@ css = "italic"
 # METRICS
 # ============================================================
 
-[buildPlans.SignalMonoNL.metricOverride]
+[buildPlans.LimenMonoNL.metricOverride]
 xHeight = 520
 cap = 690
 ascender = 740
@@ -217,22 +217,22 @@ smallArchDepth = 157
 # (kitty, Ghostty, ...) that don't honour the normal cell width.
 # ============================================================
 
-[buildPlans.SignalMonoTermNL]
-family = "Signal Mono Term NL"
+[buildPlans.LimenMonoTermNL]
+family = "Limen Mono Term NL"
 spacing = "term"
 serifs = "sans"
 noCvSs = true
 noLigation = true
 exportGlyphNames = true
 
-weights.inherits = "buildPlans.SignalMonoNL"
-widths.inherits = "buildPlans.SignalMonoNL"
-slopes.inherits = "buildPlans.SignalMonoNL"
+weights.inherits = "buildPlans.LimenMonoNL"
+widths.inherits = "buildPlans.LimenMonoNL"
+slopes.inherits = "buildPlans.LimenMonoNL"
 
-[buildPlans.SignalMonoTermNL.variants]
-inherits = "buildPlans.SignalMonoNL"
+[buildPlans.LimenMonoTermNL.variants]
+inherits = "buildPlans.LimenMonoNL"
 
-[buildPlans.SignalMonoTermNL.metricOverride]
+[buildPlans.LimenMonoTermNL.metricOverride]
 xHeight = 520
 cap = 690
 ascender = 740
