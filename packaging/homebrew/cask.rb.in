@@ -1,0 +1,11 @@
+cask "${token}" do
+  version "${version}"
+  sha256 "${sha256}"
+
+  url "https://github.com/dyriavin/signal-mono/releases/download/v#{version}/${zip}-#{version}.zip"
+  name "${name}"
+  desc "Programming typeface: Iosevka with JetBrains Mono ligatures"
+  homepage "https://github.com/dyriavin/signal-mono"
+
+${fonts}
+end

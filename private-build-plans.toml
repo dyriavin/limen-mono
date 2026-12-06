@@ -3,6 +3,9 @@
 #   SignalMonoNL      normal spacing  -> "Signal Mono" (after transplant) and "Signal Mono NL" (as built)
 #   SignalMonoTermNL  term spacing    -> "Signal Mono Term" (after transplant)
 # Eight weights, the ones JetBrains Mono also has, so every ligature has a matching donor.
+# Two widths: Normal (600) and SemiCondensed (540, the "condensed" cut).
+# Regular is drawn at weight 450 (named Regular, usWeightClass 400); tools/build.py
+# instances JetBrains Mono at 450 for its donor.
 
 [buildPlans.SignalMonoNL]
 family = "Signal Mono NL"
@@ -107,7 +110,7 @@ lig-double-arrow-bar = "without-notch"
 lig-single-arrow-bar = "without-notch"
 
 # ============================================================
-# WEIGHTS: 100-800, the JetBrains Mono axis
+# WEIGHTS: 100-800, the JetBrains Mono axis (Regular drawn at 450)
 # ============================================================
 
 [buildPlans.SignalMonoNL.weights.Thin]
@@ -126,7 +129,7 @@ menu = 300
 css = 300
 
 [buildPlans.SignalMonoNL.weights.Regular]
-shape = 400
+shape = 450
 menu = 400
 css = 400
 
@@ -151,13 +154,19 @@ menu = 800
 css = 800
 
 # ============================================================
-# WIDTH: one, 600 units, the cell JetBrains Mono also uses
+# WIDTHS: Normal is 600 units, the cell JetBrains Mono also uses;
+# SemiCondensed is 540 (10% narrower)
 # ============================================================
 
 [buildPlans.SignalMonoNL.widths.Normal]
 shape = 600
 menu = 5
 css = "normal"
+
+[buildPlans.SignalMonoNL.widths.SemiCondensed]
+shape = 540
+menu = 4
+css = "semi-condensed"
 
 # ============================================================
 # SLOPES

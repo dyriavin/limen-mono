@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Build Signal Mono: Iosevka compile -> JetBrains Mono transplant -> release zips.
 
-  tools/build.py all --work-dir .build [--weights Regular,Bold] [--jobs 2]
+  tools/build.py all --work-dir .build [--weights Regular,Bold] [--jobs 2] [--ligatures ligatures.toml]
   tools/build.py compile|transplant|package --work-dir .build
 
 compile    clone the pinned Iosevka, build the two NL plans (needs node, npm, ttfautohint)
 transplant add JetBrains Mono's ligatures and punctuation to every compiled font
-package    write dist zips: SignalMono, SignalMonoTerm, SignalMonoNL
+package    write dist zips (SignalMono, SignalMonoTerm, SignalMonoNL) and the Homebrew casks
 """
 import argparse
 import hashlib
 import json
 import re
-import shutil
+import string
 import subprocess
 import sys
 import urllib.request
@@ -24,7 +24,48 @@ LOCK = json.loads((ROOT / "tools" / "toolchain.lock.json").read_text())
 VERSION = (ROOT / "VERSION").read_text().strip()
 PLANS = {"SignalMonoNL": "Signal Mono", "SignalMonoTermNL": "Signal Mono Term"}  # plan -> family after transplant
 ALL_WEIGHTS = ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold"]
+# Regular is drawn at 450, so its JetBrains donor is the variable font instanced at 450.
+DONOR_WEIGHT = {"Regular": 450, "Italic": 450}
+# Homebrew casks: zip prefix -> (cask token, display name)
+CASKS = {"SignalMono": ("font-signal-mono", "Signal Mono"), "SignalMonoTerm": ("font-signal-mono-term", "Signal Mono Term")}
 sys.path.insert(0, str(ROOT / "tools"))
+
+
+def split_style(file_stem):
+    """'SignalMonoNL-SemiCondensedBoldItalic' -> ('SemiCondensed', 'BoldItalic'); '' rest = Regular."""
+    style = file_stem.split("-", 1)[1]
+    width = "SemiCondensed" if style.startswith("SemiCondensed") else ""
+    return width, style[len(width):]
+
+
+def donor_name(file_stem):
+    """JetBrains Mono file name for an Iosevka font: the width is dropped, '' means Regular."""
+    return f"JetBrainsMono-{split_style(file_stem)[1] or 'Regular'}.ttf"
+
+
+def instance_donor(variable_path, out_path, wght):
+    """Instance a JetBrains Mono variable font at one weight (fontTools, no hand-rolled interpolation)."""
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+
+    font = instancer.instantiateVariableFont(TTFont(variable_path), {"wght": wght})
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    font.save(out_path)
+    return out_path
+
+
+def render_cask(template, token, name, zip_path, version):
+    """Fill the cask template from the zip itself: its real sha256 and its font files."""
+    with zipfile.ZipFile(zip_path) as z:
+        fonts = sorted(n for n in z.namelist() if n.endswith(".ttf"))
+    return string.Template(template).substitute(
+        token=token,
+        name=name,
+        version=version,
+        zip=zip_path.name.removesuffix(f"-{version}.zip"),
+        sha256=hashlib.sha256(zip_path.read_bytes()).hexdigest(),
+        fonts="\n".join(f'  font "{n}"' for n in fonts),
+    )
 
 
 def run(cmd, cwd=None):
@@ -67,17 +108,23 @@ def jetbrains(work):
     return dest / "fonts" / "ttf"
 
 
-def transplant_all(work):
+def transplant_all(work, ligatures):
     import transplant
 
     jb, out = jetbrains(work), work / "signal"
     out.mkdir(exist_ok=True)
     for plan, family in PLANS.items():
         for base in sorted((work / "iosevka" / "dist" / plan / "TTF").glob(f"{plan}-*.ttf")):
-            style = base.stem.split("-", 1)[1]  # Regular, Bold, Italic, BoldItalic, ...
-            donor = jb / f"JetBrainsMono-{style}.ttf"
+            style = base.stem.split("-", 1)[1]  # Regular, Bold, SemiCondensedItalic, ...
+            donor = jb / donor_name(base.stem)
+            rest = split_style(base.stem)[1] or "Regular"
+            if rest in DONOR_WEIGHT:
+                variable = jb.parent / "variable" / ("JetBrainsMono-Italic[wght].ttf" if rest == "Italic" else "JetBrainsMono[wght].ttf")
+                donor = work / "jetbrains-instanced" / donor.name
+                if not donor.exists():
+                    instance_donor(variable, donor, DONOR_WEIGHT[rest])
             target = out / f"{family.replace(' ', '')}-{style}.ttf"
-            transplant.transplant(str(base), str(donor), str(target), family)
+            transplant.transplant(str(base), str(donor), str(target), family, str(ligatures))
             print("transplanted", target.name, flush=True)
 
 
@@ -101,6 +148,11 @@ def package(work):
                 z.write(f, f.name)
         digest = hashlib.sha256(target.read_bytes()).hexdigest()
         print(f"{target.name}  {len(fonts)} fonts  sha256 {digest}", flush=True)
+    template = (ROOT / "packaging" / "homebrew" / "cask.rb.in").read_text()
+    for prefix, (token, display) in CASKS.items():
+        cask = dist / f"{token}.rb"
+        cask.write_text(render_cask(template, token, display, dist / f"{prefix}-{VERSION}.zip", VERSION))
+        print("cask", cask.name, flush=True)
 
 
 def main():
@@ -109,6 +161,7 @@ def main():
     p.add_argument("--work-dir", required=True, type=Path)
     p.add_argument("--weights", default=",".join(ALL_WEIGHTS), help="comma list; fewer than all is a smoke build")
     p.add_argument("--jobs", type=int, default=2)
+    p.add_argument("--ligatures", type=Path, default=ROOT / "ligatures.toml", help="glyphs and sequences taken from JetBrains Mono")
     a = p.parse_args()
     weights = a.weights.split(",")
     unknown = set(weights) - set(ALL_WEIGHTS)
@@ -119,7 +172,7 @@ def main():
     if a.op in ("compile", "all"):
         compile_(work, weights, a.jobs)
     if a.op in ("transplant", "all"):
-        transplant_all(work)
+        transplant_all(work, a.ligatures.resolve())
     if a.op in ("package", "all"):
         package(work)
 

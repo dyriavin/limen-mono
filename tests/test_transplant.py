@@ -1,7 +1,8 @@
 """Shaping and sanitizer checks for tools/transplant.py.
 
 Needs two fonts: SIGNAL_BASE (a Signal Mono NL Regular TTF from the Iosevka build)
-and SIGNAL_JB (JetBrains Mono Regular TTF of the same weight).
+and SIGNAL_JB (JetBrains Mono Regular TTF of the same weight). Optional
+SIGNAL_BASE_BOLD (a Signal Mono NL Bold TTF) for the per-weight naming check.
 """
 import os
 import subprocess
@@ -11,11 +12,19 @@ import unittest
 from pathlib import Path
 
 import uharfbuzz as hb
+from fontTools.ttLib import TTFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import transplant  # noqa: E402
 
 BASE, JB = os.environ.get("SIGNAL_BASE"), os.environ.get("SIGNAL_JB")
+BASE_BOLD = os.environ.get("SIGNAL_BASE_BOLD")
+
+
+class ScaleTest(unittest.TestCase):
+    def test_condensed_cell_squeezes_x_only(self):
+        self.assertEqual(transplant.scale(540, 700, 600, 730), (0.9, 700 / 730))
+        self.assertEqual(transplant.scale(600, 730, 600, 730), (1.0, 1.0))
 
 
 def shape(path, text):
@@ -59,11 +68,38 @@ class TransplantTest(unittest.TestCase):
         self.assertIn("sanitized successfully", r.stdout + r.stderr)
 
     def test_names(self):
-        from fontTools.ttLib import TTFont
-
         names = TTFont(self.out)["name"]
         self.assertEqual(names.getDebugName(1), "Signal Mono")
-        self.assertTrue(names.getDebugName(6).startswith("SignalMono-"))
+        self.assertEqual(names.getDebugName(6), "SignalMono-Regular")
+
+    @unittest.skipUnless(BASE_BOLD, "set SIGNAL_BASE_BOLD to a Signal Mono NL Bold TTF")
+    def test_bold_keeps_its_style_names(self):
+        out = os.path.join(self.dir.name, "bold.ttf")
+        transplant.transplant(BASE_BOLD, JB, out, "Signal Mono")
+        before, after = TTFont(BASE_BOLD)["name"], TTFont(out)["name"]
+        self.assertEqual(after.getDebugName(1), before.getDebugName(1).replace("Signal Mono NL", "Signal Mono"))
+        self.assertEqual(after.getDebugName(2), before.getDebugName(2))
+        self.assertEqual(after.getDebugName(6), "SignalMono-Bold")
+
+    def config(self, sequences):
+        path = os.path.join(self.dir.name, "lig.toml")
+        Path(path).write_text(f'glyphs = "!"\nsequences = {sequences!r}\n'.replace("'", '"'))
+        return path
+
+    def test_extra_sequences_from_config(self):
+        out = os.path.join(self.dir.name, "extra.ttf")
+        transplant.transplant(BASE, JB, out, "Signal Mono", self.config(["->", "<=", "|>"]))
+        for text in ("<=", "|>"):
+            cells = shape(out, "a " + text)
+            self.assertEqual([g for g, _ in cells[:3]], ["a", "space", "space"], text)
+            self.assertTrue(cells[-1][0].startswith("jb."), cells)
+
+    def test_sequence_without_ligature_is_skipped(self):
+        out = os.path.join(self.dir.name, "skip.ttf")
+        with self.assertWarns(UserWarning):
+            transplant.transplant(BASE, JB, out, "Signal Mono", self.config(["->", "ab"]))
+        self.assertEqual([g for g, _ in shape(out, "ab")], ["a", "b"])
+        self.assertEqual(shape(out, "->")[-1][0], "jb.hyphen_greater.liga")
 
 
 if __name__ == "__main__":

@@ -2,26 +2,71 @@
 <meta charset="utf-8">
 <title>Signal Mono artwork</title>
 <style>
-@font-face{font-family:"Signal Mono Term";src:url("../.build/signal/SignalMonoTerm-Regular.ttf");font-weight:400;font-style:normal}
-@font-face{font-family:"Signal Mono Term";src:url("../.build/signal/SignalMonoTerm-Italic.ttf");font-weight:400;font-style:italic}
 @font-face{font-family:"JetBrains Mono Ref";src:url("../.build/jetbrains/JetBrainsMono-Regular.ttf")}
-:root{--bg:#293338;--surface:#323D43;--line:#3E4A51;--text:#F5F8FE;--muted:#94A1A4;--yellow:#FFD60A;--blue:#63B0FF;--green:#32D74B;--red:#FF6A61;--purple:#CB9EFF}
-:root.light{--bg:#F7FAFF;--surface:#EBECF0;--line:#D2D8D8;--text:#0D1323;--muted:#535E65;--yellow:#A36301;--blue:#0060DF;--green:#058500;--red:#B00F0A;--purple:#8000D7}
+:root{--bg:#293338;--surface:#323D43;--line:#3E4A51;--text:#F5F8FE;--muted:#94A1A4;--yellow:#FFD60A;--blue:#63B0FF;--green:#32D74B;--red:#FF6A61;--purple:#CB9EFF;--cyan:#5AD4D4}
+:root.light{--bg:#F7FAFF;--surface:#EBECF0;--line:#D2D8D8;--text:#0D1323;--muted:#535E65;--yellow:#A36301;--blue:#0060DF;--green:#058500;--red:#B00F0A;--purple:#8000D7;--cyan:#007A7A}
 *{box-sizing:border-box}
 body{margin:0;width:1280px;height:720px;background:var(--bg);color:var(--text);font:16px/1.4 "Signal Mono Term",monospace;padding:56px 64px;overflow:hidden}
-.eyebrow{color:var(--muted);font:500 15px/1 "Signal Mono Term";letter-spacing:.04em;margin-bottom:22px}
-h1{font:400 56px/1.1 "Signal Mono Term";margin:0 0 36px}
-.code{font:400 28px/1.55 "Signal Mono Term";white-space:pre;font-variant-ligatures:contextual}
+.eyebrow{color:var(--muted);font:500 15px/1 "Signal Mono Term",monospace;letter-spacing:.04em;margin-bottom:22px}
+h1{font:400 56px/1.1 "Signal Mono Term",monospace;margin:0 0 36px}
+.code{font:400 28px/1.55 "Signal Mono Term",monospace;white-space:pre;font-variant-ligatures:contextual}
 .k{color:var(--purple)}.s{color:var(--green)}.n{color:var(--yellow)}.f{color:var(--blue)}.c{color:var(--muted);font-style:italic}
 .win{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px 32px}
 .row{display:grid;grid-template-columns:200px 1fr;align-items:center;border-top:1px solid var(--line);padding:18px 0}
 .row:first-of-type{border-top:0}
-.label{color:var(--muted);font:500 15px/1.2 "Signal Mono Term"}
+.label{color:var(--muted);font:500 15px/1.2 "Signal Mono Term",monospace}
 .sample{font-size:40px;white-space:pre}
 .jb{font-family:"JetBrains Mono Ref",monospace}
 .sig{font-family:"Signal Mono Term",monospace}
 .hide{display:none}
+
+/* glyphs */
+#glyphs .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+#glyphs .specimen{font-size:36px;line-height:1.8;white-space:pre;font-variant-ligatures:none;padding:22px 28px}
+#glyphs .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#glyphs .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+#glyphs .big{font-size:88px;line-height:1;white-space:pre;font-variant-ligatures:none;color:var(--yellow)}
+#glyphs .cap{color:var(--muted);font:500 13px/1.3 "Signal Mono Term",monospace;margin-top:10px}
+
+/* weights */
+#weights .ladder{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 32px}
+#weights .w{display:grid;grid-template-columns:150px 1fr 1fr;align-items:center;border-top:1px solid var(--line);height:56px;white-space:pre;font-size:28px}
+#weights .w:first-child{border-top:0}
+#weights .w .label{font-size:15px}
+#weights .i{font-style:italic}
+
+/* widths */
+#widths .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 24px 14px;margin-bottom:18px;position:relative;overflow:hidden}
+#widths .panel:after{content:"";position:absolute;top:0;right:0;bottom:0;width:28px;background:linear-gradient(90deg,transparent,var(--surface))}
+#widths .head{color:var(--muted);font:500 15px/1 "Signal Mono Term",monospace;margin-bottom:10px;display:flex;justify-content:space-between;white-space:nowrap}
+#widths .head b{color:var(--text);font-weight:500}
+#widths .lines{font-size:24px;line-height:1.5;white-space:pre;font-variant-ligatures:contextual;overflow:hidden}
+#widths .ruler{color:var(--muted)}
+#widths .cond .lines{font-stretch:90%}
+
+/* terminal */
+#terminal .term{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:540px}
+#terminal .bar{display:flex;align-items:center;gap:8px;padding:0 16px;height:38px;border-bottom:1px solid var(--line);color:var(--muted);font:500 14px/1 "Signal Mono Term",monospace}
+#terminal .bar i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
+#terminal .bar span{margin-left:12px}
+#terminal pre{margin:0;padding:16px 24px;font:400 20px/1.45 "Signal Mono Term",monospace;font-variant-ligatures:contextual;white-space:pre}
+#terminal .p{color:var(--green)}#terminal .d{color:var(--blue);font-weight:700}#terminal .m{color:var(--muted)}
+#terminal .ad{color:var(--green)}#terminal .rm{color:var(--red)}#terminal .hn{color:var(--cyan)}#terminal .b{font-weight:700}
 </style>
+<script>
+// Fonts are plain files, one @font-face per style; a missing file just falls back to monospace.
+const q=new URLSearchParams(location.search);
+const dir=q.get('fonts')||'../.build/signal';
+const weights={Thin:100,ExtraLight:200,Light:300,Regular:400,Medium:500,SemiBold:600,Bold:700,ExtraBold:800};
+let css='';
+for(const [wn,w] of Object.entries(weights))
+  for(const [width,stretch] of [['','100%'],['SemiCondensed','90%']])
+    for(const it of [false,true]){
+      const style=width+(wn==='Regular'?'':wn)+(it?'Italic':'')||'Regular';
+      css+='@font-face{font-family:"Signal Mono Term";src:url("'+dir+'/SignalMonoTerm-'+style+'.ttf");font-weight:'+w+';font-style:'+(it?'italic':'normal')+';font-stretch:'+stretch+'}';
+    }
+document.head.appendChild(Object.assign(document.createElement('style'),{textContent:css}));
+</script>
 <body>
 <div id="code" class="hide">
   <div class="eyebrow">Signal Mono Term · Regular · 28px</div>
@@ -40,8 +85,72 @@ h1{font:400 56px/1.1 "Signal Mono Term";margin:0 0 36px}
     <div class="row"><div class="label">Signal Mono NL</div><div class="sample sig" style="font-variant-ligatures:none">=&gt; -&gt; ==&gt; ---&gt; != !== !!</div></div>
   </div>
 </div>
+<div id="glyphs" class="hide">
+  <div class="eyebrow">Signal Mono Term · Regular · cap height 690 · x-height 520</div>
+  <div class="grid">
+    <div class="win specimen">ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+0123456789 ! " # $ % &amp; ' ( ) * +
+, - . / : ; &lt; = &gt; ? @ [ \ ] ^ _
+` { | } ~</div>
+    <div class="cards">
+      <div class="card"><div class="big">g</div><div class="cap">single-storey</div></div>
+      <div class="card"><div class="big">0</div><div class="cap">dotted zero</div></div>
+      <div class="card"><div class="big">69</div><div class="cap">open 6, 9</div></div>
+      <div class="card"><div class="big">ft</div><div class="cap">flat hooks</div></div>
+    </div>
+  </div>
+</div>
+<div id="weights" class="hide">
+  <div class="eyebrow">Signal Mono Term · eight weights, upright and italic</div>
+  <div class="ladder" id="ladder"></div>
+</div>
+<div id="widths" class="hide">
+  <div class="eyebrow">Same code, same window, same 24px size</div>
+  <div class="panel" id="wide"><div class="head"></div><div class="lines"></div></div>
+  <div class="panel cond" id="narrow"><div class="head"></div><div class="lines"></div></div>
+</div>
+<div id="terminal" class="hide">
+  <div class="eyebrow">Signal Mono Term with ANSI colours · an HTML rendering, not a Ghostty capture</div>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>~/signal-mono · 90×24</span></div>
+<pre><span class="p">~/signal-mono</span> <span class="m">main</span> $ git diff tools/transplant.py
+<span class="b">diff --git a/tools/transplant.py b/tools/transplant.py</span>
+<span class="hn">@@ -41,7 +41,9 @@</span> <span class="m">def load_sequences(path):</span>
+<span class="rm">-    return SEQUENCES</span>
+<span class="ad">+    config = tomllib.loads(path.read_text())</span>
+<span class="ad">+    return [s for s in config["sequences"] if s != ""]</span>
+<span class="m"> </span>
+<span class="p">~/signal-mono</span> <span class="m">main</span> $ ls
+<span class="d">artwork/</span>  <span class="d">assets/</span>  <span class="d">docs/</span>  <span class="d">tests/</span>  <span class="d">tools/</span>  README.md  VERSION  ligatures.toml
+<span class="p">~/signal-mono</span> <span class="m">main</span> $ git status -sb
+<span class="m">## main...origin/main</span>
+<span class="rm"> M</span> README.md
+<span class="rm"> M</span> tools/transplant.py
+<span class="rm">??</span> ligatures.toml
+<span class="p">~/signal-mono</span> <span class="m">main</span> $ <span class="b">_</span></pre>
+  </div>
+</div>
 <script>
-const q=new URLSearchParams(location.search);
+const $=id=>document.getElementById(id);
 if(q.get('theme')==='light')document.documentElement.classList.add('light');
-document.getElementById(q.get('view')||'code').classList.remove('hide');
+const view=q.get('view')||'code';
+$(view).classList.remove('hide');
+
+const names=Object.keys(weights);
+$('ladder').innerHTML=names.map(n=>'<div class="w" style="font-weight:'+weights[n]+'"><span class="label" style="font-weight:500">'+n+' '+weights[n]+'</span><span>Signal Mono =&gt; 0 g != 69</span><span class="i">Signal Mono =&gt; 0 g != 69</span></div>').join('');
+
+const lines=[
+  'const rows = await fetchAll(urls.map((u) => u.href), { retries: 3 }); // all rows',
+  'if (rows.length !== 0 &amp;&amp; rows[0].id != null) { return rows.map((r) =&gt; r.id); }',
+  'for (const [key, value] of Object.entries(config)) { env[key] = String(value); }',
+].join('\n');
+const ruler=Array.from({length:12},(_,i)=>String((i+1)*10%100||'00').padStart(10,'.')).join('');
+function fill(id,label,cell){
+  const p=$(id),lns=p.querySelector('.lines');
+  lns.innerHTML='<span class="ruler">'+ruler+'</span>\n'+lines;
+  const cols=Math.floor(lns.getBoundingClientRect().width/(24*cell/1000));
+  p.querySelector('.head').innerHTML='<b>'+label+'</b><span>'+cols+' columns</span>';
+}
+if(view==='widths'){fill('wide','Normal · 600 units',600);fill('narrow','SemiCondensed · 540 units',540);}
 </script>

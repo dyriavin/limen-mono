@@ -11,6 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,13 +22,18 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y ttfautohint
       - run: python -m pip install -r tools/requirements.txt
-      - run: python tools/build.py all --work-dir .build --jobs 2
+      - run: python -m unittest discover -s tests -p 'test_build.py' -v
+      - run: python tools/build.py all --work-dir .build --jobs 4
       - uses: actions/upload-artifact@v4
         with:
           name: signal-mono
-          path: .build/dist/*.zip
+          path: |
+            .build/dist/*.zip
+            .build/dist/*.rb
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: .build/dist/*.zip
+          files: |
+            .build/dist/*.zip
+            .build/dist/*.rb
