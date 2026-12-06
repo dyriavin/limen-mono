@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://github.com/dyriavin/limen-mono/releases/latest"><img src="https://img.shields.io/github/v/release/dyriavin/limen-mono?style=flat-square&label=release&labelColor=101010&color=343330" alt="Latest release"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-OFL%201.1-343330?style=flat-square&labelColor=101010" alt="License: SIL Open Font License 1.1"></a>
-  <a href="https://github.com/dyriavin/limen-mono/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/dyriavin/limen-mono/build.yml?style=flat-square&label=build&labelColor=101010&color=343330" alt="Build status"></a>
+  <a href="https://github.com/dyriavin/limen-mono/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/dyriavin/limen-mono/build.yml?branch=main&style=flat-square&label=build&labelColor=101010&color=343330" alt="Build status"></a>
 </p>
 
 <p align="center">
