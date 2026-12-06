@@ -74,6 +74,20 @@ class NameTests(unittest.TestCase):
                           "Limen Mono NL Condensed", "SemiBold"))
         self.assertEqual(fs_selection, 0x40)
 
+    def test_nl_description_has_no_ligatures(self):
+        from fontTools.fontBuilder import FontBuilder
+
+        fb = FontBuilder(1000)
+        fb.setupGlyphOrder([".notdef"])
+        fb.setupNameTable({})
+        fb.setupHorizontalMetrics({".notdef": (600, 0)})
+        fb.setupCharacterMap({})
+        fb.setupOS2(usWeightClass=400, usWidthClass=5)
+        fb.setupHead()
+        for family, ligatures in (("Limen Mono NL", False), ("Limen Mono", True)):
+            transplant.set_names(fb.font, family)
+            self.assertEqual("JetBrains" in fb.font["name"].getDebugName(10), ligatures, family)
+
     def test_zip_takes_the_family_and_its_condensed_twin_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             for n in ("LimenMono-Bold", "LimenMonoCondensed-Bold", "LimenMonoTerm-Bold", "LimenMonoTermCondensed-Bold"):

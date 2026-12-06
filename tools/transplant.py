@@ -184,6 +184,8 @@ def set_names(font, family):
     names, fs_selection, mac_style = style_names(family, os2.usWeightClass, bool(os2.fsSelection & 1), os2.usWidthClass)
     table = font["name"]
     names.update(CREDITS)
+    if family.endswith(" NL"):  # NL takes nothing from JetBrains Mono
+        names[10] = "Limen Mono NL: Limen Mono's letters without ligatures. A Modified Version of Iosevka under OFL 1.1."
     names[5] = f"Version {VERSION}"  # Limen Mono's version, not Iosevka's
     names[3] = f"{names[6]};{VERSION}"
     table.names = [r for r in table.names if r.nameID not in (*names, 16, 17, 18, 21, 22)]
