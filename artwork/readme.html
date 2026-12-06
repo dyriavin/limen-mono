@@ -1,156 +1,267 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>Signal Mono artwork</title>
+<title>Limen Mono artwork</title>
+<!-- Rendered by artwork/capture.mjs; every face is a file passed in ?faces=, never a system font. -->
 <style>
-@font-face{font-family:"JetBrains Mono Ref";src:url("../.build/jetbrains/JetBrainsMono-Regular.ttf")}
 :root{--bg:#293338;--surface:#323D43;--line:#3E4A51;--text:#F5F8FE;--muted:#94A1A4;--yellow:#FFD60A;--blue:#63B0FF;--green:#32D74B;--red:#FF6A61;--purple:#CB9EFF;--cyan:#5AD4D4}
 :root.light{--bg:#F7FAFF;--surface:#EBECF0;--line:#D2D8D8;--text:#0D1323;--muted:#535E65;--yellow:#A36301;--blue:#0060DF;--green:#058500;--red:#B00F0A;--purple:#8000D7;--cyan:#007A7A}
 *{box-sizing:border-box}
-body{margin:0;width:1280px;height:720px;background:var(--bg);color:var(--text);font:16px/1.4 "Signal Mono Term",monospace;padding:56px 64px;overflow:hidden}
-.eyebrow{color:var(--muted);font:500 15px/1 "Signal Mono Term",monospace;letter-spacing:.04em;margin-bottom:22px}
-h1{font:400 56px/1.1 "Signal Mono Term",monospace;margin:0 0 36px}
-.code{font:400 28px/1.55 "Signal Mono Term",monospace;white-space:pre;font-variant-ligatures:contextual}
-.k{color:var(--purple)}.s{color:var(--green)}.n{color:var(--yellow)}.f{color:var(--blue)}.c{color:var(--muted);font-style:italic}
-.win{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px 32px}
-.row{display:grid;grid-template-columns:200px 1fr;align-items:center;border-top:1px solid var(--line);padding:18px 0}
-.row:first-of-type{border-top:0}
-.label{color:var(--muted);font:500 15px/1.2 "Signal Mono Term",monospace}
-.sample{font-size:40px;white-space:pre}
-.jb{font-family:"JetBrains Mono Ref",monospace}
-.sig{font-family:"Signal Mono Term",monospace}
+body{margin:0;width:1280px;background:var(--bg);color:var(--text);font:16px/1.4 "x-sm",monospace;padding:48px 64px;overflow:hidden}
 .hide{display:none}
+.eyebrow{color:var(--muted);font:500 15px/1 "x-sm",monospace;letter-spacing:.04em;margin-bottom:22px}
+.win{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 28px}
+.label,.cap{color:var(--muted);font:500 14px/1.3 "x-sm",monospace}
+.cap,.label{font-variant-ligatures:none}
+.nl{font-family:"x-nl",monospace;font-variant-ligatures:none}
+pre{margin:0;font:inherit;white-space:pre}
+.k{color:var(--purple)}.s{color:var(--green)}.n{color:var(--yellow)}.f{color:var(--blue)}.c{color:var(--muted);font-style:italic}
+#banner{position:fixed;inset:0 0 auto 0;background:#d00;color:#fff;font:700 22px/1.4 sans-serif;padding:12px 20px;z-index:9}
 
-/* glyphs */
-#glyphs .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
-#glyphs .specimen{font-size:36px;line-height:1.8;white-space:pre;font-variant-ligatures:none;padding:22px 28px}
-#glyphs .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#glyphs .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
-#glyphs .big{font-size:88px;line-height:1;white-space:pre;font-variant-ligatures:none;color:var(--yellow)}
-#glyphs .cap{color:var(--muted);font:500 13px/1.3 "Signal Mono Term",monospace;margin-top:10px}
+#hero h1{font:400 96px/1 "x-sm",monospace;margin:8px 0 14px;letter-spacing:-.01em}
+#hero .pitch{font-size:26px;color:var(--muted);margin-bottom:34px}
+#hero .win{font-size:24px;line-height:1.6}
 
-/* weights */
-#weights .ladder{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 32px}
-#weights .w{display:grid;grid-template-columns:150px 1fr 1fr;align-items:center;border-top:1px solid var(--line);height:56px;white-space:pre;font-size:28px}
+#specimen .win{font-size:28px;line-height:1.6;font-variant-ligatures:none}
+#specimen .row{display:grid;grid-template-columns:150px 1fr;align-items:baseline}
+
+#ambiguous .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#ambiguous .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+#ambiguous .big{font-size:80px;line-height:1.15;white-space:pre;font-variant-ligatures:none}
+
+#ligatures .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#ligatures .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+#ligatures .pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;font-size:40px;line-height:1.3;white-space:pre}
+#ligatures .pair .sig{color:var(--yellow)}
+#ligatures .wide{grid-column:span 2}
+
+#weights .ladder{padding:6px 28px}
+#weights .w{display:grid;grid-template-columns:170px 1fr 1fr;align-items:center;border-top:1px solid var(--line);height:56px;white-space:pre;font-size:28px}
 #weights .w:first-child{border-top:0}
-#weights .w .label{font-size:15px}
 #weights .i{font-style:italic}
 
-/* widths */
-#widths .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 24px 14px;margin-bottom:18px;position:relative;overflow:hidden}
-#widths .panel:after{content:"";position:absolute;top:0;right:0;bottom:0;width:28px;background:linear-gradient(90deg,transparent,var(--surface))}
-#widths .head{color:var(--muted);font:500 15px/1 "Signal Mono Term",monospace;margin-bottom:10px;display:flex;justify-content:space-between;white-space:nowrap}
+#widths .panel{margin-bottom:16px;position:relative;overflow:hidden;padding:16px 24px 14px}
+#widths .head{display:flex;justify-content:space-between;margin-bottom:10px}
 #widths .head b{color:var(--text);font-weight:500}
-#widths .lines{font-size:24px;line-height:1.5;white-space:pre;font-variant-ligatures:contextual;overflow:hidden}
+#widths .lines{font-size:24px;line-height:1.5;white-space:pre;overflow:hidden}
 #widths .ruler{color:var(--muted)}
 #widths .cond .lines{font-stretch:90%}
 
-/* terminal */
-#terminal .term{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:540px}
-#terminal .bar{display:flex;align-items:center;gap:8px;padding:0 16px;height:38px;border-bottom:1px solid var(--line);color:var(--muted);font:500 14px/1 "Signal Mono Term",monospace}
+#italic .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#italic .win{font-size:20px;line-height:1.55}
+#italic .i{font-style:italic}
+
+#code .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#code .win{padding:14px 20px 16px}
+#code pre{font-size:14px;line-height:1.6;tab-size:4}
+
+#terminal .tw{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#terminal .bar{display:flex;align-items:center;gap:8px;padding:0 16px;height:36px;border-bottom:1px solid var(--line)}
 #terminal .bar i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
 #terminal .bar span{margin-left:12px}
-#terminal pre{margin:0;padding:16px 24px;font:400 20px/1.45 "Signal Mono Term",monospace;font-variant-ligatures:contextual;white-space:pre}
+#terminal pre{padding:14px 22px;font:400 18px/1.45 "x-smt",monospace}
 #terminal .p{color:var(--green)}#terminal .d{color:var(--blue);font-weight:700}#terminal .m{color:var(--muted)}
 #terminal .ad{color:var(--green)}#terminal .rm{color:var(--red)}#terminal .hn{color:var(--cyan)}#terminal .b{font-weight:700}
 </style>
-<script>
-// Fonts are plain files, one @font-face per style; a missing file just falls back to monospace.
-const q=new URLSearchParams(location.search);
-const dir=q.get('fonts')||'../.build/signal';
-const weights={Thin:100,ExtraLight:200,Light:300,Regular:400,Medium:500,SemiBold:600,Bold:700,ExtraBold:800};
-let css='';
-for(const [wn,w] of Object.entries(weights))
-  for(const [width,stretch] of [['','100%'],['SemiCondensed','90%']])
-    for(const it of [false,true]){
-      const style=width+(wn==='Regular'?'':wn)+(it?'Italic':'')||'Regular';
-      css+='@font-face{font-family:"Signal Mono Term";src:url("'+dir+'/SignalMonoTerm-'+style+'.ttf");font-weight:'+w+';font-style:'+(it?'italic':'normal')+';font-stretch:'+stretch+'}';
-    }
-document.head.appendChild(Object.assign(document.createElement('style'),{textContent:css}));
-</script>
 <body>
-<div id="code" class="hide">
-  <div class="eyebrow">Signal Mono Term · Regular · 28px</div>
-  <div class="win"><div class="code"><span class="c">// arrows, comparisons and chains read as one shape</span>
-<span class="k">const</span> <span class="f">pick</span> = (<span class="n">rows</span>) =&gt; rows.<span class="f">filter</span>((r) =&gt; r.id !== <span class="n">null</span>);
-<span class="k">if</span> (a !== b &amp;&amp; c =&gt; d) { x-&gt;y; }
-<span class="k">$bash</span> = <span class="n">123</span>; <span class="s">`a + b`</span> {}
-=== == != !! ---&gt; ==&gt;</div></div>
+<div id="hero" class="hide">
+  <div class="eyebrow">Iosevka letters · JetBrains Mono symbols · SIL OFL 1.1</div>
+  <h1>Limen Mono</h1>
+  <div class="pitch">A typeface between structure and expression.</div>
+  <div class="win"><pre data-lang="ts">const ready = (jobs: Job[]) => jobs.filter((j) => j.state !== "done");
+if (left == right &amp;&amp; count != 0) return next -> value;
+// one shape per arrow: => -> ==> --> ---> != !== === !!</pre></div>
 </div>
-<div id="compare" class="hide">
-  <div class="eyebrow">Same strings, three fonts</div>
-  <h1>Iosevka's letters. JetBrains' symbols.</h1>
-  <div class="win">
-    <div class="row"><div class="label">JetBrains Mono</div><div class="sample jb">=&gt; -&gt; ==&gt; ---&gt; != !== !!</div></div>
-    <div class="row"><div class="label">Signal Mono</div><div class="sample sig">=&gt; -&gt; ==&gt; ---&gt; != !== !!</div></div>
-    <div class="row"><div class="label">Signal Mono NL</div><div class="sample sig" style="font-variant-ligatures:none">=&gt; -&gt; ==&gt; ---&gt; != !== !!</div></div>
-  </div>
+
+<div id="specimen" class="hide">
+  <div class="eyebrow">Limen Mono · Regular · ASCII, Latin, Cyrillic, numerals, punctuation</div>
+  <div class="win" id="spec"></div>
 </div>
-<div id="glyphs" class="hide">
-  <div class="eyebrow">Signal Mono Term · Regular · cap height 690 · x-height 520</div>
-  <div class="grid">
-    <div class="win specimen">ABCDEFGHIJKLMNOPQRSTUVWXYZ
-abcdefghijklmnopqrstuvwxyz
-0123456789 ! " # $ % &amp; ' ( ) * +
-, - . / : ; &lt; = &gt; ? @ [ \ ] ^ _
-` { | } ~</div>
-    <div class="cards">
-      <div class="card"><div class="big">g</div><div class="cap">single-storey</div></div>
-      <div class="card"><div class="big">0</div><div class="cap">dotted zero</div></div>
-      <div class="card"><div class="big">69</div><div class="cap">open 6, 9</div></div>
-      <div class="card"><div class="big">ft</div><div class="cap">flat hooks</div></div>
-    </div>
-  </div>
+
+<div id="ambiguous" class="hide">
+  <div class="eyebrow">Limen Mono · Regular · characters that are easy to confuse</div>
+  <div class="grid" id="amb"></div>
 </div>
+
+<div id="ligatures" class="hide">
+  <div class="eyebrow" id="ligeyebrow"></div>
+  <div class="grid" id="lig"></div>
+</div>
+
 <div id="weights" class="hide">
-  <div class="eyebrow">Signal Mono Term · eight weights, upright and italic</div>
-  <div class="ladder" id="ladder"></div>
+  <div class="eyebrow">Limen Mono · eight weights, upright and italic · Regular is drawn at 450</div>
+  <div class="win ladder" id="ladder"></div>
 </div>
+
 <div id="widths" class="hide">
   <div class="eyebrow">Same code, same window, same 24px size</div>
-  <div class="panel" id="wide"><div class="head"></div><div class="lines"></div></div>
-  <div class="panel cond" id="narrow"><div class="head"></div><div class="lines"></div></div>
+  <div class="win panel" id="wide"><div class="head label"></div><div class="lines"></div></div>
+  <div class="win panel cond" id="narrow"><div class="head label"></div><div class="lines"></div></div>
 </div>
-<div id="terminal" class="hide">
-  <div class="eyebrow">Signal Mono Term with ANSI colours · an HTML rendering, not a Ghostty capture</div>
-  <div class="term">
-    <div class="bar"><i></i><i></i><i></i><span>~/signal-mono · 90×24</span></div>
-<pre><span class="p">~/signal-mono</span> <span class="m">main</span> $ git diff tools/transplant.py
-<span class="b">diff --git a/tools/transplant.py b/tools/transplant.py</span>
-<span class="hn">@@ -41,7 +41,9 @@</span> <span class="m">def load_sequences(path):</span>
-<span class="rm">-    return SEQUENCES</span>
-<span class="ad">+    config = tomllib.loads(path.read_text())</span>
-<span class="ad">+    return [s for s in config["sequences"] if s != ""]</span>
-<span class="m"> </span>
-<span class="p">~/signal-mono</span> <span class="m">main</span> $ ls
-<span class="d">artwork/</span>  <span class="d">assets/</span>  <span class="d">docs/</span>  <span class="d">tests/</span>  <span class="d">tools/</span>  README.md  VERSION  ligatures.toml
-<span class="p">~/signal-mono</span> <span class="m">main</span> $ git status -sb
-<span class="m">## main...origin/main</span>
-<span class="rm"> M</span> README.md
-<span class="rm"> M</span> tools/transplant.py
-<span class="rm">??</span> ligatures.toml
-<span class="p">~/signal-mono</span> <span class="m">main</span> $ <span class="b">_</span></pre>
+
+<div id="italic" class="hide">
+  <div class="eyebrow">Limen Mono · Regular and Italic</div>
+  <div class="two">
+    <div class="win"><div class="label">Regular</div><pre id="up"></pre></div>
+    <div class="win"><div class="label">Italic</div><pre class="i" id="it"></pre></div>
   </div>
 </div>
-<script>
-const $=id=>document.getElementById(id);
-if(q.get('theme')==='light')document.documentElement.classList.add('light');
-const view=q.get('view')||'code';
-$(view).classList.remove('hide');
 
-const names=Object.keys(weights);
-$('ladder').innerHTML=names.map(n=>'<div class="w" style="font-weight:'+weights[n]+'"><span class="label" style="font-weight:500">'+n+' '+weights[n]+'</span><span>Signal Mono =&gt; 0 g != 69</span><span class="i">Signal Mono =&gt; 0 g != 69</span></div>').join('');
-
-const lines=[
-  'const rows = await fetchAll(urls.map((u) => u.href), { retries: 3 }); // all rows',
-  'if (rows.length !== 0 &amp;&amp; rows[0].id != null) { return rows.map((r) =&gt; r.id); }',
-  'for (const [key, value] of Object.entries(config)) { env[key] = String(value); }',
-].join('\n');
-const ruler=Array.from({length:12},(_,i)=>String((i+1)*10%100||'00').padStart(10,'.')).join('');
-function fill(id,label,cell){
-  const p=$(id),lns=p.querySelector('.lines');
-  lns.innerHTML='<span class="ruler">'+ruler+'</span>\n'+lines;
-  const cols=Math.floor(lns.getBoundingClientRect().width/(24*cell/1000));
-  p.querySelector('.head').innerHTML='<b>'+label+'</b><span>'+cols+' columns</span>';
+<div id="code" class="hide">
+  <div class="eyebrow">Limen Mono · Regular · 14px · Go, TypeScript, Python, Rust</div>
+  <div class="grid">
+<div class="win"><div class="label">main.go</div><pre data-lang="go">func filterReady(jobs []Job) []Job {
+	out := jobs[:0]
+	for _, j := range jobs {
+		if j.State != "done" &amp;&amp; j.Retries &lt;= 3 {
+			out = append(out, j)
+		}
+	}
+	return out
 }
-if(view==='widths'){fill('wide','Normal · 600 units',600);fill('narrow','SemiCondensed · 540 units',540);}
+
+ch := make(chan int, 8) // buffered
+go func() { ch &lt;- len(out) }()</pre></div>
+<div class="win"><div class="label">pick.ts</div><pre data-lang="ts">type Row = { id: number | null; tags: string[] };
+
+export const pick = (rows: Row[]): number[] =>
+  rows
+    .filter((r) => r.id !== null)
+    .map((r) => r.id as number);
+
+if (pick(rows).length === 0) {
+  throw new Error("no rows");
+}
+const same = a == b || a === b; // !== !=</pre></div>
+<div class="win"><div class="label">styles.py</div><pre data-lang="py">def split_style(stem: str) -> tuple[str, str]:
+    """'LimenMonoCondensed-Bold' -> ('Condensed', 'Bold')"""
+    family, style = stem.split("-", 1)
+    width = "Condensed" if family.endswith("Condensed") else ""
+    return width, style or "Regular"
+
+
+assert split_style("LimenMono-Bold") == ("", "Bold")
+assert split_style("LimenMonoCondensed-Italic") != ("", "Italic")
+# 8 weights x 2 widths x 2 slopes == 32 files per family</pre></div>
+<div class="win"><div class="label">cell.rs</div><pre data-lang="rs">#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Cell { pub ch: char, pub width: u16 }
+
+impl Cell {
+    pub fn advance(&amp;self, upm: u16) -> f32 {
+        f32::from(self.width) / f32::from(upm)
+    }
+}
+
+fn main() {
+    let cells: Vec&lt;Cell&gt; = "=>".chars()
+        .map(|ch| Cell { ch, width: 600 }).collect();
+    assert!(cells.iter().all(|c| c.width != 0));
+}</pre></div>
+  </div>
+</div>
+
+<div id="terminal" class="hide">
+  <div class="eyebrow">Limen Mono Term with ANSI colours · an HTML rendering of the real font, not a terminal capture</div>
+  <div class="tw">
+    <div class="bar label"><i></i><i></i><i></i><span>~/limen-mono · zsh</span></div>
+<pre id="tty"></pre>
+  </div>
+</div>
+
+<pre id="status" class="hide"></pre>
+<script>
+const q=new URLSearchParams(location.search);
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+if(q.get('theme')==='light')document.documentElement.classList.add('light');
+const view=q.get('view')||'hero';
+document.body.style.height=(q.get('h')||720)+'px';
+
+// faces: [[url, family, weight, stretch, italic], ...] built by capture.mjs from the real files
+const faces=JSON.parse(q.get('faces')||'[]');
+const loads=faces.map(([url,fam,w,st,it])=>{
+  const f=new FontFace(fam,'url("'+url+'")',{weight:String(w),stretch:st,style:it?'italic':'normal'});
+  document.fonts.add(f);
+  return f.load().then(()=>null,()=>url);
+});
+const lig=JSON.parse(q.get('lig')||'{"glyphs":"","sequences":[]}');
+const zips=JSON.parse(q.get('zips')||'[]');
+
+// tiny highlighter: comments, strings, numbers, keywords, calls
+const KW={go:'func|for|range|if|return|go|make|chan|var|type|struct',ts:'const|let|type|export|if|throw|new|return|as|number|string|null',
+  py:'def|return|if|else|assert|import|from',rs:'pub|struct|impl|fn|let|self|f32|u16|char|Vec'};
+function hl(src,lang){
+  const cm=lang==='py'?'#.*':'//.*';
+  const re=new RegExp('('+cm+')|("""[^\\n]*"""|f?"(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\')|\\b(\\d+)\\b|\\b('+KW[lang]+')\\b|\\b([A-Za-z_]\\w*)(?=\\()','g');
+  let out='',last=0,m;
+  while((m=re.exec(src))){
+    const cls=m[1]?'c':m[2]?'s':m[3]?'n':m[4]?'k':'f';
+    out+=esc(src.slice(last,m.index))+'<span class="'+cls+'">'+esc(m[0])+'</span>';last=re.lastIndex;
+  }
+  return out+esc(src.slice(last));
+}
+for(const p of document.querySelectorAll('pre[data-lang]'))p.innerHTML=hl(p.textContent,p.dataset.lang);
+
+// specimen
+const rows=[['Upper','ABCDEFGHIJKLMNOPQRSTUVWXYZ'],['Lower','abcdefghijklmnopqrstuvwxyz'],
+ ['Latin','ÀÁÂÄÅÆÇÉÈÊËÍÎÑÓÔÖØŒÚÜß àáâäåæçéèêëíîñóôöøœúüÿ'],['Cyrillic','АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'],
+ ['','абвгдеёжзийклмнопрстуфхцчшщъыьэюя'],['Numerals','0123456789 ½ ¼ ¾ ² ³ % ‰ € £ ¥ $'],
+ ['Punctuation','! " # $ % & \' ( ) * + , - . / : ; < = >'],['','? @ [ \\ ] ^ _ \x60 { | } ~ ¡ ¿ ¢ ±'],['','« » „ “ ” ‘ ’ – — … · • ° § ¶ © ® ™ ← → ↑ ↓']];
+$('spec').innerHTML=rows.map(([l,t])=>'<div class="row"><span class="label">'+l+'</span><span>'+esc(t)+'</span></div>').join('');
+
+// ambiguous
+const amb=[['0Oo','zero, O, o'],['1lI|','one, l, I, bar'],['5S','five, S'],['B8','B, eight'],['rn m','r n, m']];
+$('amb').innerHTML=amb.map(([g,c])=>'<div class="card"><div class="big">'+esc(g)+'</div><div class="cap">'+c+'</div></div>').join('');
+
+// ligature gallery straight from ligatures.toml
+$('ligeyebrow').textContent='Every entry in ligatures.toml · left: Limen Mono NL, the Iosevka build before the transplant · right: Limen Mono';
+const pair=(t,cap,cls)=>'<div class="card'+(cls||'')+'"><div class="pair"><span class="nl">'+esc(t)+'</span><span class="sig">'+esc(t)+'</span></div><div class="cap">'+cap+'</div></div>';
+$('lig').innerHTML=lig.sequences.map(s=>pair(s,esc(s))).join('')+(lig.glyphs?pair(lig.glyphs,'single glyphs redrawn from JetBrains Mono',' wide'):'');
+
+// weights
+const W={Thin:100,ExtraLight:200,Light:300,Regular:400,Medium:500,SemiBold:600,Bold:700,ExtraBold:800};
+$('ladder').innerHTML=Object.entries(W).map(([n,w])=>'<div class="w" style="font-weight:'+w+'"><span class="label">'+n+' '+w+'</span><span>Limen => 0 g != 69</span><span class="i">Limen => 0 g != 69</span></div>').join('');
+
+// italic
+const itxt='// italic keeps the ligatures\nfn sum(xs: &[i64]) -> i64 {\n    xs.iter().filter(|x| **x != 0).sum()\n}\n\nThe quick brown fox jumps\nover the lazy dog: 0123456789\nСъешь же ещё этих мягких\nфранцузских булок';
+$('up').textContent=itxt;$('it').textContent=itxt;
+
+// terminal: shell, JSON and diff
+const P='<span class="p">~/limen-mono</span> <span class="m">main</span> $ ';
+$('tty').innerHTML=[
+P+'jq .jetbrains_mono tools/toolchain.lock.json',
+'{','  <span class="f">"version"</span>: <span class="s">"2.304"</span>,','  <span class="f">"url"</span>: <span class="s">"https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/…"</span>,',
+'  <span class="f">"sha256"</span>: <span class="s">"6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf"</span>','}',
+P+'git diff ligatures.toml',
+'<span class="b">diff --git a/ligatures.toml b/ligatures.toml</span>','<span class="hn">@@ -12 +12 @@</span>',
+'<span class="rm">'+esc('-sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "==="]')+'</span>',
+'<span class="ad">'+esc('+sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "===", "<=", "|>"]')+'</span>',
+P+'ls dist',
+zips.map(esc).join('  ')||'<span class="m">(no dist listing)</span>',
+P+esc('[ "$(ls dist | wc -l)" != 0 ] && echo ok || echo empty'),
+'ok',
+P+'<span class="b">_</span>'].join('\n');
+
+// widths
+const lines=['const rows = await fetchAll(urls.map((u) => u.href), { retries: 3 }); // all rows',
+ 'if (rows.length !== 0 && rows[0].id != null) { return rows.map((r) => r.id); }',
+ 'for (const [key, value] of Object.entries(config)) { env[key] = String(value); }'].map(esc).join('\n');
+const ruler=Array.from({length:12},(_,i)=>String((i+1)*10%100||'00').padStart(10,'.')).join('');
+
+$(view).classList.remove('hide');
+Promise.all(loads).then(async failed=>{
+  failed=failed.filter(Boolean);
+  await document.fonts.ready;
+  // the real cell width in units, measured from the loaded files, not assumed
+  const probe=(fam,stretch,size)=>{const s=document.createElement('span');s.style.cssText='font:'+size+'px "'+fam+'";font-stretch:'+stretch+';position:absolute;visibility:hidden;white-space:pre';s.textContent='0'.repeat(100);document.body.append(s);const w=s.getBoundingClientRect().width/100;s.remove();return w;};
+  const units={sm:Math.round(probe('x-sm','100%',1000)),smCond:Math.round(probe('x-sm','90%',1000)),smt:Math.round(probe('x-smt','100%',1000)),nl:Math.round(probe('x-nl','100%',1000))};
+  if(view==='widths'){
+    for(const [id,lab,st] of [['wide','Limen Mono','100%'],['narrow','Limen Mono Condensed','90%']]){
+      const w=probe('x-sm',st,24),p=$(id),l=p.querySelector('.lines');l.innerHTML='<span class="ruler">'+ruler+'</span>\n'+lines;
+      p.querySelector('.head').innerHTML='<b>'+lab+' · '+Math.round(w/24*1000)+' units</b><span>'+Math.floor(l.getBoundingClientRect().width/w)+' columns</span>';
+    }
+  }
+  if(failed.length){const b=document.createElement('div');b.id='banner';b.textContent='MISSING FONT FILES: '+failed.join(' ');document.body.append(b);}
+  $('status').textContent=JSON.stringify({faces:faces.length,loaded:faces.length-failed.length,failed,units});
+  document.title='done';
+});
 </script>
