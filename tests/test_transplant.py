@@ -68,18 +68,22 @@ class TransplantTest(unittest.TestCase):
         self.assertIn("sanitized successfully", r.stdout + r.stderr)
 
     def test_names(self):
-        names = TTFont(self.out)["name"]
-        self.assertEqual(names.getDebugName(1), "Signal Mono")
-        self.assertEqual(names.getDebugName(6), "SignalMono-Regular")
+        font = TTFont(self.out)
+        names = font["name"]
+        self.assertEqual(names.getDebugName(1), "Signal Mono" + (" Condensed" if font["OS/2"].usWidthClass < 5 else ""))
+        self.assertEqual(names.getDebugName(2), "Regular")
+        self.assertIsNone(names.getDebugName(16))
+        self.assertEqual(font["OS/2"].fsSelection & 0x61, 0x40)
+        self.assertNotIn("Iosevka", names.getDebugName(10))
 
     @unittest.skipUnless(BASE_BOLD, "set SIGNAL_BASE_BOLD to a Signal Mono NL Bold TTF")
     def test_bold_keeps_its_style_names(self):
         out = os.path.join(self.dir.name, "bold.ttf")
         transplant.transplant(BASE_BOLD, JB, out, "Signal Mono")
-        before, after = TTFont(BASE_BOLD)["name"], TTFont(out)["name"]
-        self.assertEqual(after.getDebugName(1), before.getDebugName(1).replace("Signal Mono NL", "Signal Mono"))
-        self.assertEqual(after.getDebugName(2), before.getDebugName(2))
-        self.assertEqual(after.getDebugName(6), "SignalMono-Bold")
+        after = TTFont(out)
+        self.assertEqual(after["name"].getDebugName(2), "Bold")
+        self.assertTrue(after["name"].getDebugName(6).endswith("-Bold"))
+        self.assertEqual((after["OS/2"].fsSelection & 0x61, after["head"].macStyle & 3), (0x20, 1))
 
     def config(self, sequences):
         path = os.path.join(self.dir.name, "lig.toml")

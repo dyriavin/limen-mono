@@ -1,0 +1,16 @@
+Signal Mono
+https://github.com/dyriavin/signal-mono
+
+Signal Mono is a Modified Version of these fonts, all under the SIL Open Font
+License 1.1 (full text in LICENSE, shipped with every release):
+
+- Iosevka, Copyright (c) 2015-2026 Renzhi Li (aka. Belleve Invis)
+  https://github.com/be5invis/Iosevka
+- Ioskeley Mono (design settings), Copyright (c) 2025 Ahmed Hatem
+  https://github.com/ahatem/IoskeleyMono
+- JetBrains Mono (ligature and punctuation glyphs), Copyright 2020 The JetBrains
+  Mono Project Authors
+  https://github.com/JetBrains/JetBrainsMono
+
+None of them declares a Reserved Font Name. Signal Mono is not endorsed by their
+authors. Signal Mono changes: Copyright (c) 2026 Alexander Dyriavin.

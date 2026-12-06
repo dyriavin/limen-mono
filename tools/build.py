@@ -5,8 +5,8 @@
   tools/build.py compile|transplant|package --work-dir .build
 
 compile    clone the pinned Iosevka, build the two NL plans (needs node, npm, ttfautohint)
-transplant add JetBrains Mono's ligatures and punctuation to every compiled font
-package    write dist zips (SignalMono, SignalMonoTerm, SignalMonoNL) and the Homebrew casks
+transplant add JetBrains Mono's ligatures and punctuation to every compiled font; name all fonts
+package    write dist zips (SignalMono, SignalMonoTerm, SignalMonoNL; LICENSE and NOTICE in each) and the Homebrew casks
 """
 import argparse
 import hashlib
@@ -28,6 +28,7 @@ ALL_WEIGHTS = ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "
 DONOR_WEIGHT = {"Regular": 450, "Italic": 450}
 # Homebrew casks: zip prefix -> (cask token, display name)
 CASKS = {"SignalMono": ("font-signal-mono", "Signal Mono"), "SignalMonoTerm": ("font-signal-mono-term", "Signal Mono Term")}
+ZIPS = ["SignalMono", "SignalMonoTerm", "SignalMonoNL"]  # each holds its family in both widths
 sys.path.insert(0, str(ROOT / "tools"))
 
 
@@ -52,6 +53,11 @@ def instance_donor(variable_path, out_path, wght):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     font.save(out_path)
     return out_path
+
+
+def zip_fonts(folder, prefix):
+    """A zip's fonts: the family and its Condensed twin ('SignalMono-*' does not match 'SignalMonoTerm-*')."""
+    return sorted([*folder.glob(f"{prefix}-*.ttf"), *folder.glob(f"{prefix}Condensed-*.ttf")])
 
 
 def render_cask(template, token, name, zip_path, version):
@@ -109,13 +115,22 @@ def jetbrains(work):
 
 
 def transplant_all(work, ligatures):
+    """Write every final font into work/signal as <PostScript name>.ttf: the transplanted
+    Signal Mono and Signal Mono Term, and Signal Mono NL renamed (SemiCondensed -&gt; "... Condensed")."""
     import transplant
+    from fontTools.ttLib import TTFont
 
     jb, out = jetbrains(work), work / "signal"
     out.mkdir(exist_ok=True)
+    tmp = out / "tmp.ttf"
+    for base in sorted((work / "iosevka" / "dist" / "SignalMonoNL" / "TTF").glob("SignalMonoNL-*.ttf")):
+        font = TTFont(base)
+        transplant.fix_flags(font)
+        ps = transplant.set_names(font, "Signal Mono NL")
+        font.save(out / f"{ps}.ttf")
+        print("renamed", f"{ps}.ttf", flush=True)
     for plan, family in PLANS.items():
         for base in sorted((work / "iosevka" / "dist" / plan / "TTF").glob(f"{plan}-*.ttf")):
-            style = base.stem.split("-", 1)[1]  # Regular, Bold, SemiCondensedItalic, ...
             donor = jb / donor_name(base.stem)
             rest = split_style(base.stem)[1] or "Regular"
             if rest in DONOR_WEIGHT:
@@ -123,27 +138,25 @@ def transplant_all(work, ligatures):
                 donor = work / "jetbrains-instanced" / donor.name
                 if not donor.exists():
                     instance_donor(variable, donor, DONOR_WEIGHT[rest])
-            target = out / f"{family.replace(' ', '')}-{style}.ttf"
-            transplant.transplant(str(base), str(donor), str(target), family, str(ligatures))
-            print("transplanted", target.name, flush=True)
+            ps = transplant.transplant(str(base), str(donor), str(tmp), family, str(ligatures))
+            tmp.rename(out / f"{ps}.ttf")
+            print("transplanted", f"{ps}.ttf", flush=True)
 
 
 def package(work):
     dist = work / "dist"
     dist.mkdir(exist_ok=True)
-    sets = {
-        f"SignalMono-{VERSION}.zip": sorted((work / "signal").glob("SignalMono-*.ttf")),
-        f"SignalMonoTerm-{VERSION}.zip": sorted((work / "signal").glob("SignalMonoTerm-*.ttf")),
-        f"SignalMonoNL-{VERSION}.zip": sorted((work / "iosevka" / "dist" / "SignalMonoNL" / "TTF").glob("SignalMonoNL-*.ttf")),
-    }
-    for name, fonts in sets.items():
+    for prefix in ZIPS:
+        name = f"{prefix}-{VERSION}.zip"
+        fonts = zip_fonts(work / "signal", prefix)
         if not fonts:
             sys.exit(f"no fonts for {name}")
         target = dist / name
         if target.exists():
             sys.exit(f"{target} exists; use a fresh work dir")
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
-            z.write(ROOT / "LICENSE", "LICENSE")
+            for doc in ("LICENSE", "NOTICE"):
+                z.write(ROOT / doc, doc)
             for f in fonts:
                 z.write(f, f.name)
         digest = hashlib.sha256(target.read_bytes()).hexdigest()

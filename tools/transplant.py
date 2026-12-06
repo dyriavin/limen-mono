@@ -25,6 +25,7 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables as ot
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "ligatures.toml"
+VERSION = (DEFAULT_CONFIG.parent / "VERSION").read_text().strip()
 PREFIX = "jb."
 
 
@@ -142,18 +143,55 @@ def add_calt(base, sequences):
         fr.Feature.LookupListIndex, fr.Feature.LookupCount = [chain], 1
 
 
-def rename(base, family):
-    """Swap the base family ("Signal Mono NL") for family in every name that carries it,
-    so legacy IDs 1/2 keep Iosevka's per-style grouping (e.g. "Signal Mono Medium")."""
-    names = base["name"]
-    base_family = names.getDebugName(16) or names.getDebugName(1)
-    style = names.getDebugName(17) or names.getDebugName(2) or "Regular"
-    ps = family.replace(" ", "") + "-" + style.replace(" ", "")
-    for rec in list(names.names):
-        if rec.nameID in (1, 3, 4, 16, 18, 21):
-            rec.string = rec.toUnicode().replace(base_family, family).replace(base_family.replace(" ", ""), family.replace(" ", ""))
-        elif rec.nameID == 6:  # Iosevka writes "Signal-Mono-NL-Italic"; use the usual Family-Style form
-            rec.string = ps
+WEIGHTS = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold"}
+CREDITS = {
+    0: "Copyright 2015-2026 Renzhi Li (Iosevka); 2025 Ahmed Hatem (Ioskeley Mono); "
+    "2020 The JetBrains Mono Project Authors (JetBrains Mono); 2026 Alexander Dyriavin (Signal Mono)",
+    8: "Alexander Dyriavin",
+    9: "Alexander Dyriavin, based on Iosevka by Renzhi Li and JetBrains Mono by The JetBrains Mono Project Authors",
+    10: "Signal Mono: Iosevka with JetBrains Mono ligatures. A Modified Version of Iosevka and JetBrains Mono under OFL 1.1.",
+    11: "https://github.com/dyriavin/signal-mono",
+}
+
+
+def style_names(family, weight_class, italic, width_class):
+    """Names and style bits for one font. Width class below 5 is its own family ("... Condensed").
+    Regular/Italic/Bold/Bold Italic form the RIBBI family; any other weight gets a legacy family
+    "<family> <Weight>" with Regular/Italic, and the typographic names (16/17) carry the real grouping."""
+    family += " Condensed" if width_class < 5 else ""
+    weight = WEIGHTS[weight_class]
+    typo = " ".join(w for w in (weight if weight != "Regular" or not italic else "", "Italic" if italic else "") if w)
+    ribbi = weight in ("Regular", "Bold")
+    legacy_family = family if ribbi else f"{family} {weight}"
+    legacy_style = (weight if weight == "Bold" else "Regular") if ribbi else "Regular"
+    if italic:
+        legacy_style = "Bold Italic" if legacy_style == "Bold" else "Italic"
+    ps = family.replace(" ", "") + "-" + typo.replace(" ", "")
+    names = {1: legacy_family, 2: legacy_style, 4: f"{family} {typo}", 6: ps}
+    if not ribbi:
+        names.update({16: family, 17: typo})
+    bold = weight == "Bold"
+    fs_selection = (1 if italic else 0) | (0x20 if bold else 0) | (0x40 if legacy_style == "Regular" else 0)
+    mac_style = (1 if bold else 0) | (2 if italic else 0)
+    return names, fs_selection, mac_style
+
+
+def set_names(font, family):
+    """Name the font from its own weight, slope and width (OS/2) as a member of family.
+    Writes Windows English names only; every other record for these IDs is dropped."""
+    os2 = font["OS/2"]
+    names, fs_selection, mac_style = style_names(family, os2.usWeightClass, bool(os2.fsSelection & 1), os2.usWidthClass)
+    table = font["name"]
+    names.update(CREDITS)
+    names[5] = f"Version {VERSION}"  # Signal Mono's version, not Iosevka's
+    names[3] = f"{names[6]};{VERSION}"
+    table.names = [r for r in table.names if r.nameID not in (*names, 16, 17, 18, 21, 22)]
+    for nid, text in names.items():
+        table.setName(text, nid, 3, 1, 0x409)
+    os2.fsSelection = (os2.fsSelection & ~0x61) | fs_selection
+    font["head"].macStyle = (font["head"].macStyle & ~3) | mac_style
+    font["head"].fontRevision = float(".".join(VERSION.split(".")[:2]))
+    return names[6]
 
 
 def fix_flags(base):
@@ -200,8 +238,9 @@ def transplant(base_path, jb_path, out_path, family, config_path=DEFAULT_CONFIG)
         sequences[ins] = outs
     add_calt(base, sequences)
     fix_flags(base)
-    rename(base, family)
+    ps = set_names(base, family)
     base.save(out_path)
+    return ps
 
 
 def main():

@@ -1,4 +1,5 @@
-"""Unit tests for tools/build.py: style names, donor mapping, cask rendering, weight instancing.
+"""Unit tests for tools/build.py and the naming in tools/transplant.py: style names, donor mapping,
+font names and style bits, zip contents, cask rendering, weight instancing.
 
 No Docker and no built fonts needed; the instancing test skips without JetBrains Mono's variable font
 (set SIGNAL_JB_VARIABLE to its JetBrainsMono[wght].ttf).
@@ -14,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
+import transplant  # noqa: E402
 
 VARIABLE = os.environ.get("SIGNAL_JB_VARIABLE")
 
@@ -43,6 +45,41 @@ class StyleTests(unittest.TestCase):
         }
         for stem, expected in cases.items():
             self.assertEqual(build.donor_name(stem), expected, stem)
+
+
+class NameTests(unittest.TestCase):
+    def test_ribbi_styles_share_one_family(self):
+        cases = {
+            (400, False): ("Regular", 0x40, 0, "SignalMonoTermCondensed-Regular"),
+            (400, True): ("Italic", 0x01, 2, "SignalMonoTermCondensed-Italic"),
+            (700, False): ("Bold", 0x20, 1, "SignalMonoTermCondensed-Bold"),
+            (700, True): ("Bold Italic", 0x21, 3, "SignalMonoTermCondensed-BoldItalic"),
+        }
+        for (weight, italic), (style, fs, mac, ps) in cases.items():
+            names, fs_selection, mac_style = transplant.style_names("Signal Mono Term", weight, italic, 4)
+            self.assertEqual((names[1], names[2], names[6]), ("Signal Mono Term Condensed", style, ps))
+            self.assertEqual((fs_selection, mac_style), (fs, mac))
+            self.assertNotIn(16, names)
+
+    def test_other_weights_get_a_legacy_family_and_typographic_names(self):
+        names, fs_selection, mac_style = transplant.style_names("Signal Mono", 200, True, 5)
+        self.assertEqual(names, {
+            1: "Signal Mono ExtraLight", 2: "Italic", 4: "Signal Mono ExtraLight Italic",
+            6: "SignalMono-ExtraLightItalic", 16: "Signal Mono", 17: "ExtraLight Italic",
+        })
+        self.assertEqual((fs_selection, mac_style), (0x01, 2))
+        names, fs_selection, _ = transplant.style_names("Signal Mono NL", 600, False, 4)
+        self.assertEqual((names[1], names[2], names[6], names[16], names[17]),
+                         ("Signal Mono NL Condensed SemiBold", "Regular", "SignalMonoNLCondensed-SemiBold",
+                          "Signal Mono NL Condensed", "SemiBold"))
+        self.assertEqual(fs_selection, 0x40)
+
+    def test_zip_takes_the_family_and_its_condensed_twin_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for n in ("SignalMono-Bold", "SignalMonoCondensed-Bold", "SignalMonoTerm-Bold", "SignalMonoTermCondensed-Bold"):
+                (Path(tmp) / f"{n}.ttf").write_bytes(b"")
+            got = [p.stem for p in build.zip_fonts(Path(tmp), "SignalMono")]
+        self.assertEqual(got, ["SignalMono-Bold", "SignalMonoCondensed-Bold"])
 
 
 class CaskTests(unittest.TestCase):

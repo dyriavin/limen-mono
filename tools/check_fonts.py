@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Check every built font: names, style bits and the browser sanitizer (ots).
+
+usage: check_fonts.py FONT_DIR [ZIP ...]
+
+For each .ttf: ID6 is the file name, names and fsSelection/macStyle match transplant.style_names
+for the font's own weight, slope and width; PostScript names and (ID1, ID2) pairs are unique;
+ots accepts the file. Each ZIP must hold LICENSE, NOTICE and 32 fonts. Exit 1 on any failure.
+Legacy family names (ID1) over 31 characters are warnings: old Windows apps cut them.
+"""
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+from fontTools.ttLib import TTFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from transplant import style_names  # noqa: E402
+
+FAMILIES = ("Signal Mono", "Signal Mono Term", "Signal Mono NL")
+
+
+def check_font(path):
+    font = TTFont(path)
+    os2, names = font["OS/2"], font["name"]
+    got = {i: names.getDebugName(i) for i in (1, 2, 4, 6, 16, 17)}
+    family = (got[16] or got[1]).removesuffix(" Condensed")  # style_names adds it back from usWidthClass
+    want, fs_sel, mac = style_names(family, os2.usWeightClass, bool(os2.fsSelection & 1), os2.usWidthClass)
+    errors = [f"ID{i} {got[i]!r} != {want.get(i)!r}" for i in got if got[i] != want.get(i)]
+    if family not in FAMILIES:
+        errors.append(f"unknown family {family!r}")
+    if got[6] != path.stem:
+        errors.append(f"ID6 {got[6]!r} != file name")
+    if os2.fsSelection & 0x61 != fs_sel or font["head"].macStyle & 3 != mac:
+        errors.append(f"fsSelection {os2.fsSelection:#x} / macStyle {font['head'].macStyle} != {fs_sel:#x} / {mac}")
+    r = subprocess.run([sys.executable, "-m", "ots", str(path)], capture_output=True, text=True)
+    if "sanitized successfully" not in r.stdout + r.stderr:
+        errors.append("ots: " + (r.stdout + r.stderr).strip())
+    return got, errors
+
+
+def main():
+    fonts = sorted(Path(sys.argv[1]).glob("*.ttf"))
+    failed, seen_ps, seen_pair = 0, set(), set()
+    for path in fonts:
+        got, errors = check_font(path)
+        pair = (got[1], got[2])
+        if got[6] in seen_ps or pair in seen_pair:
+            errors.append(f"duplicate PostScript name or (ID1, ID2) {pair}")
+        seen_ps.add(got[6])
+        seen_pair.add(pair)
+        warn = f"  warning: ID1 is {len(got[1])} chars" if len(got[1]) > 31 else ""
+        print(f"{'FAIL' if errors else 'ok  '} {path.name}: {got[16] or got[1]!r} / {got[17] or got[2]!r}, "
+              f"legacy {got[1]!r} / {got[2]!r}{warn}")
+        for e in errors:
+            print("     ", e)
+        failed += bool(errors)
+    for z in sys.argv[2:]:
+        members = zipfile.ZipFile(z).namelist()
+        ttf = [m for m in members if m.endswith(".ttf")]
+        ok = {"LICENSE", "NOTICE"} <= set(members) and len(ttf) == 32
+        print(f"{'ok  ' if ok else 'FAIL'} {Path(z).name}: {len(ttf)} fonts, {sorted(set(members) - set(ttf))}")
+        failed += not ok
+    print(f"{len(fonts)} fonts, {failed} failed")
+    sys.exit(1 if failed or not fonts else 0)
+
+
+if __name__ == "__main__":
+    main()

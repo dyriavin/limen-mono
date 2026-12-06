@@ -1,6 +1,6 @@
 # Build and release
 
-`tools/build.py` is the whole pipeline. It runs Iosevka's own build, then adds JetBrains Mono's glyphs (as listed in `ligatures.toml`), then zips and writes the Homebrew casks.
+`tools/build.py` is the whole pipeline (`tools/check_fonts.py` checks its output). It runs Iosevka's own build, then adds JetBrains Mono's glyphs (as listed in `ligatures.toml`), then zips and writes the Homebrew casks.
 Exact tool versions live in `tools/toolchain.lock.json`: Iosevka tag and commit, JetBrains Mono release and sha256, Node 20.20.0, ttfautohint 1.8.4.
 
 ## Prerequisites
@@ -21,8 +21,28 @@ A work directory must be new for `package`. On a Mac without ttfautohint, run th
 | Step | Does |
 |---|---|
 | `compile` | clones Iosevka at the locked tag, checks the commit, copies `private-build-plans.toml`, runs `npm install` and `npm run build -- ttf::SignalMonoNL ttf::SignalMonoTermNL`; each plan builds both widths (Normal 600, SemiCondensed 540), so eight weights give 32 fonts per plan |
-| `transplant` | for each compiled font, `tools/transplant.py` takes the same-weight JetBrains Mono (downloaded once, sha256 checked) and writes the Signal Mono / Signal Mono Term font, using the glyphs and sequences in `--ligatures` (default `ligatures.toml`). A SemiCondensed font uses the same donor as its Normal twin; the donor glyphs are squeezed to the 540 cell. Regular is drawn at weight 450 (see the plan), so its donor is JetBrains Mono's variable font instanced at 450 with fontTools |
-| `package` | writes `SignalMono-<version>.zip`, `SignalMonoTerm-…`, `SignalMonoNL-…` into `<work-dir>/dist` with the licence, prints each sha256, and renders the casks `dist/font-signal-mono.rb` and `dist/font-signal-mono-term.rb` from `packaging/homebrew/cask.rb.in` (the zip's real sha256 and font list filled in) |
+| `transplant` | for each compiled font, `tools/transplant.py` takes the same-weight JetBrains Mono (downloaded once, sha256 checked) and writes the Signal Mono / Signal Mono Term font, using the glyphs and sequences in `--ligatures` (default `ligatures.toml`). A SemiCondensed font uses the same donor as its Normal twin; the donor glyphs are squeezed to the 540 cell. Regular is drawn at weight 450 (see the plan), so its donor is JetBrains Mono's variable font instanced at 450 with fontTools. Every final font, Signal Mono NL included, is named here (see [Font names](#font-names)) and written to `<work-dir>/signal/<PostScript name>.ttf` |
+| `package` | writes `SignalMono-<version>.zip`, `SignalMonoTerm-…`, `SignalMonoNL-…` into `<work-dir>/dist`, each with both widths of its family (32 fonts), `LICENSE` and `NOTICE`, prints each sha256, and renders the casks `dist/font-signal-mono.rb` and `dist/font-signal-mono-term.rb` from `packaging/homebrew/cask.rb.in` (the zip's real sha256 and font list filled in) |
+
+## Font names
+
+Each width is its own family, so a terminal can name the family and need no style setting:
+
+| Width (usWidthClass) | Families |
+|---|---|
+| Normal, 600 (5) | Signal Mono · Signal Mono Term · Signal Mono NL |
+| SemiCondensed, 540 (4) | Signal Mono Condensed · Signal Mono Term Condensed · Signal Mono NL Condensed |
+
+The 540 cut is called "Condensed" in names and keeps usWidthClass 4 (SemiCondensed), which is what it is (90% of Normal).
+`transplant.style_names` sets the names from each font's own weight, slope and width:
+
+- Regular, Italic, Bold, Bold Italic are one RIBBI family: name ID 1 is the family, ID 2 the style, no IDs 16/17.
+- Other weights: ID 1 is `<family> <Weight>` with ID 2 `Regular` or `Italic`; IDs 16/17 hold the family and `<Weight> [Italic]`.
+- ID 6 and the file name: `SignalMonoTermCondensed-BoldItalic`, `SignalMono-Regular`, `SignalMonoNL-LightItalic`.
+- fsSelection REGULAR when ID 2 is `Regular`, BOLD and macStyle bold only for Bold, ITALIC and macStyle italic for italics. usWeightClass is 100-800; Regular is 400 though drawn at 450.
+- ID 0, 5, 8-11 carry the Signal Mono copyright line, `Version <VERSION>`, and credits; ID 13/14 keep the OFL text and URL.
+
+`tools/check_fonts.py <work-dir>/signal [<work-dir>/dist/*.zip]` checks all of this and runs `ots` on every font. ID 1 is longer than 31 characters for some Condensed weights (e.g. `Signal Mono Term Condensed ExtraLight`); it prints a warning, since old Windows apps cut such names.
 
 ## What the transplant does
 
@@ -55,9 +75,9 @@ SIGNAL_BASE=<SignalMonoNL-Regular.ttf> SIGNAL_JB=<JetBrainsMono-Regular.ttf> .ve
 ```
 
 
-`tests/test_build.py` covers style names, the donor mapping, the cask text (sha256 of the zip, font list) and instancing a donor at 450. It needs no built fonts; the instancing test skips unless `SIGNAL_JB_VARIABLE` points to JetBrains Mono's `JetBrainsMono[wght].ttf`. The GitHub workflow runs it before building.
+`tests/test_build.py` covers style names, font names and style bits, which fonts go into each zip, the donor mapping, the cask text (sha256 of the zip, font list) and instancing a donor at 450. It needs no built fonts; the instancing test skips unless `SIGNAL_JB_VARIABLE` points to JetBrains Mono's `JetBrainsMono[wght].ttf`. The GitHub workflow runs it before building.
 
-`tests/test_transplant.py` checks the shaped output (blank cells then the wide glyph, every cell 600 wide, longest match wins), sequences added from a config, a sequence without a ligature being skipped with a warning, the names, the condensed scale, and that Chrome's font sanitizer (`ots`) accepts the file. Skipped when `SIGNAL_BASE` and `SIGNAL_JB` are unset; `SIGNAL_BASE_BOLD` adds a per-weight naming check.
+`tests/test_transplant.py` checks the shaped output (blank cells then the wide glyph, every cell 600 wide, longest match wins), sequences added from a config, a sequence without a ligature being skipped with a warning, the names and style bits, the condensed scale, and that Chrome's font sanitizer (`ots`) accepts the file. Skipped when `SIGNAL_BASE` and `SIGNAL_JB` are unset; `SIGNAL_BASE_BOLD` adds a per-weight naming check.
 
 ## Release
 
