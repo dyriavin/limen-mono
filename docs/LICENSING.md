@@ -41,7 +41,7 @@ All three are SIL OFL 1.1. None declares a Reserved Font Name (no "with Reserved
 | 5 version | `Version 0.1.0` | OK |
 | 8 manufacturer | `Alexander Dyriavin` | OK |
 | 9 designer | `Alexander Dyriavin, based on Iosevka by Renzhi Li and JetBrains Mono by The JetBrains Mono Project Authors` | OK (credit only, allowed by condition 4) |
-| 10 description | `Limen Mono: Iosevka with JetBrains Mono ligatures. A Modified Version of Iosevka and JetBrains Mono under OFL 1.1.` | OK for Limen Mono and Term. Slightly off in NL fonts, which contain no JetBrains Mono ligatures; harmless. |
+| 10 description | `Limen Mono: Iosevka with JetBrains Mono ligatures. A Modified Version of Iosevka and JetBrains Mono under OFL 1.1.` | OK. NL fonts carry their own: `Limen Mono NL: Limen Mono's letters without ligatures. A Modified Version of Iosevka under OFL 1.1.` (verified after the rebuild) |
 | 11 vendor URL | `https://github.com/dyriavin/limen-mono` | OK |
 | 13 licence | OFL 1.1 text | OK |
 | 14 licence URL | `https://openfontlicense.org/` | OK |
