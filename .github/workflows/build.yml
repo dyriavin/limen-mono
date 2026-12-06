@@ -81,7 +81,7 @@ jobs:
       - run: python tools/build.py all --work-dir .build --jobs 4
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: signal-mono
+          name: limen-mono
           path: |
             .build/dist/*.zip
             .build/dist/*.rb
@@ -104,7 +104,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: signal-mono
+          name: limen-mono
           path: dist
       # Tag-only: VERSION and CHANGELOG.md go on a detached commit; only its tag is pushed, never main.
       - name: Tag
@@ -115,10 +115,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --detach
           git commit -am "chore(release): $VERSION"
-          git tag -a "$TAG" -m "Signal Mono $VERSION"
+          git tag -a "$TAG" -m "Limen Mono $VERSION"
           git push origin "refs/tags/$TAG"
       - name: GitHub Release
-        run: gh release create "$TAG" --verify-tag --title "Signal Mono $VERSION" --notes-file notes.md dist/*.zip dist/*.rb
+        run: gh release create "$TAG" --verify-tag --title "Limen Mono $VERSION" --notes-file notes.md dist/*.zip dist/*.rb
       - name: Tap skipped
         if: env.TAP_TOKEN == ''
         run: echo "::notice::TAP_TOKEN is not set; dyriavin/homebrew-tap was not updated. Copy dist/*.rb from the release into its Casks/ by hand."
@@ -133,5 +133,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Casks
           git diff --cached --quiet && { echo "casks unchanged"; exit 0; }
-          git commit -m "font-signal-mono $VERSION"
+          git commit -m "font-limen-mono $VERSION"
           git push origin HEAD

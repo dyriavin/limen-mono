@@ -74,11 +74,11 @@ Local preview: `python3 scripts/release.py` prints `release=`, `version=`, `tag=
 
 Owner setup:
 - Create `dyriavin/homebrew-tap` (with a default branch, e.g. an initial README).
-- Fine-grained PAT, resource owner `dyriavin`, repository access only `dyriavin/homebrew-tap`, permission Contents: Read and write (Metadata: read is implied). Save it in this repo as secret `TAP_TOKEN` (`gh secret set TAP_TOKEN -R dyriavin/signal-mono`).
+- Fine-grained PAT, resource owner `dyriavin`, repository access only `dyriavin/homebrew-tap`, permission Contents: Read and write (Metadata: read is implied). Save it in this repo as secret `TAP_TOKEN` (`gh secret set TAP_TOKEN -R dyriavin/limen-mono`).
 - Actions settings can stay at the default read-only token; the release job asks for contents: write itself.
 - If `main` gets branch protection or a ruleset later, nothing changes: only tags are pushed. A tag ruleset on `v*` would need `github-actions` as a bypass actor.
 
-Install: `brew install --cask dyriavin/tap/font-signal-mono`. A submission to Homebrew's core cask repo needs a notable public project; not attempted.
+Install: `brew install --cask dyriavin/tap/font-limen-mono`. A submission to Homebrew's core cask repo needs a notable public project; not attempted.
 
 ## README screenshots
 
