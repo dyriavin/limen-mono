@@ -133,14 +133,14 @@ if (pick(rows).length === 0) {
 }
 const same = a == b || a === b; // !== !=</pre></div>
 <div class="win"><div class="label">styles.py</div><pre data-lang="py">def split_style(stem: str) -> tuple[str, str]:
-    """'LimenMonoCondensed-Bold' -> ('Condensed', 'Bold')"""
+    """'LimenMonoCond-Bold' -> ('Cond', 'Bold')"""
     family, style = stem.split("-", 1)
-    width = "Condensed" if family.endswith("Condensed") else ""
+    width = "Cond" if family.endswith("Cond") else ""
     return width, style or "Regular"
 
 
 assert split_style("LimenMono-Bold") == ("", "Bold")
-assert split_style("LimenMonoCondensed-Italic") != ("", "Italic")
+assert split_style("LimenMonoCond-Italic") != ("", "Italic")
 # 8 weights x 2 widths x 2 slopes == 32 files per family</pre></div>
 <div class="win"><div class="label">cell.rs</div><pre data-lang="rs">#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Cell { pub ch: char, pub width: u16 }
@@ -255,7 +255,7 @@ Promise.all(loads).then(async failed=>{
   const probe=(fam,stretch,size)=>{const s=document.createElement('span');s.style.cssText='font:'+size+'px "'+fam+'";font-stretch:'+stretch+';position:absolute;visibility:hidden;white-space:pre';s.textContent='0'.repeat(100);document.body.append(s);const w=s.getBoundingClientRect().width/100;s.remove();return w;};
   const units={sm:Math.round(probe('x-sm','100%',1000)),smCond:Math.round(probe('x-sm','90%',1000)),smt:Math.round(probe('x-smt','100%',1000)),nl:Math.round(probe('x-nl','100%',1000))};
   if(view==='widths'){
-    for(const [id,lab,st] of [['wide','Limen Mono','100%'],['narrow','Limen Mono Condensed','90%']]){
+    for(const [id,lab,st] of [['wide','Limen Mono','100%'],['narrow','Limen Mono Cond','90%']]){
       const w=probe('x-sm',st,24),p=$(id),l=p.querySelector('.lines');l.innerHTML='<span class="ruler">'+ruler+'</span>\n'+lines;
       p.querySelector('.head').innerHTML='<b>'+lab+' · '+Math.round(w/24*1000)+' units</b><span>'+Math.floor(l.getBoundingClientRect().width/w)+' columns</span>';
     }

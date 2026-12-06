@@ -27,14 +27,14 @@ const wanted = process.argv.slice(2);
 const unknown = wanted.filter((v) => !(v in views));
 if (unknown.length) throw new Error("unknown view: " + unknown.join(", ") + " (known: " + Object.keys(views).join(", ") + ")");
 
-// Every face comes from a file: LimenMono[Term|NL][Condensed]-<Weight>[Italic].ttf
+// Every face comes from a file: LimenMono[Term|NL][Cond]-<Weight>[Italic].ttf
 const dirs = (process.env.FONTS_DIR ?? ".build/fonts").split(":").map((d) => resolve(root, d));
 const label = { LimenMono: "x-sm", LimenMonoTerm: "x-smt", LimenMonoNL: "x-nl" };
 const weights = { Thin: 100, ExtraLight: 200, Light: 300, Regular: 400, Medium: 500, SemiBold: 600, Bold: 700, ExtraBold: 800 };
 const faces = [];
 for (const dir of dirs.filter(existsSync)) {
   for (const f of readdirSync(dir)) {
-    const m = f.match(/^(LimenMono(?:Term|NL)?)(Condensed)?-(\w+)\.ttf$/);
+    const m = f.match(/^(LimenMono(?:Term|NL)?)(Cond)?-(\w+)\.ttf$/);
     if (!m) continue;
     const italic = m[3].endsWith("Italic");
     const weight = weights[m[3].replace(/Italic$/, "") || "Regular"];

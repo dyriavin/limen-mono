@@ -41,7 +41,7 @@ Limen Mono is a free, open-source programming typeface. The letters are
 ## Features
 
 - **Three families:** Limen Mono for editors, Limen Mono Term for terminals, and Limen Mono NL for apps that cannot turn ligatures off.
-- **Two widths:** Normal (600 units) and Condensed (540 units, 90%), which fits about 11% more columns in the same window. Condensed installs as its own family, such as `Limen Mono Condensed`.
+- **Two widths:** Normal (600 units) and Cond, a condensed cut (540 units, 90%) that fits about 11% more columns in the same window. Cond installs as its own family, such as `Limen Mono Cond`.
 - **Eight weights,** Thin to ExtraBold, each with an italic: 32 styles per family and 96 font files in all.
 - **JetBrains Mono ligatures:** `-> => ==> --> ---> != !== !! == ===`, plus JetBrains' drawings of `! $ + ; ` { }`. Other sequences stay plain until you add them.
 - **Easy to tell apart:** dotted zero, serifed `i`, `l` and `I`, open `6` and `9`, single-storey `g`.
@@ -95,7 +95,7 @@ Limen Mono is a free, open-source programming typeface. The letters are
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Widths.png">
-    <img src="assets/readme/Widths-Light.png" alt="The same three lines of TypeScript at 24px in the same window: Limen Mono fits fewer columns than Limen Mono Condensed" width="100%">
+    <img src="assets/readme/Widths-Light.png" alt="The same three lines of TypeScript at 24px in the same window: Limen Mono fits fewer columns than Limen Mono Cond" width="100%">
   </picture>
 </p>
 
@@ -118,8 +118,8 @@ Every image here is rendered from the built font files by [`artwork/capture.mjs`
 Planned for the first release. The tap `dyriavin/homebrew-tap` does not exist yet, so these commands will not work until then:
 
 ```sh
-brew install --cask dyriavin/tap/font-limen-mono        # Limen Mono and Limen Mono Condensed
-brew install --cask dyriavin/tap/font-limen-mono-term   # Limen Mono Term and Limen Mono Term Condensed
+brew install --cask dyriavin/tap/font-limen-mono        # Limen Mono and Limen Mono Cond
+brew install --cask dyriavin/tap/font-limen-mono-term   # Limen Mono Term and Limen Mono Term Cond
 ```
 
 ### Manual
@@ -136,7 +136,7 @@ Restart open apps so they see the new fonts.
 
 ### Editors and terminals
 
-Use the family name: `Limen Mono`, `Limen Mono Term` or `Limen Mono NL`. Add ` Condensed` for the narrow width, for example `Limen Mono Term Condensed`.
+Use the family name: `Limen Mono`, `Limen Mono Term` or `Limen Mono NL`. Add ` Cond` for the narrow width, for example `Limen Mono Term Cond`.
 
 **VS Code / Cursor** (`settings.json`)
 
@@ -154,7 +154,7 @@ Use the family name: `Limen Mono`, `Limen Mono Term` or `Limen Mono NL`. Add ` C
 ```ini
 font-family = "Limen Mono Term"
 font-size = 14
-# narrower: font-family = "Limen Mono Term Condensed"
+# narrower: font-family = "Limen Mono Term Cond"
 # no ligatures: font-feature = -calt
 ```
 
@@ -212,7 +212,7 @@ sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "===", "
 | Scripts | Basic Latin, Latin-1, Latin Extended-A and -B, Greek, the full Cyrillic block |
 | Figures | Dotted zero by default, slashed zero through the `zero` feature |
 | Symbols | Arrows, maths operators, box drawing, block elements, Braille and the Powerline separators, all from Iosevka. About 11,000 glyphs per font |
-| Metrics | 1000 units per em; cap height 690, x-height 520; cell 600 (Normal) or 540 (Condensed); italic angle 12° |
+| Metrics | 1000 units per em; cap height 690, x-height 520; cell 600 (Normal) or 540 (Cond); italic angle 12° |
 | Weights | Thin 100, ExtraLight 200, Light 300, Regular 400 (drawn at 450), Medium 500, SemiBold 600, Bold 700, ExtraBold 800 |
 
 ## How it is built
@@ -249,9 +249,9 @@ Iosevka's default Regular. JetBrains Mono is instanced at the same 450, so the t
 *Term* uses Iosevka's terminal spacing, which keeps arrows and box drawing inside the cell. Use it in terminals.
 *NL* means "no ligatures": the same letters with no programming ligatures, for apps that cannot turn them off.
 
-**Is Condensed a separate font?**
-Yes. Each family also comes as a Condensed family (540-unit cell instead of 600): `Limen Mono Condensed`,
-`Limen Mono Term Condensed` and `Limen Mono NL Condensed`. Its ligatures are JetBrains Mono's, squeezed to the narrower cell.
+**Is Cond a separate font?**
+Yes. Each family also comes as a condensed family (540-unit cell instead of 600): `Limen Mono Cond`,
+`Limen Mono Term Cond` and `Limen Mono NL Cond`. Its ligatures are JetBrains Mono's, squeezed to the narrower cell.
 
 ## Comparison
 
@@ -261,7 +261,7 @@ Yes. Each family also comes as a Condensed family (540-unit cell instead of 600)
 | Letters | Iosevka, Ioskeley settings | Its own design | Its own design, configurable | Its own design |
 | Programming ligatures | JetBrains Mono's, chosen list | Yes | Yes, its own set | See vendor |
 | Ligature-free version | Limen Mono NL | JetBrains Mono NL | Yes (separate build) | See vendor |
-| Widths | Normal, Condensed | One | Several (build options) | See vendor |
+| Widths | Normal, Cond (condensed) | One | Several (build options) | See vendor |
 | Build your own | Yes (`ligatures.toml`, build plans) | Open sources, no build options | Yes, a full build system | See vendor |
 
 Facts about other fonts are from their public pages; check them before you rely on them. Berkeley Mono is a paid,
