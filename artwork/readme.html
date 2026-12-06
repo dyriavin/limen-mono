@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Signal Mono artwork</title>
+<style>
+@font-face{font-family:"Signal Mono Term";src:url("../.build/signal/SignalMonoTerm-Regular.ttf");font-weight:400;font-style:normal}
+@font-face{font-family:"Signal Mono Term";src:url("../.build/signal/SignalMonoTerm-Italic.ttf");font-weight:400;font-style:italic}
+@font-face{font-family:"JetBrains Mono Ref";src:url("../.build/jetbrains/JetBrainsMono-Regular.ttf")}
+:root{--bg:#293338;--surface:#323D43;--line:#3E4A51;--text:#F5F8FE;--muted:#94A1A4;--yellow:#FFD60A;--blue:#63B0FF;--green:#32D74B;--red:#FF6A61;--purple:#CB9EFF}
+:root.light{--bg:#F7FAFF;--surface:#EBECF0;--line:#D2D8D8;--text:#0D1323;--muted:#535E65;--yellow:#A36301;--blue:#0060DF;--green:#058500;--red:#B00F0A;--purple:#8000D7}
+*{box-sizing:border-box}
+body{margin:0;width:1280px;height:720px;background:var(--bg);color:var(--text);font:16px/1.4 "Signal Mono Term",monospace;padding:56px 64px;overflow:hidden}
+.eyebrow{color:var(--muted);font:500 15px/1 "Signal Mono Term";letter-spacing:.04em;margin-bottom:22px}
+h1{font:400 56px/1.1 "Signal Mono Term";margin:0 0 36px}
+.code{font:400 28px/1.55 "Signal Mono Term";white-space:pre;font-variant-ligatures:contextual}
+.k{color:var(--purple)}.s{color:var(--green)}.n{color:var(--yellow)}.f{color:var(--blue)}.c{color:var(--muted);font-style:italic}
+.win{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px 32px}
+.row{display:grid;grid-template-columns:200px 1fr;align-items:center;border-top:1px solid var(--line);padding:18px 0}
+.row:first-of-type{border-top:0}
+.label{color:var(--muted);font:500 15px/1.2 "Signal Mono Term"}
+.sample{font-size:40px;white-space:pre}
+.jb{font-family:"JetBrains Mono Ref",monospace}
+.sig{font-family:"Signal Mono Term",monospace}
+.hide{display:none}
+</style>
+<body>
+<div id="code" class="hide">
+  <div class="eyebrow">Signal Mono Term · Regular · 28px</div>
+  <div class="win"><div class="code"><span class="c">// arrows, comparisons and chains read as one shape</span>
+<span class="k">const</span> <span class="f">pick</span> = (<span class="n">rows</span>) =&gt; rows.<span class="f">filter</span>((r) =&gt; r.id !== <span class="n">null</span>);
+<span class="k">if</span> (a !== b &amp;&amp; c =&gt; d) { x-&gt;y; }
+<span class="k">$bash</span> = <span class="n">123</span>; <span class="s">`a + b`</span> {}
+=== == != !! ---&gt; ==&gt;</div></div>
+</div>
+<div id="compare" class="hide">
+  <div class="eyebrow">Same strings, three fonts</div>
+  <h1>Iosevka's letters. JetBrains' symbols.</h1>
+  <div class="win">
+    <div class="row"><div class="label">JetBrains Mono</div><div class="sample jb">=&gt; -&gt; ==&gt; ---&gt; != !== !!</div></div>
+    <div class="row"><div class="label">Signal Mono</div><div class="sample sig">=&gt; -&gt; ==&gt; ---&gt; != !== !!</div></div>
+    <div class="row"><div class="label">Signal Mono NL</div><div class="sample sig" style="font-variant-ligatures:none">=&gt; -&gt; ==&gt; ---&gt; != !== !!</div></div>
+  </div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('theme')==='light')document.documentElement.classList.add('light');
+document.getElementById(q.get('view')||'code').classList.remove('hide');
+</script>
