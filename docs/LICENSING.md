@@ -30,30 +30,21 @@ All three are SIL OFL 1.1. None declares a Reserved Font Name (no "with Reserved
 
 ## Name table of built fonts
 
-Checked on real built fonts (`SignalMonoTerm-Regular.ttf`, `SignalMonoTerm-BoldItalic.ttf` from a full build made before the rename, installed in `~/Library/Fonts`) with fontTools. These values come from Iosevka's defaults (`params/parameters.toml` at v34.4.0); `tools/transplant.py` rewrites only IDs 1, 3, 4, 6, 16, 18, 21.
+**Before the fix** (a pre-rename build, `SignalMonoTerm-Regular.ttf` and `-BoldItalic.ttf`), the fonts kept Iosevka's defaults from `params/parameters.toml` at v34.4.0: ID0 credited only Renzhi Li, ID5 was Iosevka's `Version 34.4.0`, ID8/9 were "Belleve Invis", and ID10 was Iosevka's own description. That presented a Modified Version as the Iosevka author's work (condition 4 risk) and left out the JetBrains Mono copyright, even though its outlines are in the font.
+
+**After the fix** (NAMING's post-pass in `tools/transplant.py` on `feat/naming`), checked with fontTools on the local full build (`signal-mono-out/fonts/LimenMono-Regular.ttf` and `LimenMonoNL-Regular.ttf`, version 0.1.0):
 
 | ID | Value | Verdict |
 |---|---|---|
-| 0 copyright | `Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net).` | **Incomplete**: no JetBrains Mono, Ioskeley Mono or Limen Mono line, although JetBrains Mono outlines are in the font. |
-| 1/16 family | `Signal Mono Term` (pre-rename build) | OK; set by `transplant.py` |
-| 5 version | `Version 34.4.0; ttfautohint (v1.8.3)` | **Wrong**: Iosevka's version, not `VERSION`. |
-| 8 manufacturer, 9 designer | `Belleve Invis` | **Fix**: presents a Modified Version as Belleve Invis's work (condition 4 risk). |
-| 10 description | Iosevka's own ("Spatial efficient monospace font family ... http://be5invis.github.io/Iosevka") | **Fix**: describes Iosevka, not this font. |
-| 11/12 URLs | empty | Optional. |
+| 0 copyright | `Copyright 2015-2026 Renzhi Li (Iosevka); 2025 Ahmed Hatem (Ioskeley Mono); 2020 The JetBrains Mono Project Authors (JetBrains Mono); 2026 Alexander Dyriavin (Limen Mono)` | OK |
+| 1 / 4 / 6 | `Limen Mono` / `Limen Mono Regular` / `LimenMono-Regular` (NL: `Limen Mono NL`, ...) | OK |
+| 5 version | `Version 0.1.0` | OK |
+| 8 manufacturer | `Alexander Dyriavin` | OK |
+| 9 designer | `Alexander Dyriavin, based on Iosevka by Renzhi Li and JetBrains Mono by The JetBrains Mono Project Authors` | OK (credit only, allowed by condition 4) |
+| 10 description | `Limen Mono: Iosevka with JetBrains Mono ligatures. A Modified Version of Iosevka and JetBrains Mono under OFL 1.1.` | OK for Limen Mono and Term. Slightly off in NL fonts, which contain no JetBrains Mono ligatures; harmless. |
+| 11 vendor URL | `https://github.com/dyriavin/limen-mono` | OK |
 | 13 licence | OFL 1.1 text | OK |
 | 14 licence URL | `https://openfontlicense.org/` | OK |
-
-**Status:** fixed on `feat/naming` (`tools/transplant.py` post-pass on all fonts, NL included): ID0 lists all four copyright holders, ID5 = `Version <VERSION>`, ID8/9 = Alexander Dyriavin (9 credits Iosevka and JetBrains Mono), ID10 = a Limen Mono description stating it is a Modified Version under OFL 1.1, ID11 = the repo URL. Not re-checked here on a font built from that branch.
-
-The audit's original suggestion was to set `namingOverride` in both plans of `private-build-plans.toml` (Iosevka reads `copyright`, `manufacturer`, `designer`, `description`, `urlVendor`, `license`, `licenseURL`, `version` from it; see `packages/font/src/naming/index.mjs`), for example:
-
-```toml
-namingOverride.copyright = "Copyright 2015-2026 Renzhi Li (Iosevka); 2025 Ahmed Hatem (Ioskeley Mono); 2020 The JetBrains Mono Project Authors; 2026 Alexander Dyriavin (Limen Mono)"
-namingOverride.manufacturer = "Alexander Dyriavin"
-namingOverride.designer = "Alexander Dyriavin, based on Iosevka (Belleve Invis) and JetBrains Mono"
-namingOverride.description = "Limen Mono: Iosevka with JetBrains Mono ligatures and punctuation. Modified Version under the SIL Open Font License 1.1."
-namingOverride.urlVendor = "https://github.com/dyriavin/limen-mono"
-```
 
 ## NOTICE
 
