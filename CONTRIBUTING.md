@@ -39,7 +39,7 @@ Releases are automated, and the next version number is worked out from commit me
 Commits whose subject is not in this format (merge commits included) never trigger a release.
 
 Examples: `fix(transplant): keep the overlap flag on composite glyphs`, `feat(ligatures): add <= and >=`.
-Pull requests are squash-merged, so the PR title must follow the same format.
+Use the format for every commit in a pull request and for its title: a squash merge uses the title as the commit message, and a merge or rebase keeps each commit. Merge commits themselves are ignored by the release script.
 
 ## Licence
 
