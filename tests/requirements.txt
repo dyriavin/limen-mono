@@ -1,0 +1,2 @@
+opentype-sanitizer==9.2.0
+uharfbuzz==0.57.0

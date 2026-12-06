@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "iosevka": {
+    "repository": "https://github.com/be5invis/Iosevka.git",
+    "tag": "v34.4.0",
+    "commit": "8eb49cd124eb96e3817dd660f720c8d2885d2864"
+  },
+  "jetbrains_mono": {
+    "version": "2.304",
+    "url": "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip",
+    "sha256": "6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf"
+  },
+  "node": "20.20.0",
+  "ttfautohint": "1.8.4",
+  "python_minor": "3.14"
+}

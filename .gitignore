@@ -1,0 +1,6 @@
+# Local build outputs and Python caches
+/.build/
+/dist/
+**/__pycache__/
+*.zip
+*.ttf

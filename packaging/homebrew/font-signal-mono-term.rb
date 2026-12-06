@@ -1,0 +1,26 @@
+cask "font-signal-mono-term" do
+  version "0.1.0"
+  sha256 "REPLACE_WITH_SHA256_FROM_BUILD"
+
+  url "https://github.com/dyriavin/signal-mono/releases/download/v#{version}/SignalMonoTerm-#{version}.zip"
+  name "Signal Mono Term"
+  desc "Programming typeface: Iosevka with JetBrains Mono ligatures"
+  homepage "https://github.com/dyriavin/signal-mono"
+
+  font "SignalMonoTerm-Thin.ttf"
+  font "SignalMonoTerm-ThinItalic.ttf"
+  font "SignalMonoTerm-ExtraLight.ttf"
+  font "SignalMonoTerm-ExtraLightItalic.ttf"
+  font "SignalMonoTerm-Light.ttf"
+  font "SignalMonoTerm-LightItalic.ttf"
+  font "SignalMonoTerm-Regular.ttf"
+  font "SignalMonoTerm-Italic.ttf"
+  font "SignalMonoTerm-Medium.ttf"
+  font "SignalMonoTerm-MediumItalic.ttf"
+  font "SignalMonoTerm-SemiBold.ttf"
+  font "SignalMonoTerm-SemiBoldItalic.ttf"
+  font "SignalMonoTerm-Bold.ttf"
+  font "SignalMonoTerm-BoldItalic.ttf"
+  font "SignalMonoTerm-ExtraBold.ttf"
+  font "SignalMonoTerm-ExtraBoldItalic.ttf"
+end
