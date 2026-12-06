@@ -93,7 +93,7 @@ A submission to Homebrew's core cask repo needs a notable public project; not at
 
 ## Verified
 
-A full build (all eight weights, both widths, both plans; Docker, Node 20, Debian bookworm, `--jobs 4`, about 17 minutes) ran end to end: compile, transplant, package. It produced 64 transplanted fonts, three zips of 32 fonts each, and both casks. All 64 fonts pass the browser font sanitizer (`ots`), every ligature cell is 600 wide (540 in SemiCondensed), and the README screenshots were rendered from them.
+A full build (all eight weights, both widths, both plans; Docker `node:20-bookworm` on aarch64, `--jobs 6`: compile about 11 minutes, transplant and package under 2) ran end to end. It produced 96 fonts (64 transplanted, 32 NL renamed), three zips of 32 fonts each with `LICENSE` and `NOTICE`, and both casks. `tools/check_fonts.py` passes on all 96: names and style bits, every ID 1 within 31 characters, and the browser font sanitizer (`ots`). Every ligature cell is 600 wide (540 in Cond), and the README screenshots were rendered from these fonts.
 
 Not yet run: the GitHub workflow, the tap, and a real install in Ghostty or VS Code.
 
