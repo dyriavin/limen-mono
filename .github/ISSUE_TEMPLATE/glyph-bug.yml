@@ -1,0 +1,55 @@
+name: Glyph bug
+description: A character or ligature looks wrong, clips, overlaps or has the wrong width.
+title: "glyph: "
+labels: ["glyph"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Limen Mono version
+      description: From the release name or the font's version string.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: family
+    attributes:
+      label: Family
+      options:
+        - Limen Mono
+        - Limen Mono Cond
+        - Limen Mono Term
+        - Limen Mono Term Cond
+        - Limen Mono NL
+        - Limen Mono NL Cond
+    validations:
+      required: true
+  - type: input
+    id: style
+    attributes:
+      label: Font file or style
+      placeholder: "LimenMonoCond-BoldItalic.ttf"
+    validations:
+      required: true
+  - type: input
+    id: text
+    attributes:
+      label: Characters or sequence
+      description: Paste the exact text, and the Unicode code point if you know it.
+      placeholder: "=> or U+2192"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App and OS
+      placeholder: "Ghostty 1.1, macOS 15"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you see and what you expected
+      description: A screenshot helps most; compare with JetBrains Mono or Iosevka if you can.
+    validations:
+      required: true

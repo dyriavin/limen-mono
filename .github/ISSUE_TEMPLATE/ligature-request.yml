@@ -1,0 +1,40 @@
+name: Ligature request
+description: Ask for another JetBrains Mono ligature or glyph in Limen Mono.
+title: "ligature: "
+labels: ["ligature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Limen Mono only takes ligatures that JetBrains Mono itself draws (see ligatures.toml).
+        You can try one locally first: add it to `sequences` in ligatures.toml and rebuild.
+  - type: input
+    id: sequence
+    attributes:
+      label: Sequence or character
+      placeholder: "<="
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - sequence (ligature)
+        - single glyph (replace Iosevka's drawing)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Where you use it
+      description: Language or tool, and why it helps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checks
+      options:
+        - label: JetBrains Mono shows this as a ligature (or the glyph I want).
+          required: true
