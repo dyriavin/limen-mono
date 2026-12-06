@@ -6,7 +6,7 @@ usage: check_fonts.py FONT_DIR [ZIP ...]
 For each .ttf: ID6 is the file name, names and fsSelection/macStyle match transplant.style_names
 for the font's own weight, slope and width; PostScript names and (ID1, ID2) pairs are unique;
 ots accepts the file. Each ZIP must hold LICENSE, NOTICE and 32 fonts. Exit 1 on any failure.
-Legacy family names (ID1) over 31 characters are warnings: old Windows apps cut them.
+Legacy family names (ID1) over 31 characters fail: old Windows apps cut them, and cut names can collide.
 """
 import subprocess
 import sys
@@ -25,7 +25,7 @@ def check_font(path):
     font = TTFont(path)
     os2, names = font["OS/2"], font["name"]
     got = {i: names.getDebugName(i) for i in (1, 2, 4, 6, 16, 17)}
-    family = (got[16] or got[1]).removesuffix(" Condensed")  # style_names adds it back from usWidthClass
+    family = (got[16] or got[1]).removesuffix(" Cond")  # style_names adds it back from usWidthClass
     want, fs_sel, mac = style_names(family, os2.usWeightClass, bool(os2.fsSelection & 1), os2.usWidthClass)
     errors = [f"ID{i} {got[i]!r} != {want.get(i)!r}" for i in got if got[i] != want.get(i)]
     if family not in FAMILIES:
@@ -50,9 +50,10 @@ def main():
             errors.append(f"duplicate PostScript name or (ID1, ID2) {pair}")
         seen_ps.add(got[6])
         seen_pair.add(pair)
-        warn = f"  warning: ID1 is {len(got[1])} chars" if len(got[1]) > 31 else ""
+        if len(got[1]) > 31:
+            errors.append(f"ID1 is {len(got[1])} chars, over 31")
         print(f"{'FAIL' if errors else 'ok  '} {path.name}: {got[16] or got[1]!r} / {got[17] or got[2]!r}, "
-              f"legacy {got[1]!r} / {got[2]!r}{warn}")
+              f"legacy {got[1]!r} / {got[2]!r}")
         for e in errors:
             print("     ", e)
         failed += bool(errors)

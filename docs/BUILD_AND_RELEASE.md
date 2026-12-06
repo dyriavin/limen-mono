@@ -31,18 +31,18 @@ Each width is its own family, so a terminal can name the family and need no styl
 | Width (usWidthClass) | Families |
 |---|---|
 | Normal, 600 (5) | Limen Mono · Limen Mono Term · Limen Mono NL |
-| SemiCondensed, 540 (4) | Limen Mono Condensed · Limen Mono Term Condensed · Limen Mono NL Condensed |
+| SemiCondensed, 540 (4) | Limen Mono Cond · Limen Mono Term Cond · Limen Mono NL Cond |
 
-The 540 cut is called "Condensed" in names and keeps usWidthClass 4 (SemiCondensed), which is what it is (90% of Normal).
+The 540 cut is called "Cond" in names (short, so every legacy name ID 1 fits the 31 characters old Windows apps keep; the longest is `Limen Mono Term Cond ExtraLight`, 31) and keeps usWidthClass 4 (SemiCondensed), which is what it is (90% of Normal).
 `transplant.style_names` sets the names from each font's own weight, slope and width:
 
 - Regular, Italic, Bold, Bold Italic are one RIBBI family: name ID 1 is the family, ID 2 the style, no IDs 16/17.
 - Other weights: ID 1 is `<family> <Weight>` with ID 2 `Regular` or `Italic`; IDs 16/17 hold the family and `<Weight> [Italic]`.
-- ID 6 and the file name: `LimenMonoTermCondensed-BoldItalic`, `LimenMono-Regular`, `LimenMonoNL-LightItalic`.
+- ID 6 and the file name: `LimenMonoTermCond-BoldItalic`, `LimenMono-Regular`, `LimenMonoNL-LightItalic`.
 - fsSelection REGULAR when ID 2 is `Regular`, BOLD and macStyle bold only for Bold, ITALIC and macStyle italic for italics. usWeightClass is 100-800; Regular is 400 though drawn at 450.
 - ID 0, 5, 8-11 carry the Limen Mono copyright line, `Version <VERSION>`, and credits; ID 13/14 keep the OFL text and URL.
 
-`tools/check_fonts.py <work-dir>/fonts [<work-dir>/dist/*.zip]` checks all of this and runs `ots` on every font. ID 1 is longer than 31 characters for some Condensed weights (e.g. `Limen Mono Term Condensed ExtraLight`); it prints a warning, since old Windows apps cut such names.
+`tools/check_fonts.py <work-dir>/fonts [<work-dir>/dist/*.zip]` checks all of this, fails any ID 1 over 31 characters, and runs `ots` on every font.
 
 ## What the transplant does
 

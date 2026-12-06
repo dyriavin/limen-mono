@@ -70,7 +70,7 @@ class TransplantTest(unittest.TestCase):
     def test_names(self):
         font = TTFont(self.out)
         names = font["name"]
-        self.assertEqual(names.getDebugName(1), "Limen Mono" + (" Condensed" if font["OS/2"].usWidthClass < 5 else ""))
+        self.assertEqual(names.getDebugName(1), "Limen Mono" + (" Cond" if font["OS/2"].usWidthClass < 5 else ""))
         self.assertEqual(names.getDebugName(2), "Regular")
         self.assertIsNone(names.getDebugName(16))
         self.assertEqual(font["OS/2"].fsSelection & 0x61, 0x40)

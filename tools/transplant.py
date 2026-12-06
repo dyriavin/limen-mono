@@ -156,10 +156,10 @@ CREDITS = {
 
 
 def style_names(family, weight_class, italic, width_class):
-    """Names and style bits for one font. Width class below 5 is its own family ("... Condensed").
+    """Names and style bits for one font. Width class below 5 is its own family ("... Cond", short so legacy ID 1 fits 31 chars).
     Regular/Italic/Bold/Bold Italic form the RIBBI family; any other weight gets a legacy family
     "<family> <Weight>" with Regular/Italic, and the typographic names (16/17) carry the real grouping."""
-    family += " Condensed" if width_class < 5 else ""
+    family += " Cond" if width_class < 5 else ""
     weight = WEIGHTS[weight_class]
     typo = " ".join(w for w in (weight if weight != "Regular" or not italic else "", "Italic" if italic else "") if w)
     ribbi = weight in ("Regular", "Bold")

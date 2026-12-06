@@ -50,14 +50,14 @@ class StyleTests(unittest.TestCase):
 class NameTests(unittest.TestCase):
     def test_ribbi_styles_share_one_family(self):
         cases = {
-            (400, False): ("Regular", 0x40, 0, "LimenMonoTermCondensed-Regular"),
-            (400, True): ("Italic", 0x01, 2, "LimenMonoTermCondensed-Italic"),
-            (700, False): ("Bold", 0x20, 1, "LimenMonoTermCondensed-Bold"),
-            (700, True): ("Bold Italic", 0x21, 3, "LimenMonoTermCondensed-BoldItalic"),
+            (400, False): ("Regular", 0x40, 0, "LimenMonoTermCond-Regular"),
+            (400, True): ("Italic", 0x01, 2, "LimenMonoTermCond-Italic"),
+            (700, False): ("Bold", 0x20, 1, "LimenMonoTermCond-Bold"),
+            (700, True): ("Bold Italic", 0x21, 3, "LimenMonoTermCond-BoldItalic"),
         }
         for (weight, italic), (style, fs, mac, ps) in cases.items():
             names, fs_selection, mac_style = transplant.style_names("Limen Mono Term", weight, italic, 4)
-            self.assertEqual((names[1], names[2], names[6]), ("Limen Mono Term Condensed", style, ps))
+            self.assertEqual((names[1], names[2], names[6]), ("Limen Mono Term Cond", style, ps))
             self.assertEqual((fs_selection, mac_style), (fs, mac))
             self.assertNotIn(16, names)
 
@@ -70,8 +70,8 @@ class NameTests(unittest.TestCase):
         self.assertEqual((fs_selection, mac_style), (0x01, 2))
         names, fs_selection, _ = transplant.style_names("Limen Mono NL", 600, False, 4)
         self.assertEqual((names[1], names[2], names[6], names[16], names[17]),
-                         ("Limen Mono NL Condensed SemiBold", "Regular", "LimenMonoNLCondensed-SemiBold",
-                          "Limen Mono NL Condensed", "SemiBold"))
+                         ("Limen Mono NL Cond SemiBold", "Regular", "LimenMonoNLCond-SemiBold",
+                          "Limen Mono NL Cond", "SemiBold"))
         self.assertEqual(fs_selection, 0x40)
 
     def test_nl_description_has_no_ligatures(self):
@@ -88,12 +88,18 @@ class NameTests(unittest.TestCase):
             transplant.set_names(fb.font, family)
             self.assertEqual("JetBrains" in fb.font["name"].getDebugName(10), ligatures, family)
 
+    def test_every_legacy_family_fits_31_chars(self):
+        longest = max((transplant.style_names(f, w, i, wd)[0][1] for f in ("Limen Mono", "Limen Mono Term", "Limen Mono NL")
+                       for w in transplant.WEIGHTS for i in (False, True) for wd in (4, 5)), key=len)
+        self.assertEqual(longest, "Limen Mono Term Cond ExtraLight")
+        self.assertLessEqual(len(longest), 31)
+
     def test_zip_takes_the_family_and_its_condensed_twin_only(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for n in ("LimenMono-Bold", "LimenMonoCondensed-Bold", "LimenMonoTerm-Bold", "LimenMonoTermCondensed-Bold"):
+            for n in ("LimenMono-Bold", "LimenMonoCond-Bold", "LimenMonoTerm-Bold", "LimenMonoTermCond-Bold"):
                 (Path(tmp) / f"{n}.ttf").write_bytes(b"")
             got = [p.stem for p in build.zip_fonts(Path(tmp), "LimenMono")]
-        self.assertEqual(got, ["LimenMono-Bold", "LimenMonoCondensed-Bold"])
+        self.assertEqual(got, ["LimenMono-Bold", "LimenMonoCond-Bold"])
 
 
 class CaskTests(unittest.TestCase):

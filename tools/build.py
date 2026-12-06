@@ -56,8 +56,8 @@ def instance_donor(variable_path, out_path, wght):
 
 
 def zip_fonts(folder, prefix):
-    """A zip's fonts: the family and its Condensed twin ('LimenMono-*' does not match 'LimenMonoTerm-*')."""
-    return sorted([*folder.glob(f"{prefix}-*.ttf"), *folder.glob(f"{prefix}Condensed-*.ttf")])
+    """A zip's fonts: the family and its Cond twin ('LimenMono-*' does not match 'LimenMonoTerm-*')."""
+    return sorted([*folder.glob(f"{prefix}-*.ttf"), *folder.glob(f"{prefix}Cond-*.ttf")])
 
 
 def render_cask(template, token, name, zip_path, version):
@@ -119,7 +119,7 @@ def jetbrains(work):
 
 def transplant_all(work, ligatures):
     """Write every final font into work/fonts as <PostScript name>.ttf: the transplanted
-    Limen Mono and Limen Mono Term, and Limen Mono NL renamed (SemiCondensed -&gt; "... Condensed")."""
+    Limen Mono and Limen Mono Term, and Limen Mono NL renamed (SemiCondensed -&gt; "... Cond")."""
     import transplant
     from fontTools.ttLib import TTFont
 
