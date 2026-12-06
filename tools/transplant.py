@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Give an Iosevka-built font JetBrains Mono's ligatures and punctuation.
 
-usage: transplant.py BASE.ttf JETBRAINS.ttf OUT.ttf [--family "Signal Mono"] [--config ligatures.toml]
+usage: transplant.py BASE.ttf JETBRAINS.ttf OUT.ttf [--family "Limen Mono"] [--config ligatures.toml]
 
-BASE is a Signal Mono NL build (Iosevka ligatures off). JETBRAINS is the
+BASE is a Limen Mono NL build (Iosevka ligatures off). JETBRAINS is the
 matching-weight static JetBrains Mono TTF. Both are 1000 upm; donor glyphs are
 squeezed to the base's cell (600 normal, 540 SemiCondensed).
 ligatures.toml lists the characters and text sequences to take from JetBrains.
@@ -26,6 +26,7 @@ from fontTools.ttLib.tables import otTables as ot
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "ligatures.toml"
 VERSION = (DEFAULT_CONFIG.parent / "VERSION").read_text().strip()
+REPO = "dyriavin/limen-mono"  # GitHub slug: the one place to change it (casks, name table)
 PREFIX = "jb."
 
 
@@ -146,11 +147,11 @@ def add_calt(base, sequences):
 WEIGHTS = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold"}
 CREDITS = {
     0: "Copyright 2015-2026 Renzhi Li (Iosevka); 2025 Ahmed Hatem (Ioskeley Mono); "
-    "2020 The JetBrains Mono Project Authors (JetBrains Mono); 2026 Alexander Dyriavin (Signal Mono)",
+    "2020 The JetBrains Mono Project Authors (JetBrains Mono); 2026 Alexander Dyriavin (Limen Mono)",
     8: "Alexander Dyriavin",
     9: "Alexander Dyriavin, based on Iosevka by Renzhi Li and JetBrains Mono by The JetBrains Mono Project Authors",
-    10: "Signal Mono: Iosevka with JetBrains Mono ligatures. A Modified Version of Iosevka and JetBrains Mono under OFL 1.1.",
-    11: "https://github.com/dyriavin/signal-mono",
+    10: "Limen Mono: Iosevka with JetBrains Mono ligatures. A Modified Version of Iosevka and JetBrains Mono under OFL 1.1.",
+    11: f"https://github.com/{REPO}",
 }
 
 
@@ -183,7 +184,7 @@ def set_names(font, family):
     names, fs_selection, mac_style = style_names(family, os2.usWeightClass, bool(os2.fsSelection & 1), os2.usWidthClass)
     table = font["name"]
     names.update(CREDITS)
-    names[5] = f"Version {VERSION}"  # Signal Mono's version, not Iosevka's
+    names[5] = f"Version {VERSION}"  # Limen Mono's version, not Iosevka's
     names[3] = f"{names[6]};{VERSION}"
     table.names = [r for r in table.names if r.nameID not in (*names, 16, 17, 18, 21, 22)]
     for nid, text in names.items():
@@ -248,7 +249,7 @@ def main():
     p.add_argument("base")
     p.add_argument("jetbrains")
     p.add_argument("out")
-    p.add_argument("--family", default="Signal Mono")
+    p.add_argument("--family", default="Limen Mono")
     p.add_argument("--config", default=DEFAULT_CONFIG, help="ligatures.toml (default: the repo's)")
     a = p.parse_args()
     transplant(a.base, a.jetbrains, a.out, a.family, a.config)

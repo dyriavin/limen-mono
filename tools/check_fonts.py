@@ -18,7 +18,7 @@ from fontTools.ttLib import TTFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from transplant import style_names  # noqa: E402
 
-FAMILIES = ("Signal Mono", "Signal Mono Term", "Signal Mono NL")
+FAMILIES = ("Limen Mono", "Limen Mono Term", "Limen Mono NL")
 
 
 def check_font(path):

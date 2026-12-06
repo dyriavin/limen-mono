@@ -1,8 +1,8 @@
 """Shaping and sanitizer checks for tools/transplant.py.
 
-Needs two fonts: SIGNAL_BASE (a Signal Mono NL Regular TTF from the Iosevka build)
-and SIGNAL_JB (JetBrains Mono Regular TTF of the same weight). Optional
-SIGNAL_BASE_BOLD (a Signal Mono NL Bold TTF) for the per-weight naming check.
+Needs two fonts: LIMEN_BASE (a Limen Mono NL Regular TTF from the Iosevka build)
+and LIMEN_JB (JetBrains Mono Regular TTF of the same weight). Optional
+LIMEN_BASE_BOLD (a Limen Mono NL Bold TTF) for the per-weight naming check.
 """
 import os
 import subprocess
@@ -17,8 +17,8 @@ from fontTools.ttLib import TTFont
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import transplant  # noqa: E402
 
-BASE, JB = os.environ.get("SIGNAL_BASE"), os.environ.get("SIGNAL_JB")
-BASE_BOLD = os.environ.get("SIGNAL_BASE_BOLD")
+BASE, JB = os.environ.get("LIMEN_BASE"), os.environ.get("LIMEN_JB")
+BASE_BOLD = os.environ.get("LIMEN_BASE_BOLD")
 
 
 class ScaleTest(unittest.TestCase):
@@ -36,13 +36,13 @@ def shape(path, text):
     return [(font.glyph_to_string(i.codepoint), p.x_advance) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
 
 
-@unittest.skipUnless(BASE and JB, "set SIGNAL_BASE and SIGNAL_JB to the Regular TTFs")
+@unittest.skipUnless(BASE and JB, "set LIMEN_BASE and LIMEN_JB to the Regular TTFs")
 class TransplantTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.dir = tempfile.TemporaryDirectory()
         cls.out = os.path.join(cls.dir.name, "out.ttf")
-        transplant.transplant(BASE, JB, cls.out, "Signal Mono")
+        transplant.transplant(BASE, JB, cls.out, "Limen Mono")
 
     @classmethod
     def tearDownClass(cls):
@@ -70,16 +70,16 @@ class TransplantTest(unittest.TestCase):
     def test_names(self):
         font = TTFont(self.out)
         names = font["name"]
-        self.assertEqual(names.getDebugName(1), "Signal Mono" + (" Condensed" if font["OS/2"].usWidthClass < 5 else ""))
+        self.assertEqual(names.getDebugName(1), "Limen Mono" + (" Condensed" if font["OS/2"].usWidthClass < 5 else ""))
         self.assertEqual(names.getDebugName(2), "Regular")
         self.assertIsNone(names.getDebugName(16))
         self.assertEqual(font["OS/2"].fsSelection & 0x61, 0x40)
         self.assertNotIn("Iosevka", names.getDebugName(10))
 
-    @unittest.skipUnless(BASE_BOLD, "set SIGNAL_BASE_BOLD to a Signal Mono NL Bold TTF")
+    @unittest.skipUnless(BASE_BOLD, "set LIMEN_BASE_BOLD to a Limen Mono NL Bold TTF")
     def test_bold_keeps_its_style_names(self):
         out = os.path.join(self.dir.name, "bold.ttf")
-        transplant.transplant(BASE_BOLD, JB, out, "Signal Mono")
+        transplant.transplant(BASE_BOLD, JB, out, "Limen Mono")
         after = TTFont(out)
         self.assertEqual(after["name"].getDebugName(2), "Bold")
         self.assertTrue(after["name"].getDebugName(6).endswith("-Bold"))
@@ -92,7 +92,7 @@ class TransplantTest(unittest.TestCase):
 
     def test_extra_sequences_from_config(self):
         out = os.path.join(self.dir.name, "extra.ttf")
-        transplant.transplant(BASE, JB, out, "Signal Mono", self.config(["->", "<=", "|>"]))
+        transplant.transplant(BASE, JB, out, "Limen Mono", self.config(["->", "<=", "|>"]))
         for text in ("<=", "|>"):
             cells = shape(out, "a " + text)
             self.assertEqual([g for g, _ in cells[:3]], ["a", "space", "space"], text)
@@ -101,7 +101,7 @@ class TransplantTest(unittest.TestCase):
     def test_sequence_without_ligature_is_skipped(self):
         out = os.path.join(self.dir.name, "skip.ttf")
         with self.assertWarns(UserWarning):
-            transplant.transplant(BASE, JB, out, "Signal Mono", self.config(["->", "ab"]))
+            transplant.transplant(BASE, JB, out, "Limen Mono", self.config(["->", "ab"]))
         self.assertEqual([g for g, _ in shape(out, "ab")], ["a", "b"])
         self.assertEqual(shape(out, "->")[-1][0], "jb.hyphen_greater.liga")
 
