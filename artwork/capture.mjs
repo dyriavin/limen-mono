@@ -5,6 +5,8 @@
 // DIST_DIR: the folder with the release zips, listed in the terminal view (default .build/dist)
 // Fails before rendering if a font is missing or does not load, so no view falls back to a system font.
 // Compresses with pngquant when it is on PATH; otherwise the PNGs are written as Chrome made them.
+// The committed PNGs were quantised afterwards with Pillow: quantize(128 colours, median cut, no dither), optimize=True.
+// shortcut: ligatures.toml is read with single-line regexes; a multi-line sequences array throws, parse TOML if that changes.
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";

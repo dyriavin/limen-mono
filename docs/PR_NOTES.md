@@ -1,5 +1,3 @@
-# PR notes
-
 ## About text and alt-texts
 
 ### GitHub About field

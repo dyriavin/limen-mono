@@ -125,7 +125,8 @@ brew install --cask dyriavin/tap/font-limen-mono-term   # Limen Mono Term and Li
 ### Manual
 
 Each release has three zips: `LimenMono-<version>.zip`, `LimenMonoTerm-<version>.zip` and `LimenMonoNL-<version>.zip`.
-Each holds 32 `.ttf` files (both widths, eight weights, upright and italic) and the licence.
+Each holds 32 `.ttf` files (both widths, eight weights, upright and italic), the licence and a notice.
+No release is published yet; until the first one, [build from source](#build-from-source).
 
 - **macOS:** open the `.ttf` files in Font Book and choose Install, or copy them to `~/Library/Fonts`.
 - **Linux:** copy them to `~/.local/share/fonts`, then run `fc-cache -f`.
