@@ -43,7 +43,9 @@ Checked on real built fonts (`SignalMonoTerm-Regular.ttf`, `SignalMonoTerm-BoldI
 | 13 licence | OFL 1.1 text | OK |
 | 14 licence URL | `https://openfontlicense.org/` | OK |
 
-Fix (NAMING lane, told): set `namingOverride` in both plans of `private-build-plans.toml` (Iosevka reads `copyright`, `manufacturer`, `designer`, `description`, `urlVendor`, `license`, `licenseURL`, `version` from it; see `packages/font/src/naming/index.mjs`), for example:
+**Status:** fixed on `feat/naming` (`tools/transplant.py` post-pass on all fonts, NL included): ID0 lists all four copyright holders, ID5 = `Version <VERSION>`, ID8/9 = Alexander Dyriavin (9 credits Iosevka and JetBrains Mono), ID10 = a Limen Mono description stating it is a Modified Version under OFL 1.1, ID11 = the repo URL. Not re-checked here on a font built from that branch.
+
+The audit's original suggestion was to set `namingOverride` in both plans of `private-build-plans.toml` (Iosevka reads `copyright`, `manufacturer`, `designer`, `description`, `urlVendor`, `license`, `licenseURL`, `version` from it; see `packages/font/src/naming/index.mjs`), for example:
 
 ```toml
 namingOverride.copyright = "Copyright 2015-2026 Renzhi Li (Iosevka); 2025 Ahmed Hatem (Ioskeley Mono); 2020 The JetBrains Mono Project Authors; 2026 Alexander Dyriavin (Limen Mono)"
@@ -52,6 +54,10 @@ namingOverride.designer = "Alexander Dyriavin, based on Iosevka (Belleve Invis) 
 namingOverride.description = "Limen Mono: Iosevka with JetBrains Mono ligatures and punctuation. Modified Version under the SIL Open Font License 1.1."
 namingOverride.urlVendor = "https://github.com/dyriavin/limen-mono"
 ```
+
+## NOTICE
+
+`NOTICE` (written on `feat/naming`, shipped in every zip) audited: lists Iosevka, Ioskeley Mono and JetBrains Mono with copyright lines and URLs, states OFL 1.1 with the full text in LICENSE, no Reserved Font Names, no endorsement, and the Limen Mono copyright. Consistent with LICENSE and the upstream files; no changes needed.
 
 ## Name search
 
