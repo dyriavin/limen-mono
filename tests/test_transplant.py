@@ -74,7 +74,7 @@ class TransplantTest(unittest.TestCase):
         self.assertEqual(names.getDebugName(2), "Regular")
         self.assertIsNone(names.getDebugName(16))
         self.assertEqual(font["OS/2"].fsSelection & 0x61, 0x40)
-        self.assertNotIn("Iosevka", names.getDebugName(10))
+        self.assertTrue(names.getDebugName(10).startswith("Limen Mono:"))
 
     @unittest.skipUnless(BASE_BOLD, "set LIMEN_BASE_BOLD to a Limen Mono NL Bold TTF")
     def test_bold_keeps_its_style_names(self):
