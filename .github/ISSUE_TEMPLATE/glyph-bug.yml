@@ -17,18 +17,18 @@ body:
       label: Family
       options:
         - Limen Mono
-        - Limen Mono Condensed
+        - Limen Mono Cond
         - Limen Mono Term
-        - Limen Mono Term Condensed
+        - Limen Mono Term Cond
         - Limen Mono NL
-        - Limen Mono NL Condensed
+        - Limen Mono NL Cond
     validations:
       required: true
   - type: input
     id: style
     attributes:
       label: Font file or style
-      placeholder: "LimenMonoCondensed-BoldItalic.ttf"
+      placeholder: "LimenMonoCond-BoldItalic.ttf"
     validations:
       required: true
   - type: input
