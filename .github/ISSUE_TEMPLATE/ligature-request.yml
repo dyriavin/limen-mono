@@ -1,12 +1,12 @@
 name: Ligature request
-description: Ask for another JetBrains Mono ligature or glyph in Signal Mono.
+description: Ask for another JetBrains Mono ligature or glyph in Limen Mono.
 title: "ligature: "
 labels: ["ligature"]
 body:
   - type: markdown
     attributes:
       value: |
-        Signal Mono only takes ligatures that JetBrains Mono itself draws (see ligatures.toml).
+        Limen Mono only takes ligatures that JetBrains Mono itself draws (see ligatures.toml).
         You can try one locally first: add it to `sequences` in ligatures.toml and rebuild.
   - type: input
     id: sequence

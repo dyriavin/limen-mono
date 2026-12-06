@@ -1,6 +1,6 @@
-# Contributing to Signal Mono
+# Contributing to Limen Mono
 
-Thanks for helping. Signal Mono is a build: Iosevka compiled from `private-build-plans.toml`, then JetBrains Mono's ligatures and punctuation added by `tools/transplant.py` from the list in `ligatures.toml`. Most changes touch one of those three files.
+Thanks for helping. Limen Mono is a build: Iosevka compiled from `private-build-plans.toml`, then JetBrains Mono's ligatures and punctuation added by `tools/transplant.py` from the list in `ligatures.toml`. Most changes touch one of those three files.
 
 ## Reporting
 
@@ -19,7 +19,7 @@ python -m venv .venv && .venv/bin/pip install -r tools/requirements.txt -r tests
 .venv/bin/python tools/build.py all --work-dir .build --weights Regular   # smoke build
 ```
 
-Run `test_transplant.py` too if you change `transplant.py` or `ligatures.toml` (it needs `SIGNAL_BASE` and `SIGNAL_JB`, see the build doc). A change that alters glyphs should include a before/after screenshot.
+Run `test_transplant.py` too if you change `transplant.py` or `ligatures.toml` (it needs `LIMEN_BASE` and `LIMEN_JB`, see the build doc). A change that alters glyphs should include a before/after screenshot.
 
 ## Commit messages: Conventional Commits
 
@@ -43,7 +43,7 @@ Pull requests are squash-merged, so the PR title must follow the same format.
 
 ## Licence
 
-Signal Mono is under the SIL Open Font License 1.1 ([LICENSE](LICENSE)). By contributing you agree your contribution is released under the same licence. Don't add glyphs or code from fonts under other licences.
+Limen Mono is under the SIL Open Font License 1.1 ([LICENSE](LICENSE)). By contributing you agree your contribution is released under the same licence. Don't add glyphs or code from fonts under other licences.
 
 ## Conduct
 

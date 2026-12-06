@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use Signal Mono, please cite it as below."
+message: "If you use Limen Mono, please cite it as below."
 type: software
-title: "Signal Mono"
+title: "Limen Mono"
 abstract: "A programming typeface: Iosevka's letters with JetBrains Mono's ligatures and punctuation."
 authors:
   - family-names: Dyriavin
     given-names: Alexander
-repository-code: "https://github.com/dyriavin/signal-mono"
-url: "https://github.com/dyriavin/signal-mono"
+repository-code: "https://github.com/dyriavin/limen-mono"
+url: "https://github.com/dyriavin/limen-mono"
 license: OFL-1.1
 keywords:
   - font

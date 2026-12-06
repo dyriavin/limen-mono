@@ -6,7 +6,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Signal Mono version
+      label: Limen Mono version
       description: From the release name or the font's version string.
       placeholder: "1.0.0"
     validations:
@@ -16,16 +16,16 @@ body:
     attributes:
       label: Family
       options:
-        - Signal Mono
-        - Signal Mono Term
-        - Signal Mono NL
+        - Limen Mono
+        - Limen Mono Term
+        - Limen Mono NL
     validations:
       required: true
   - type: input
     id: style
     attributes:
       label: Font file or style
-      placeholder: "SignalMono-SemiCondensedBoldItalic.ttf"
+      placeholder: "LimenMono-SemiCondensedBoldItalic.ttf"
     validations:
       required: true
   - type: input

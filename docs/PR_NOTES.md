@@ -11,5 +11,5 @@ Topics: `font`, `fonts`, `typeface`, `monospace`, `monospaced-font`, `programmin
 Apply after the owner agrees:
 
 ```sh
-gh repo edit dyriavin/signal-mono --description "..." --add-topic font,typeface,monospace,...
+gh repo edit dyriavin/limen-mono --description "..." --add-topic font,typeface,monospace,...
 ```

@@ -8,7 +8,7 @@ The maintainer may remove comments, commits or issues that break these rules and
 
 ## Reporting
 
-Report problems privately to the maintainer through GitHub's private reporting (**Security > Report a vulnerability**, https://github.com/dyriavin/signal-mono/security/advisories/new, and say it is a conduct report). Reports are kept confidential.
+Report problems privately to the maintainer through GitHub's private reporting (**Security > Report a vulnerability**, https://github.com/dyriavin/limen-mono/security/advisories/new, and say it is a conduct report). Reports are kept confidential.
 
 ## Attribution
 
