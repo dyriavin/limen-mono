@@ -54,7 +54,7 @@ JetBrains Mono draws a ligature as blank cells plus one wide glyph in the last c
 ## ligatures.toml
 
 ```toml
-glyphs = "!$+;`{}"
+glyphs = "!$+;`{}~"
 sequences = [
   # arrows
   "->", "=>", "==>", "-->", "<-", "<--", "<==", "<=>", ...   # 75 in all, grouped by kind

@@ -9,7 +9,7 @@
 # Not here because JetBrains Mono 2.304 does not ligate them: ** += -= *= ~= =~ !~
 # (and ..= &&= ---> only join their first characters, so "..", "&&" and "---" cover them).
 
-glyphs = "!$+;`{}"
+glyphs = "!$+;`{}~"
 
 sequences = [
   # arrows

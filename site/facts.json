@@ -8,7 +8,7 @@
  "cellCond": 540,
  "italicAngle": -12.0,
  "ligatures": {
-  "glyphs": "!$+;`{}",
+  "glyphs": "!$+;`{}~",
   "sequences": [
    "->",
    "=>",

@@ -46,7 +46,7 @@ Limen Mono is a free, open-source programming typeface. The letters are
 - **Limen Mono NF:** Limen Mono Term with every [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) icon (Powerline, Font Awesome, Material Design, Devicons, Octicons, Codicons and more), for Powerlevel10k, Starship and icon-aware `ls`. Same letters, ligatures and cell.
 - **Two widths:** Normal (600 units) and Cond, a condensed cut (540 units, 90%) that fits about 11% more columns in the same window. Cond installs as its own family, such as `Limen Mono Cond`.
 - **Eight weights,** Thin to ExtraBold, each with an italic: 32 styles per family and 96 font files in all.
-- **JetBrains Mono ligatures,** 75 of them: arrows `-> => ==> --> <- <-- <== <=> <==> <-> ->> <<- =>> >- -< >>- -<< ~> <~ |> <| <|>`, comparisons `== === != !== =/= >= <= <>`, `&& || !! << >> <<< >>>`, assignments `:= ::= |= ||= /= ^= <<= >>=`, `:: ::: .. ... ..< ?. ?? ?:`, comments and markup `// /// /* /** */ <!-- </ /> </> ## ### ---`, and `++ -- ;; |- -| #{ #[ #( #? #_`. Plus JetBrains' drawings of `! $ + ; ` { }`. Nothing joins inside a longer run of one character (`====`, `////`), and other sequences stay plain until you add them.
+- **JetBrains Mono ligatures,** 75 of them: arrows `-> => ==> --> <- <-- <== <=> <==> <-> ->> <<- =>> >- -< >>- -<< ~> <~ |> <| <|>`, comparisons `== === != !== =/= >= <= <>`, `&& || !! << >> <<< >>>`, assignments `:= ::= |= ||= /= ^= <<= >>=`, `:: ::: .. ... ..< ?. ?? ?:`, comments and markup `// /// /* /** */ <!-- </ /> </> ## ### ---`, and `++ -- ;; |- -| #{ #[ #( #? #_`. Plus JetBrains' drawings of `` ! $ + ; ` { } ~ ``. Nothing joins inside a longer run of one character (`====`, `////`), and other sequences stay plain until you add them.
 - **Easy to tell apart:** dotted zero, serifed `i`, `l` and `I`, open `6` and `9`, single-storey `g`.
 - **Latin and Cyrillic** in every style.
 - **SIL Open Font License 1.1.** Free to use, embed, modify and redistribute.
@@ -86,7 +86,7 @@ More on the site: **[dyriavin.github.io/limen-mono](https://dyriavin.github.io/l
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Ligatures.png">
-    <img src="assets/readme/Ligatures-Light.png" alt="Every sequence in ligatures.toml, plain with ligatures off beside the JetBrains Mono ligature, plus the seven single glyphs taken from JetBrains Mono beside Iosevka's drawings" width="100%">
+    <img src="assets/readme/Ligatures-Light.png" alt="Every sequence in ligatures.toml, plain with ligatures off beside the JetBrains Mono ligature, plus the eight single glyphs taken from JetBrains Mono beside Iosevka's drawings" width="100%">
   </picture>
 </p>
 
@@ -203,7 +203,7 @@ use Settings → Editor → Color Scheme → Console Font.
 **Change the list.** Which glyphs and sequences come from JetBrains Mono is set in one file, [`ligatures.toml`](./ligatures.toml):
 
 ```toml
-glyphs = "!$+;`{}"
+glyphs = "!$+;`{}~"
 sequences = [
   # arrows
   "->", "=>", "==>", "-->", "<-", "<--", "<==", "<=>", ...
