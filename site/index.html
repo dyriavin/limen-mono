@@ -319,19 +319,20 @@ src
     <div class="head">
       <div class="kh">06 · Install</div>
       <h2 id="i-h">Get it into your tools</h2>
-      <p class="lead">Use the family name <code>Limen Mono</code> in editors and <code>Limen Mono Term</code> in terminals; add <code>Cond</code> for the narrow width. <code>Limen Mono NL</code> has no ligatures, for apps that cannot turn them off.</p>
+      <p class="lead">Use the family name <code>Limen Mono</code> in editors and <code>Limen Mono Term</code> in terminals; add <code>Cond</code> for the narrow width. <code>Limen Mono NL</code> has no ligatures, for apps that cannot turn them off. <code>Limen Mono NF</code> is Limen Mono Term with the Nerd Fonts icons, for Powerlevel10k and Starship.</p>
     </div>
     <div class="hair install">
       <div class="card">
         <h3>Homebrew</h3>
         <p>macOS. One cask per family; each holds both widths.</p>
         <div class="block"><pre id="i-brew">brew install --cask dyriavin/tap/font-limen-mono
-brew install --cask dyriavin/tap/font-limen-mono-term</pre><button class="copy" type="button" data-copy="i-brew" aria-label="Copy the Homebrew commands"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
+brew install --cask dyriavin/tap/font-limen-mono-term
+brew install --cask dyriavin/tap/font-limen-mono-nerd-font</pre><button class="copy" type="button" data-copy="i-brew" aria-label="Copy the Homebrew commands"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
         <p class="note">If Homebrew refuses to load from an untrusted tap, run <code>brew trust dyriavin/tap</code> first. Limen Mono NL has no cask; take its zip from the release.</p>
       </div>
       <div class="card">
         <h3>Manual</h3>
-        <p>Each <a href="https://github.com/dyriavin/limen-mono/releases/latest">release</a> has three zips, one per family: <code>LimenMono</code>, <code>LimenMonoTerm</code> and <code>LimenMonoNL</code>. Each holds 32 <code>.ttf</code> files, the licence and a notice.</p>
+        <p>Each <a href="https://github.com/dyriavin/limen-mono/releases/latest">release</a> has four zips, one per family: <code>LimenMono</code>, <code>LimenMonoTerm</code>, <code>LimenMonoNL</code> and <code>LimenMonoNF</code>. Each holds 32 <code>.ttf</code> files, the licence and a notice.</p>
         <ul>
           <li><b>macOS:</b> open the files in Font Book and choose Install.</li>
           <li><b>Linux:</b> copy them to <code>~/.local/share/fonts</code>, then run <code>fc-cache -f</code>.</li>
@@ -344,7 +345,8 @@ brew install --cask dyriavin/tap/font-limen-mono-term</pre><button class="copy" 
         <div class="block"><pre id="i-ghostty">font-family = "Limen Mono Term"
 font-size = 14
 # narrower: font-family = "Limen Mono Term Cond"
-# no ligatures: font-feature = -calt</pre><button class="copy" type="button" data-copy="i-ghostty" aria-label="Copy the Ghostty config"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
+# no ligatures: font-feature = -calt
+# icons (Powerlevel10k): font-family = "Limen Mono NF"</pre><button class="copy" type="button" data-copy="i-ghostty" aria-label="Copy the Ghostty config"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
       </div>
       <div class="card">
         <h3>VS Code</h3>
@@ -355,6 +357,7 @@ font-size = 14
   "editor.fontSize": 14,
   "terminal.integrated.fontFamily": "'Limen Mono Term'"
 }</pre><button class="copy" type="button" data-copy="i-vscode" aria-label="Copy the VS Code settings"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
+        <p class="note">Powerlevel10k: set the terminal font to <code>Limen Mono NF</code> (VS Code: <code>"terminal.integrated.fontFamily": "'Limen Mono NF'"</code>), restart the terminal, then run <code>p10k configure</code>.</p>
       </div>
     </div>
   </div>

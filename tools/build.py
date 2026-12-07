@@ -2,11 +2,12 @@
 """Build Limen Mono: Iosevka compile -> JetBrains Mono transplant -> release zips.
 
   tools/build.py all --work-dir .build [--weights Regular,Bold] [--jobs 2] [--ligatures ligatures.toml]
-  tools/build.py compile|transplant|package --work-dir .build
+  tools/build.py compile|transplant|nerd|package --work-dir .build [--zips LimenMonoNF]
 
 compile    clone the pinned Iosevka, build the two NL plans (needs node, npm, ttfautohint)
 transplant add JetBrains Mono's ligatures and punctuation to every compiled font; name all fonts
-package    write dist zips (LimenMono, LimenMonoTerm, LimenMonoNL; LICENSE and NOTICE in each) and the Homebrew casks
+nerd       patch Limen Mono Term (both widths) with every Nerd Fonts icon -> Limen Mono NF (needs Docker)
+package    write dist zips (LimenMono, LimenMonoTerm, LimenMonoNL, LimenMonoNF; LICENSE and NOTICE in each) and the Homebrew casks
 """
 import argparse
 import hashlib
@@ -27,8 +28,13 @@ ALL_WEIGHTS = ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "
 # Regular is drawn at 450, so its JetBrains donor is the variable font instanced at 450.
 DONOR_WEIGHT = {"Regular": 450, "Italic": 450}
 # Homebrew casks: zip prefix -> (cask token, display name)
-CASKS = {"LimenMono": ("font-limen-mono", "Limen Mono"), "LimenMonoTerm": ("font-limen-mono-term", "Limen Mono Term")}
-ZIPS = ["LimenMono", "LimenMonoTerm", "LimenMonoNL"]  # each holds its family in both widths
+CASKS = {
+    "LimenMono": ("font-limen-mono", "Limen Mono"),
+    "LimenMonoTerm": ("font-limen-mono-term", "Limen Mono Term"),
+    "LimenMonoNF": ("font-limen-mono-nerd-font", "Limen Mono NF"),
+}
+ZIPS = ["LimenMono", "LimenMonoTerm", "LimenMonoNL", "LimenMonoNF"]  # each holds its family in both widths
+NOTICES = {"LimenMonoNF": ROOT / "packaging" / "nerd-font" / "NOTICE"}  # zips whose fonts carry more than the root NOTICE covers
 sys.path.insert(0, str(ROOT / "tools"))
 
 
@@ -146,10 +152,49 @@ def transplant_all(work, ligatures):
             print("transplanted", f"{ps}.ttf", flush=True)
 
 
-def package(work):
+def patcher_cmd(src, out, jobs):
+    """The pinned Nerd Fonts patcher over every font in src. Default glyph width, not --mono: icons keep a
+    one-cell advance and may overhang into the next cell, the variant Powerlevel10k's own font uses."""
+    nerd = LOCK["nerd_fonts_patcher"]
+    return ["docker", "run", "--rm", "-e", f"PN={jobs}", "-v", f"{src}:/in", "-v", f"{out}:/out",
+            f"{nerd['image']}@{nerd['digest']}", "--complete", "--quiet", "--no-progressbars"]
+
+
+def nerd(work, jobs):
+    """Patch Limen Mono Term (both widths) into work/fonts as Limen Mono NF. The patcher writes to its
+    input (head flags), so it gets copies; its output is renamed with the same naming as every family."""
+    import shutil
+
+    import transplant
+    from fontTools.ttLib import TTFont
+
+    fonts, src, out = work / "fonts", work / "nerd" / "in", work / "nerd" / "out"
+    for d in (src, out):
+        if d.exists():
+            sys.exit(f"{d} exists; use a fresh work dir")
+        d.mkdir(parents=True)
+    terms = zip_fonts(fonts, "LimenMonoTerm")
+    if not terms:
+        sys.exit("no Limen Mono Term fonts to patch")
+    for f in terms:
+        shutil.copy(f, src)
+    run(patcher_cmd(src, out, jobs))
+    patched = sorted(out.glob("*.ttf"))
+    if len(patched) != len(terms):
+        sys.exit(f"patcher wrote {len(patched)} fonts for {len(terms)} inputs")
+    for f in patched:
+        font = TTFont(f)
+        font["post"].isFixedPitch = 1  # FontForge clears it; the advances are Limen Mono Term's, which sets it
+        font["OS/2"].fsSelection &= ~0x100  # FontForge sets WWS; "... Cond" families are not WWS
+        ps = transplant.set_names(font, "Limen Mono NF")
+        font.save(fonts / f"{ps}.ttf")
+        print("patched", f"{ps}.ttf", flush=True)
+
+
+def package(work, zips=ZIPS):
     dist = work / "dist"
     dist.mkdir(exist_ok=True)
-    for prefix in ZIPS:
+    for prefix in zips:
         name = f"{prefix}-{VERSION}.zip"
         fonts = zip_fonts(work / "fonts", prefix)
         if not fonts:
@@ -158,14 +203,16 @@ def package(work):
         if target.exists():
             sys.exit(f"{target} exists; use a fresh work dir")
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
-            for doc in ("LICENSE", "NOTICE"):
-                z.write(ROOT / doc, doc)
+            z.write(ROOT / "LICENSE", "LICENSE")
+            z.write(NOTICES.get(prefix, ROOT / "NOTICE"), "NOTICE")
             for f in fonts:
                 z.write(f, f.name)
         digest = hashlib.sha256(target.read_bytes()).hexdigest()
         print(f"{target.name}  {len(fonts)} fonts  sha256 {digest}", flush=True)
     template = (ROOT / "packaging" / "homebrew" / "cask.rb.in").read_text()
     for prefix, (token, display) in CASKS.items():
+        if prefix not in zips:
+            continue
         cask = dist / f"{token}.rb"
         cask.write_text(render_cask(template, token, display, dist / f"{prefix}-{VERSION}.zip", VERSION))
         print("cask", cask.name, flush=True)
@@ -173,24 +220,30 @@ def package(work):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("op", choices=["compile", "transplant", "package", "all"])
+    p.add_argument("op", choices=["compile", "transplant", "nerd", "package", "all"])
     p.add_argument("--work-dir", required=True, type=Path)
     p.add_argument("--weights", default=",".join(ALL_WEIGHTS), help="comma list; fewer than all is a smoke build")
-    p.add_argument("--jobs", type=int, default=2)
+    p.add_argument("--jobs", type=int, default=2, help="parallel Iosevka build jobs and Nerd Fonts patcher jobs")
+    p.add_argument("--zips", default=",".join(ZIPS), help="comma list of zips for package (CI packages Limen Mono NF in its own job)")
     p.add_argument("--ligatures", type=Path, default=ROOT / "ligatures.toml", help="glyphs and sequences taken from JetBrains Mono")
     a = p.parse_args()
     weights = a.weights.split(",")
     unknown = set(weights) - set(ALL_WEIGHTS)
     if unknown:
         sys.exit(f"unknown weights: {sorted(unknown)}")
+    zips = a.zips.split(",")
+    if set(zips) - set(ZIPS):
+        sys.exit(f"unknown zips: {sorted(set(zips) - set(ZIPS))}")
     work = a.work_dir.resolve()
     work.mkdir(parents=True, exist_ok=True)
     if a.op in ("compile", "all"):
         compile_(work, weights, a.jobs)
     if a.op in ("transplant", "all"):
         transplant_all(work, a.ligatures.resolve())
+    if a.op in ("nerd", "all"):
+        nerd(work, a.jobs)
     if a.op in ("package", "all"):
-        package(work)
+        package(work, zips)
 
 
 if __name__ == "__main__":

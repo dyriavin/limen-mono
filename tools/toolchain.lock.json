@@ -12,5 +12,12 @@
   },
   "node": "20.20.0",
   "ttfautohint": "1.8.4",
-  "python_minor": "3.14"
+  "python_minor": "3.14",
+  "nerd_fonts_patcher": {
+    "image": "nerdfonts/patcher",
+    "digest": "sha256:5afde49c2b29eb5628bcae0b5e814acc32d39335631228d6532455f9dbe02d3a",
+    "version": "3.5.1",
+    "script_version": "4.27.3",
+    "revision": "50d375afcdd3a214631329c0e49b9e93555a31d4"
+  }
 }

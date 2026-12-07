@@ -84,22 +84,54 @@ class NameTests(unittest.TestCase):
         fb.setupCharacterMap({})
         fb.setupOS2(usWeightClass=400, usWidthClass=5)
         fb.setupHead()
-        for family, ligatures in (("Limen Mono NL", False), ("Limen Mono", True)):
+        for family, ligatures in (("Limen Mono NL", False), ("Limen Mono", True), ("Limen Mono NF", True)):
             transplant.set_names(fb.font, family)
             self.assertEqual("JetBrains" in fb.font["name"].getDebugName(10), ligatures, family)
+            self.assertEqual("Nerd Fonts" in fb.font["name"].getDebugName(0), family.endswith(" NF"), family)
 
     def test_every_legacy_family_fits_31_chars(self):
-        longest = max((transplant.style_names(f, w, i, wd)[0][1] for f in ("Limen Mono", "Limen Mono Term", "Limen Mono NL")
+        longest = max((transplant.style_names(f, w, i, wd)[0][1] for f in ("Limen Mono", "Limen Mono Term", "Limen Mono NL", "Limen Mono NF")
                        for w in transplant.WEIGHTS for i in (False, True) for wd in (4, 5)), key=len)
         self.assertEqual(longest, "Limen Mono Term Cond ExtraLight")
         self.assertLessEqual(len(longest), 31)
 
     def test_zip_takes_the_family_and_its_condensed_twin_only(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for n in ("LimenMono-Bold", "LimenMonoCond-Bold", "LimenMonoTerm-Bold", "LimenMonoTermCond-Bold"):
+            for n in ("LimenMono-Bold", "LimenMonoCond-Bold", "LimenMonoTerm-Bold", "LimenMonoTermCond-Bold",
+                      "LimenMonoNF-Bold", "LimenMonoNFCond-Bold"):
                 (Path(tmp) / f"{n}.ttf").write_bytes(b"")
-            got = [p.stem for p in build.zip_fonts(Path(tmp), "LimenMono")]
-        self.assertEqual(got, ["LimenMono-Bold", "LimenMonoCond-Bold"])
+            got = {p: [f.stem for f in build.zip_fonts(Path(tmp), p)] for p in ("LimenMono", "LimenMonoTerm", "LimenMonoNF")}
+        self.assertEqual(got, {
+            "LimenMono": ["LimenMono-Bold", "LimenMonoCond-Bold"],
+            "LimenMonoTerm": ["LimenMonoTerm-Bold", "LimenMonoTermCond-Bold"],
+            "LimenMonoNF": ["LimenMonoNF-Bold", "LimenMonoNFCond-Bold"],
+        })
+
+    def test_nerd_font_names(self):
+        names, fs_selection, _ = transplant.style_names("Limen Mono NF", 200, False, 4)
+        self.assertEqual((names[1], names[6], names[16]),
+                         ("Limen Mono NF Cond ExtraLight", "LimenMonoNFCond-ExtraLight", "Limen Mono NF Cond"))
+        names, fs_selection, mac_style = transplant.style_names("Limen Mono NF", 700, True, 5)
+        self.assertEqual((names[1], names[2], names[6], fs_selection, mac_style),
+                         ("Limen Mono NF", "Bold Italic", "LimenMonoNF-BoldItalic", 0x21, 3))
+
+
+class NerdTests(unittest.TestCase):
+    def test_patcher_is_pinned_by_digest(self):
+        cmd = build.patcher_cmd(Path("/a"), Path("/b"), 4)
+        image = next(c for c in cmd if c.startswith("nerdfonts/patcher@"))
+        self.assertRegex(image, r"@sha256:[0-9a-f]{64}$")
+        self.assertIn("PN=4", cmd)
+        self.assertIn("--complete", cmd)
+        self.assertNotIn("--mono", cmd)
+        self.assertIn("/a:/in", cmd)  # writable: the patcher fixes head flags through its input
+
+    def test_nerd_zip_has_its_own_notice(self):
+        text = build.NOTICES["LimenMonoNF"].read_text()
+        for credit in ("Iosevka", "JetBrains Mono", "Nerd Fonts", "Font Awesome", "Material Design Icons", "Codicons",
+                       "Pomicons", "Weather Icons", "Apache License", "CC BY 4.0", "Permission is hereby granted"):
+            self.assertIn(credit, text)
+        self.assertEqual(build.CASKS["LimenMonoNF"], ("font-limen-mono-nerd-font", "Limen Mono NF"))
 
 
 class CaskTests(unittest.TestCase):

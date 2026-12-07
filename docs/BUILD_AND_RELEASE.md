@@ -1,11 +1,11 @@
 # Build and release
 
 `tools/build.py` is the whole pipeline (`tools/check_fonts.py` checks its output). It runs Iosevka's own build, then adds JetBrains Mono's glyphs (as listed in `ligatures.toml`), then zips and writes the Homebrew casks.
-Exact tool versions live in `tools/toolchain.lock.json`: Iosevka tag and commit, JetBrains Mono release and sha256, Node 20.20.0, ttfautohint 1.8.4.
+Exact tool versions live in `tools/toolchain.lock.json`: Iosevka tag and commit, JetBrains Mono release and sha256, Node 20.20.0, ttfautohint 1.8.4, and the Nerd Fonts patcher image (`nerdfonts/patcher`, patcher 3.5.1) pinned by digest.
 
 ## Prerequisites
 
-Node 20 with npm, ttfautohint, Git, Python 3.11 or newer.
+Node 20 with npm, ttfautohint, Git, Python 3.11 or newer. Docker for the `nerd` step (and so for `all`).
 
 ```sh
 python -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
@@ -22,7 +22,8 @@ A work directory must be new for `package`. On a Mac without ttfautohint, run th
 |---|---|
 | `compile` | clones Iosevka at the locked tag, checks the commit, copies `private-build-plans.toml`, runs `npm install` and `npm run build -- ttf::LimenMonoNL ttf::LimenMonoTermNL`; each plan builds both widths (Normal 600, SemiCondensed 540), so eight weights give 32 fonts per plan |
 | `transplant` | for each compiled font, `tools/transplant.py` takes the same-weight JetBrains Mono (downloaded once, sha256 checked) and writes the Limen Mono / Limen Mono Term font, using the glyphs and sequences in `--ligatures` (default `ligatures.toml`). A SemiCondensed font uses the same donor as its Normal twin; the donor glyphs are squeezed to the 540 cell. Regular is drawn at weight 450 (see the plan), so its donor is JetBrains Mono's variable font instanced at 450 with fontTools. Every final font, Limen Mono NL included, is named here (see [Font names](#font-names)) and written to `<work-dir>/fonts/<PostScript name>.ttf` |
-| `package` | writes `LimenMono-<version>.zip`, `LimenMonoTerm-…`, `LimenMonoNL-…` into `<work-dir>/dist`, each with both widths of its family (32 fonts), `LICENSE` and `NOTICE`, prints each sha256, and renders the casks `dist/font-limen-mono.rb` and `dist/font-limen-mono-term.rb` from `packaging/homebrew/cask.rb.in` (the zip's real sha256 and font list filled in) |
+| `nerd` | copies Limen Mono Term (both widths, 32 fonts) to `<work-dir>/nerd/in` and runs the pinned `nerdfonts/patcher` image over them with `--complete` (every icon set), `--jobs` fonts at a time. The patcher writes into its input (head flags), hence the copies. Each patched font gets `post.isFixedPitch` back (FontForge clears it; the advances are Limen Mono Term's), loses the WWS bit FontForge sets, is named "Limen Mono NF" by `transplant.set_names` and written to `<work-dir>/fonts` (`LimenMonoNF-Regular.ttf`, `LimenMonoNFCond-BoldItalic.ttf`). Default glyph width, not `--mono`: icons keep a one-cell advance and may overhang into the next cell, the variant Powerlevel10k's MesloLGS NF uses; `--mono` shrinks each icon into one cell |
+| `package` | writes `LimenMono-<version>.zip`, `LimenMonoTerm-…`, `LimenMonoNL-…`, `LimenMonoNF-…` (or those named by `--zips`) into `<work-dir>/dist`, each with both widths of its family (32 fonts), `LICENSE` and `NOTICE` (for Limen Mono NF, `packaging/nerd-font/NOTICE`: the base notice plus every icon set, its licence, the MIT and Apache 2.0 texts), prints each sha256, and renders the casks `dist/font-limen-mono.rb`, `dist/font-limen-mono-term.rb` and `dist/font-limen-mono-nerd-font.rb` from `packaging/homebrew/cask.rb.in` (the zip's real sha256 and font list filled in) |
 
 ## Font names
 
@@ -33,6 +34,8 @@ Each width is its own family, so a terminal can name the family and need no styl
 | Normal, 600 (5) | Limen Mono · Limen Mono Term · Limen Mono NL |
 | SemiCondensed, 540 (4) | Limen Mono Cond · Limen Mono Term Cond · Limen Mono NL Cond |
 
+Limen Mono NF and Limen Mono NF Cond follow the same rules (longest ID 1: `Limen Mono NF Cond ExtraLight`, 29). Their ID 0 adds the Nerd Fonts credit and ID 10 points to the icon licences in NOTICE.
+
 The 540 cut is called "Cond" in names (short, so every legacy name ID 1 fits the 31 characters old Windows apps keep; the longest is `Limen Mono Term Cond ExtraLight`, 31) and keeps usWidthClass 4 (SemiCondensed), which is what it is (90% of Normal).
 `transplant.style_names` sets the names from each font's own weight, slope and width:
 
@@ -42,7 +45,7 @@ The 540 cut is called "Cond" in names (short, so every legacy name ID 1 fits the
 - fsSelection REGULAR when ID 2 is `Regular`, BOLD and macStyle bold only for Bold, ITALIC and macStyle italic for italics. usWeightClass is 100-800; Regular is 400 though drawn at 450.
 - ID 0, 5, 8-11 carry the Limen Mono copyright line, `Version <VERSION>`, and credits; ID 13/14 keep the OFL text and URL.
 
-`tools/check_fonts.py <work-dir>/fonts [<work-dir>/dist/*.zip]` checks all of this, fails any ID 1 over 31 characters, and runs `ots` on every font.
+`tools/check_fonts.py <work-dir>/fonts [<work-dir>/dist/*.zip]` checks all of this, fails any ID 1 over 31 characters, and runs `ots` on every font. For Limen Mono NF it also checks `isFixedPitch`, that every advance is 0, one cell or two cells (as in Limen Mono Term), that `->` still shapes as one ligature over two cells, and that the Powerline and a few Nerd Fonts icons are present at one cell.
 
 ## What the transplant does
 
@@ -84,8 +87,9 @@ LIMEN_BASE=<LimenMonoNL-Regular.ttf> LIMEN_JB=<JetBrainsMono-Regular.ttf> .venv/
 Releases are automatic and tag-only. `.github/workflows/build.yml` runs on every push to `main` (the default branch) and on manual dispatch:
 
 1. **plan** (contents: read): runs `test_build.py` and `test_release.py`, then `scripts/release.py` reads the Conventional Commits since the highest `v*` tag. `feat` bumps minor; `fix`, `perf`, `refactor` bump patch; `type!:` or a `BREAKING CHANGE:` footer bumps major, or minor while the version is 0.x. `docs`, `chore`, `ci`, `test`, `style`, `build` and non-conventional subjects release nothing. With no tag yet, the first releasable push ships `VERSION` (0.1.0) unchanged.
-2. **build** (only when a release is due, or on a dry run): writes the computed version to `VERSION`, builds all fonts, checks them with `tools/check_fonts.py` (ots) and uploads the three zips and two casks. The Iosevka clone with its `node_modules` and the JetBrains Mono download are cached, keyed on `tools/toolchain.lock.json` and `private-build-plans.toml`.
-3. **release** (only on `main`, not a dry run; the only job with contents: write): commits `VERSION` and the new `CHANGELOG.md` section on a detached commit, pushes only its tag `vX.Y.Z`, and runs `gh release create` with the zips and casks. `main` is never pushed, so no branch-protection bypass is needed and nothing re-triggers the workflow (pushes made with `GITHUB_TOKEN` start no workflows). The released `CHANGELOG.md` lives in each tag and in the release notes; the copy on `main` stays the seed.
+2. **build** (only when a release is due, or on a dry run): writes the computed version to `VERSION`, builds the 96 fonts (`compile`, `transplant`, `package --zips LimenMono,LimenMonoTerm,LimenMonoNL`), checks them with `tools/check_fonts.py` (ots) and uploads the three zips and two casks as artifact `limen-mono`.
+   **nerd-font** (after build, 60-minute timeout): takes the 32 Limen Mono Term fonts from that artifact's `LimenMonoTerm` zip, runs `build.py nerd` (Docker) and `package --zips LimenMonoNF`, checks the fonts and uploads `LimenMonoNF-<version>.zip` and `font-limen-mono-nerd-font.rb` as artifact `limen-mono-nerd-font`. It is its own job so the build job's 120 minutes are not shared with the patcher. The Iosevka clone with its `node_modules` and the JetBrains Mono download are cached, keyed on `tools/toolchain.lock.json` and `private-build-plans.toml`.
+3. **release** (only on `main`, not a dry run; the only job with contents: write): downloads both artifacts into `dist/` (four zips, three casks), commits `VERSION` and the new `CHANGELOG.md` section on a detached commit, pushes only its tag `vX.Y.Z`, and runs `gh release create` with the zips and casks. `main` is never pushed, so no branch-protection bypass is needed and nothing re-triggers the workflow (pushes made with `GITHUB_TOKEN` start no workflows). The released `CHANGELOG.md` lives in each tag and in the release notes; the copy on `main` stays the seed.
 4. **tap**: with the `TAP_TOKEN` secret set, the casks are copied to `Casks/` in `dyriavin/homebrew-tap` and committed to its default branch; without it the step is skipped with a notice.
 
 Dry run: `gh workflow run build.yml --ref <branch> -f dry_run=true` computes the version and builds, without tag, release or tap. A concurrency group keeps releases from overlapping; dry runs run on their own.
@@ -108,7 +112,9 @@ The README images are blocks of the site in `site/`. `python site/subset.py .bui
 
 A full build (all eight weights, both widths, both plans; Docker `node:20-bookworm` on aarch64, `--jobs 6`: compile about 11 minutes, transplant and package under 2) ran end to end. It produced 96 fonts (64 transplanted, 32 NL renamed), three zips of 32 fonts each with `LICENSE` and `NOTICE`, and both casks. `tools/check_fonts.py` passes on all 96: names and style bits, every ID 1 within 31 characters, and the browser font sanitizer (`ots`). Every ligature cell is 600 wide (540 in Cond), and the README screenshots were rendered from these fonts.
 
-Not yet run: the GitHub workflow, the tap, and a real install in Ghostty or VS Code.
+Limen Mono NF: `build.py nerd --jobs 10` then `package` on that build's 96 fonts (Docker on an arm64 Mac, image pinned in the lock) took 191 s for the 32 patched fonts; an earlier run of the same patch took 598 s while the machine was busy. `check_fonts.py` passes on all 128 fonts and the four zips. Advances, `->`/`===`/`!=` shaping and the hinting tables (`fpgm`, `prep`, `cvt`, `gasp`) match Limen Mono Term; FontForge moves some maths italic points by 1 unit, and the patcher replaces the Braille block and the Powerline glyphs with its own (box drawing stays Iosevka's).
+
+Not yet run: the GitHub workflow (the nerd-font job included), the tap, and a real install in Ghostty or VS Code.
 
 ## Known limits
 

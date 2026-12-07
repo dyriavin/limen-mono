@@ -186,6 +186,10 @@ def set_names(font, family):
     names.update(CREDITS)
     if family.endswith(" NL"):  # NL takes nothing from JetBrains Mono
         names[10] = "Limen Mono NL: Limen Mono's letters without ligatures. A Modified Version of Iosevka under OFL 1.1."
+    if family.endswith(" NF"):  # the icons come under their own licences
+        names[0] += "; Ryan L McIntyre and the icon authors (Nerd Fonts icons, see NOTICE)"
+        names[10] = ("Limen Mono NF: Limen Mono Term with the Nerd Fonts icons. A Modified Version of Iosevka and "
+                     "JetBrains Mono under OFL 1.1; the icons' licences are listed in NOTICE.")
     names[5] = f"Version {VERSION}"  # Limen Mono's version, not Iosevka's
     names[3] = f"{names[6]};{VERSION}"
     table.names = [r for r in table.names if r.nameID not in (*names, 16, 17, 18, 21, 22)]
