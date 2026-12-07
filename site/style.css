@@ -250,14 +250,15 @@ select{height:28px;border:1px solid var(--border-strong);border-radius:var(--r-s
 .lig.wide .before{font-family:"Limen Mono NL Web",var(--mono)}
 @media (max-width:520px){.lig.wide{grid-column:auto}.lig .pair{font-size:28px;line-height:40px}.lig.wide .pair{font-size:22px}}
 .compare{display:flex;align-items:center;gap:var(--s4);margin-bottom:var(--s6);flex-wrap:wrap}
-.amb{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.amb{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .amb figure{padding:var(--s5);display:grid;gap:var(--s3)}
-.amb .g{font:400 64px/72px var(--mono);font-feature-settings:"calt" 0;white-space:pre}
+.amb .g{font:400 56px/64px var(--mono);font-feature-settings:"calt" 0;white-space:pre}
 .amb figcaption{font:400 12px/16px var(--mono);color:var(--text-subtle)}
+@media (max-width:520px){.amb{grid-template-columns:repeat(2,minmax(0,1fr))}.amb .g{font-size:40px;line-height:48px}}
 
 /* weights */
 .ramp{border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
-.ramp .row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--s6);padding:var(--s3) var(--s5);border-top:1px solid var(--border);font:28px/40px var(--mono);white-space:nowrap}
+.ramp .row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--s6);padding:var(--s3) var(--s5);border-top:1px solid var(--border);font:26px/40px var(--mono);white-space:nowrap}
 .ramp .row:first-child{border-top:0}
 .ramp .row>span{overflow:hidden;text-overflow:clip}
 .ramp .lab{font:400 12px/16px var(--mono);color:var(--text-subtle);display:flex;justify-content:space-between}
@@ -318,5 +319,7 @@ footer .r{margin-left:auto}
 html.shot body{width:1280px;padding:var(--s12) var(--s16)}
 html.shot .top,html.shot footer,html.shot .scenebar,html.shot [data-shot]:not(.shown),html.shot section.band:not(:has(.shown)),html.shot .hero:not(.shown){display:none}
 html.shot section.band{padding:0;border:0}
+html.shot .head:not(.shown .head){display:none}
+html.shot [data-shot]{margin-top:0!important}
 html.shot .wrap{padding:0;max-width:none}
 html.shot .cursor{animation:none}
