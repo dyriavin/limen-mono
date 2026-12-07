@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Hero.png">
-    <img src="assets/readme/Hero-Light.png" alt="Limen Mono specimen: the name in large type, the tagline, and a TypeScript snippet whose arrows and comparisons render as JetBrains Mono ligatures" width="100%">
+    <img src="assets/readme/Hero-Light.png" alt="Limen Mono: the name in large type, the tagline, a specimen of letters and JetBrains Mono ligatures, and the family's numbers: 11,371 glyphs, 8 weights, 2 widths, 10 ligatures, 3 families, SIL OFL" width="100%">
   </picture>
 </p>
 
@@ -19,6 +19,8 @@
 </p>
 
 <p align="center">
+  <a href="https://dyriavin.github.io/limen-mono/"><strong>Website</strong></a>
+  &nbsp;·&nbsp;
   <a href="#gallery"><strong>Gallery</strong></a>
   &nbsp;·&nbsp;
   <a href="#install"><strong>Install</strong></a>
@@ -50,66 +52,66 @@ Limen Mono is a free, open-source programming typeface. The letters are
 
 ## Gallery
 
+More on the site: **[dyriavin.github.io/limen-mono](https://dyriavin.github.io/limen-mono/)**, with live scenes, a weight and width switcher and a tester.
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Specimen.png">
-    <img src="assets/readme/Specimen-Light.png" alt="Limen Mono Regular character set: upper and lower case ASCII, accented Latin, Cyrillic upper and lower case, numerals with fractions and currency, ASCII punctuation, quotes, dashes and arrows" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Editor.png">
+    <img src="assets/readme/Editor-Light.png" alt="An editor window in Limen Mono at 14px: file tree, tabs, and a TypeScript file whose arrows and comparisons render as JetBrains Mono ligatures" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Ambiguous.png">
-    <img src="assets/readme/Ambiguous-Light.png" alt="Easily confused characters side by side in Limen Mono: 0 O o, 1 l I and bar, 5 S, B 8, and rn beside m" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Terminal.png">
+    <img src="assets/readme/Terminal-Light.png" alt="A terminal window in Limen Mono Term: git log with a branch graph, go test output with a failure, a tree listing in box drawing and bars in block elements" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Diff.png">
+    <img src="assets/readme/Diff-Light.png" alt="A split diff review in Limen Mono at 13px: a Go function before and after, added and removed lines marked with plus and minus, and a review comment" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Logs.png">
+    <img src="assets/readme/Logs-Light.png" alt="A log viewer in Limen Mono at 13px: timestamps, levels shown by glyph and word (info, ok, warn, error, debug), services and messages" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Ligatures.png">
-    <img src="assets/readme/Ligatures-Light.png" alt="Every sequence in ligatures.toml, plain in Limen Mono NL on the left and as a JetBrains Mono ligature in Limen Mono on the right, plus the seven single glyphs taken from JetBrains Mono" width="100%">
+    <img src="assets/readme/Ligatures-Light.png" alt="Every sequence in ligatures.toml, plain with ligatures off beside the JetBrains Mono ligature, plus the seven single glyphs taken from JetBrains Mono beside Iosevka's drawings" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Code.png">
-    <img src="assets/readme/Code-Light.png" alt="Four code panels in Limen Mono Regular: Go, TypeScript, Python and Rust with syntax colours and arrow and comparison ligatures" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Ambiguous.png">
+    <img src="assets/readme/Ambiguous-Light.png" alt="Easily confused characters in Limen Mono: 0 O o, 1 l I and bar, i l and exclamation mark, 5 S $, B 8 &amp;, 6 9 g, rn beside m, braces and brackets, quotes and backtick, punctuation" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Weights.png">
-    <img src="assets/readme/Weights-Light.png" alt="Limen Mono in eight weights from Thin 100 to ExtraBold 800, upright and italic, each line showing arrows, a dotted zero, g, not-equal and 69" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Italic.png">
-    <img src="assets/readme/Italic-Light.png" alt="The same Rust snippet, English pangram and Russian pangram in Limen Mono Regular and Italic side by side" width="100%">
+    <img src="assets/readme/Weights-Light.png" alt="Limen Mono in eight weights from Thin 100 to ExtraBold 800, upright and italic, each line showing an arrow function with a not-equal ligature" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Widths.png">
-    <img src="assets/readme/Widths-Light.png" alt="The same three lines of TypeScript at 24px in the same window: Limen Mono fits fewer columns than Limen Mono Cond" width="100%">
+    <img src="assets/readme/Widths-Light.png" alt="The same three lines of TypeScript at 18px in the same box: Limen Mono fits fewer columns than Limen Mono Cond" width="100%">
   </picture>
 </p>
 
-<sub>Same code, size and window. Each column count is the window width divided by the cell width measured from the font file.</sub>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Terminal.png">
-    <img src="assets/readme/Terminal-Light.png" alt="A terminal session in Limen Mono Term with ANSI colours: jq printing JSON, a git diff of ligatures.toml, a listing of the release zips and a shell test" width="100%">
-  </picture>
-</p>
-
-<sub>An HTML rendering of the real Limen Mono Term font with ANSI colours, not a screenshot of a terminal.
-Every image here is rendered from the built font files by [`artwork/capture.mjs`](./artwork/capture.mjs).</sub>
+<sub>Column counts are measured from the loaded fonts. Every image here is a block of the site, set in subsets of the
+built font files and rendered by [`artwork/capture.mjs`](./artwork/capture.mjs); none is a screenshot of a real app.</sub>
 
 ## Install
 
@@ -231,7 +233,8 @@ Needs Node 20, ttfautohint, Git and Python 3.11+. A full build takes about 17 mi
 ```sh
 python -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 .venv/bin/python tools/build.py all --work-dir .build
-node artwork/capture.mjs        # re-renders the README images from .build/fonts
+python site/subset.py .build/fonts   # subsets the fonts for the site (needs fonttools, brotli, uharfbuzz)
+node artwork/capture.mjs             # re-renders the README images from site/
 ```
 
 ## FAQ
