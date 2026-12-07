@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limen Mono · a typeface between structure and expression</title>
+<meta name="description" content="Limen Mono is a free programming typeface: Iosevka's compact letters with JetBrains Mono's arrows and punctuation. Eight weights, two widths, Latin and Cyrillic, SIL OFL 1.1.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Limen Mono">
+<meta property="og:description" content="A typeface between structure and expression.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{const t=localStorage.getItem("theme")||new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="fonts/LimenMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Limen Mono, top of page">Limen<b>_</b>Mono</a>
+    <nav aria-label="Sections">
+      <a href="#scenes">Scenes</a><a href="#ligatures">Ligatures</a><a href="#weights">Weights</a><a href="#tester">Try it</a><a href="#install">Install</a>
+    </nav>
+    <button class="iconbtn" type="button" id="theme" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="iconbtn" href="https://github.com/dyriavin/limen-mono" aria-label="Limen Mono on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top" data-shot="hero">
+  <div class="wrap">
+    <div class="grid12">
+      <div class="hero-copy">
+        <div class="kh rise">Programming typeface <b data-fact="version">v0.1.0</b></div>
+        <h1 class="rise">Limen<span>Mono</span></h1>
+        <p class="tagline rise">A typeface between structure and expression.</p>
+        <p class="lead rise">Iosevka's compact letters, built with Ioskeley Mono's design settings, with JetBrains Mono's arrows and punctuation copied in. For editors and terminals.</p>
+        <div class="actions">
+          <a class="btn btn-default" href="https://github.com/dyriavin/limen-mono/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download</a>
+          <a class="btn btn-outline" href="https://github.com/dyriavin/limen-mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Source on GitHub</a>
+        </div>
+        <div class="brew">
+          <div class="cmd"><code id="brew-cmd">brew install --cask dyriavin/tap/font-limen-mono</code><button class="copy" type="button" data-copy="brew-cmd" aria-label="Copy the Homebrew command"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
+          <p class="note">macOS. If Homebrew refuses to load from an untrusted tap, run <code>brew trust dyriavin/tap</code> first.</p>
+        </div>
+      </div>
+      <figure class="hero-spec" aria-label="Specimen">
+        <div class="glyphs" aria-hidden="true"><span>Aa</span><span>Яж</span><span>0O</span><span>Il1</span><span class="acc">=&gt;</span><span class="acc">!=</span><span>g</span><span class="acc">{}</span></div>
+        <figcaption><span>Regular · 56px</span><span>accent: from JetBrains Mono</span></figcaption>
+      </figure>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b data-fact="glyphs">11,371</b><span>glyphs per font</span></div>
+      <div class="kpi"><b>8</b><span>weights, Thin to ExtraBold, each with an italic</span></div>
+      <div class="kpi"><b>2</b><span>widths: <span data-fact="cell">600</span> and <span data-fact="cellCond">540</span> units</span></div>
+      <div class="kpi"><b data-fact="ligCount">10</b><span>ligatures, plus <span data-fact="glyphCount">7</span> glyphs from JetBrains Mono</span></div>
+      <div class="kpi"><b>3</b><span>families: Limen Mono, Term, NL</span></div>
+      <div class="kpi"><b>OFL</b><span>SIL Open Font License 1.1</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="band" id="scenes" aria-labelledby="scenes-h">
+  <div class="wrap">
+    <div class="head">
+      <div class="kh">01 · In use</div>
+      <h2 id="scenes-h">Where you will read it all day</h2>
+      <p class="lead">Four everyday screens, set live in Limen Mono. These are HTML, not screenshots: change the width and weight and every scene follows.</p>
+    </div>
+    <div class="scenebar" role="group" aria-label="Scene type settings">
+      <div class="ctl"><span id="lbl-w">Width</span><div class="seg" data-scene="wdth" aria-labelledby="lbl-w"><button type="button" data-v="100%" aria-pressed="true">Normal</button><button type="button" data-v="90%" aria-pressed="false">Cond</button></div></div>
+      <div class="ctl"><span id="lbl-g">Weight</span><div class="seg" data-scene="wght" aria-labelledby="lbl-g"><button type="button" data-v="300" aria-pressed="false">Light</button><button type="button" data-v="400" aria-pressed="true">Regular</button><button type="button" data-v="500" aria-pressed="false">Medium</button><button type="button" data-v="700" aria-pressed="false">Bold</button></div></div>
+      <label class="switch"><input type="checkbox" id="scene-lig" checked> Ligatures</label>
+    </div>
+    <div class="scenes" id="scene-root">
+      <figure class="scene" data-shot="editor">
+        <figcaption><b>Editor</b><span>TypeScript · 14px</span></figcaption>
+        <div class="app">
+          <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">backoff.ts · ledger</span><span class="spacer"></span></div>
+          <div class="editor">
+            <nav class="tree" aria-label="Sample file tree">
+              <div class="h">EXPLORER</div>
+              <ul>
+                <li class="dir">ledger</li>
+                <li class="dir" style="--d:1">src</li>
+                <li style="--d:2">clock.ts</li>
+                <li class="dir" style="--d:2">scheduler</li>
+                <li class="on" style="--d:3">backoff.ts <span class="m">M</span></li>
+                <li style="--d:3">types.ts</li>
+                <li style="--d:3">worker.ts <span class="n">U</span></li>
+                <li class="dir" style="--d:2">report</li>
+                <li style="--d:3">totals.ts</li>
+                <li style="--d:1">package.json</li>
+                <li style="--d:1">tsconfig.json</li>
+              </ul>
+            </nav>
+            <div style="min-width:0">
+              <div class="tabs"><span class="on">backoff.ts</span><span>types.ts</span><span>worker.ts</span></div>
+              <div class="crumbs">src › scheduler › backoff.ts › drain</div>
+              <div class="code scroll"><pre class="ln" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+<span class="cur">16</span>
+17
+18
+19
+20
+21
+22
+23
+24</pre><pre data-lang="ts">import { clock, type Clock } from "../clock";
+import type { Job, JobState } from "./types";
+
+/** Delay before the next attempt: doubles each time, capped, with jitter. */
+export function backoff(attempt: number, base = 250, cap = 30_000): number {
+  const raw = Math.min(cap, base * 2 ** attempt);
+  return Math.round(raw / 2 + Math.random() * (raw / 2));
+}
+
+export const due = (jobs: Job[], now: Clock = clock): Job[] =&gt;
+  jobs.filter((job) =&gt; job.state !== "done" &amp;&amp; job.nextAt &lt;= now());
+
+export async function drain(queue: Job[], run: (job: Job) =&gt; Promise&lt;JobState&gt;) {
+  for (const job of due(queue)) {
+    const state = await run(job);
+    if (state === "failed" &amp;&amp; job.attempt &lt; 5) {
+      job.attempt += 1;
+      job.nextAt = clock() + backoff(job.attempt);
+    } else if (state != null) {
+      job.state = state;
+    }
+  }
+  return queue.length - due(queue).length; // left for the next tick -&gt; 0 when idle
+}</pre></div>
+            </div>
+          </div>
+          <div class="status"><span>main ↑1</span><span class="ok">✓ 0 problems</span><span class="r">Ln 16, Col 23</span><span>UTF-8</span><span>LF</span><span>TypeScript</span></div>
+        </div>
+      </figure>
+
+      <figure class="scene" data-shot="terminal">
+        <figcaption><b>Terminal</b><span>Limen Mono Term · 14px · box drawing and block elements</span></figcaption>
+        <div class="app term">
+          <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">~/src/ledger · zsh</span><span class="spacer"></span></div>
+          <div class="term-split">
+            <div class="scroll"><pre><span class="pr">~/src/ledger</span> <span class="br">main</span> <span class="d">↑1</span> $ git log --oneline --graph -6
+* <span class="y">3f9c2e1</span> <span class="cy">(HEAD -&gt; main)</span> parse: accept ISO week dates
+* <span class="y">a07b44d</span> report: totals per account =&gt; csv
+|\
+| * <span class="y">91d0c3a</span> import: skip rows where amount == 0
+| * <span class="y">7e21b09</span> import: wrap read errors with the line
+|/
+* <span class="y">5be2f80</span> cli: --since accepts relative dates
+<span class="pr">~/src/ledger</span> <span class="br">main</span> <span class="d">↑1</span> $ go test ./...
+<span class="g">ok</span>  	ledger/parse    0.412s
+<span class="g">ok</span>  	ledger/report   0.208s
+<span class="r b">--- FAIL:</span> TestImportSkipsZero (0.00s)
+    import_test.go:48: got 3 rows, want 2
+<span class="r b">FAIL</span>	ledger/import   0.117s
+<span class="pr">~/src/ledger</span> <span class="br">main</span> <span class="d">↑1</span> $ <span class="cursor"> </span></pre></div>
+            <div class="scroll"><pre><span class="d">$</span> tree src
+src
+├── cli
+│   ├── flags.go
+│   └── main.go
+├── import
+│   ├── csv.go
+│   └── import_test.go
+├── parse
+│   └── date.go
+└── report
+    └── totals.go
+
+<span class="d">4 directories, 6 files</span>
+<span class="d">$</span> du -sh src/* | bars
+<span class="cy">report</span> ████████████▌    2.1M
+<span class="cy">import</span> ███████▊         1.3M
+<span class="cy">parse </span> ███▍             584K
+<span class="cy">cli   </span> █▏               196K</pre></div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="scene" data-shot="diff">
+        <figcaption><b>Diff review</b><span>Go · 13px · split view</span></figcaption>
+        <div class="app review">
+          <div class="prhead">
+            <h3>import: skip rows where amount == 0 <span class="d">#214</span></h3>
+            <span class="pill ok">✓ checks passed</span><span class="pill warn">▲ 1 open thread</span><span class="d">wants to merge 2 commits into main</span>
+          </div>
+          <div class="file">
+            <div class="fhead"><span>import/csv.go</span><span class="stat"><span class="a">+5</span><span class="x">−3</span></span></div>
+            <div class="diff scroll"><div><div class="dl hunk"><span class="no"></span><span class="sg"></span><code>@@ -31,13 +31,15 @@ func readRows(r *csv.Reader) ([]Row, error)</code></div><div class="dl"><span class="no">31</span><span class="sg"> </span><code><span class="k">func</span> <span class="f">readRows</span>(r *csv.<span class="t">Reader</span>) ([]<span class="t">Row</span>, error) {</code></div><div class="dl"><span class="no">32</span><span class="sg"> </span><code>	<span class="k">var</span> rows []<span class="t">Row</span></code></div><div class="dl"><span class="no">33</span><span class="sg"> </span><code>	<span class="k">for</span> {</code></div><div class="dl"><span class="no">34</span><span class="sg"> </span><code>		rec, err := r.<span class="f">Read</span>()</code></div><div class="dl del"><span class="no">35</span><span class="sg">−</span><code>		<span class="k">if</span> err == io.<span class="t">EOF</span> {</code></div><div class="dl"><span class="no">36</span><span class="sg"> </span><code>			<span class="k">return</span> rows, <span class="k">nil</span></code></div><div class="dl"><span class="no">37</span><span class="sg"> </span><code>		}</code></div><div class="dl"><span class="no">38</span><span class="sg"> </span><code>		<span class="k">if</span> err != <span class="k">nil</span> {</code></div><div class="dl del"><span class="no">39</span><span class="sg">−</span><code>			<span class="k">return</span> <span class="k">nil</span>, err</code></div><div class="dl"><span class="no">40</span><span class="sg"> </span><code>		}</code></div><div class="dl del"><span class="no">41</span><span class="sg">−</span><code>		rows = <span class="f">append</span>(rows, <span class="f">toRow</span>(rec))</code></div><div class="dl empty"><span class="no"></span><span class="sg"></span><code></code></div><div class="dl empty"><span class="no"></span><span class="sg"></span><code></code></div><div class="dl"><span class="no">42</span><span class="sg"> </span><code>	}</code></div><div class="dl"><span class="no">43</span><span class="sg"> </span><code>}</code></div></div><div><div class="dl hunk"><span class="no"></span><span class="sg"></span><code>@@ -31,13 +31,15 @@ func readRows(r *csv.Reader) ([]Row, error)</code></div><div class="dl"><span class="no">31</span><span class="sg"> </span><code><span class="k">func</span> <span class="f">readRows</span>(r *csv.<span class="t">Reader</span>) ([]<span class="t">Row</span>, error) {</code></div><div class="dl"><span class="no">32</span><span class="sg"> </span><code>	<span class="k">var</span> rows []<span class="t">Row</span></code></div><div class="dl"><span class="no">33</span><span class="sg"> </span><code>	<span class="k">for</span> {</code></div><div class="dl"><span class="no">34</span><span class="sg"> </span><code>		rec, err := r.<span class="f">Read</span>()</code></div><div class="dl add"><span class="no">35</span><span class="sg">+</span><code>		<span class="k">if</span> errors.<span class="f">Is</span>(err, io.<span class="t">EOF</span>) {</code></div><div class="dl"><span class="no">36</span><span class="sg"> </span><code>			<span class="k">return</span> rows, <span class="k">nil</span></code></div><div class="dl"><span class="no">37</span><span class="sg"> </span><code>		}</code></div><div class="dl"><span class="no">38</span><span class="sg"> </span><code>		<span class="k">if</span> err != <span class="k">nil</span> {</code></div><div class="dl add"><span class="no">39</span><span class="sg">+</span><code>			<span class="k">return</span> <span class="k">nil</span>, fmt.<span class="f">Errorf</span>(<span class="s">"line %d: %w"</span>, <span class="f">len</span>(rows)+<span class="n">1</span>, err)</code></div><div class="dl"><span class="no">40</span><span class="sg"> </span><code>		}</code></div><div class="dl add"><span class="no">41</span><span class="sg">+</span><code>		<span class="k">if</span> row := <span class="f">toRow</span>(rec); row.<span class="t">Amount</span> != <span class="n">0</span> {</code></div><div class="dl add"><span class="no">42</span><span class="sg">+</span><code>			rows = <span class="f">append</span>(rows, row)</code></div><div class="dl add"><span class="no">43</span><span class="sg">+</span><code>		}</code></div><div class="dl"><span class="no">44</span><span class="sg"> </span><code>	}</code></div><div class="dl"><span class="no">45</span><span class="sg"> </span><code>}</code></div></div></div>
+            <div class="comment">
+              <span class="who"><b>reviewer</b> on line 41</span>
+              <p>A zero amount can be a refund that nets out. Can we count the skipped rows, so <code>report</code> totals still reconcile?</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="scene" data-shot="logs">
+        <figcaption><b>Logs</b><span>13px · level shown by glyph, word and colour</span></figcaption>
+        <div class="app logs">
+          <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">ledger · production · last 15 minutes</span><span class="spacer"></span></div>
+          <div class="filters"><span class="fpill on">All 2,184</span><span class="fpill">→ info</span><span class="fpill">✓ ok</span><span class="fpill">▲ warn 12</span><span class="fpill">✗ error 3</span><span class="q">service:worker || level&gt;=warn</span></div>
+          <div class="scroll"><div class="loggrid"><div><span class="ts">14:02:11.208</span><span class="lv info">→ info</span><span class="svc">api</span><span class="msg">GET /v1/accounts 200 in 18ms<span class="kv"> req=<b>7f3a</b></span></span></div>
+<div><span class="ts">14:02:11.241</span><span class="lv ok">✓ ok</span><span class="svc">worker</span><span class="msg">job import#4411 done -&gt; 1,204 rows<span class="kv"></span></span></div>
+<div><span class="ts">14:02:11.590</span><span class="lv warn">▲ warn</span><span class="svc">api</span><span class="msg">slow query 412ms<span class="kv"> table=<b>entries</b> rows=<b>88,120</b></span></span></div>
+<div><span class="ts">14:02:12.003</span><span class="lv info">→ info</span><span class="svc">sched</span><span class="msg">next run =&gt; 14:05:00 (+2m48s)<span class="kv"></span></span></div>
+<div class="sel"><span class="ts">14:02:12.117</span><span class="lv fail">✗ error</span><span class="svc">worker</span><span class="msg">job import#4412 failed: line 48: amount != total<span class="kv"></span></span></div>
+<div><span class="ts">14:02:12.118</span><span class="lv info">→ info</span><span class="svc">worker</span><span class="msg">retry 2/5 in 1.0s<span class="kv"> backoff=<b>1000ms</b></span></span></div>
+<div><span class="ts">14:02:12.402</span><span class="lv dbg">○ debug</span><span class="svc">cache</span><span class="msg">hit ratio 0.93<span class="kv"> keys=<b>12,880</b></span></span></div>
+<div><span class="ts">14:02:13.120</span><span class="lv ok">✓ ok</span><span class="svc">worker</span><span class="msg">job import#4412 done -&gt; 311 rows<span class="kv"></span></span></div>
+<div><span class="ts">14:02:13.877</span><span class="lv warn">▲ warn</span><span class="svc">auth</span><span class="msg">token for svc-report expires in 3d<span class="kv"></span></span></div>
+<div><span class="ts">14:02:14.010</span><span class="lv info">→ info</span><span class="svc">api</span><span class="msg">POST /v1/reports 202 in 41ms<span class="kv"> req=<b>7f3d</b></span></span></div>
+<div><span class="ts">14:02:14.355</span><span class="lv dbg">○ debug</span><span class="svc">sched</span><span class="msg">queue depth 0 =&gt; idle<span class="kv"></span></span></div></div></div>
+          <div class="logfoot"><span>11 of 2,184 lines</span><span class="r">live ◎ tailing</span></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band below" id="ligatures" aria-labelledby="lig-h">
+  <div class="wrap" data-shot="ligatures">
+    <div class="head">
+      <div class="kh">02 · Ligatures</div>
+      <h2 id="lig-h">JetBrains Mono's arrows, on a short list</h2>
+      <p class="lead">Only the sequences in <code>ligatures.toml</code> join; everything else stays plain. Left: the same font with ligatures off. Right: what Limen Mono draws. The last card shows the seven single characters taken from JetBrains Mono, which change with or without ligatures.</p>
+    </div>
+    <div class="hair ligs" id="ligs"></div>
+  </div>
+</section>
+
+<section class="band below" id="legible" aria-labelledby="amb-h">
+  <div class="wrap" data-shot="ambiguous">
+    <div class="head">
+      <div class="kh">03 · Legibility</div>
+      <h2 id="amb-h">Characters you cannot afford to confuse</h2>
+      <p class="lead">Dotted zero, serifed <code>i</code>, <code>l</code> and <code>I</code>, open <code>6</code> and <code>9</code>, and a single-storey <code>g</code>.</p>
+    </div>
+    <div class="hair amb">
+      <figure><div class="g">0Oo</div><figcaption>zero, O, o</figcaption></figure>
+      <figure><div class="g">1lI|</div><figcaption>one, l, I, bar</figcaption></figure>
+      <figure><div class="g">il!</div><figcaption>i, l, exclamation</figcaption></figure>
+      <figure><div class="g">5S$</div><figcaption>five, S, dollar</figcaption></figure>
+      <figure><div class="g">B8&amp;</div><figcaption>B, eight, ampersand</figcaption></figure>
+      <figure><div class="g">69g</div><figcaption>open 6 and 9, g</figcaption></figure>
+      <figure><div class="g">rnm</div><figcaption>r n beside m</figcaption></figure>
+      <figure><div class="g">{}[]</div><figcaption>braces, brackets</figcaption></figure>
+      <figure><div class="g">'"`</div><figcaption>quote, double, backtick</figcaption></figure>
+      <figure><div class="g">;:,.</div><figcaption>semicolon, colon, comma</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band below" id="weights" aria-labelledby="w-h">
+  <div class="wrap">
+    <div data-shot="weights">
+      <div class="head">
+        <div class="kh">04 · Weights</div>
+        <h2 id="w-h">Eight weights, each with an italic</h2>
+        <p class="lead">Thin 100 to ExtraBold 800. Regular is drawn at 450 and still named Regular, so body text sits a little heavier.</p>
+      </div>
+      <div class="ramp" id="ramp"></div>
+    </div>
+    <div data-shot="widths" style="margin-top:var(--s16)">
+      <div class="head">
+        <h2>Two widths</h2>
+        <p class="lead">Cond is a condensed cut at 90%: <span data-fact="cellCond">540</span> units instead of <span data-fact="cell">600</span>. Same text, size and box; the column counts are measured from the loaded fonts in your browser.</p>
+      </div>
+      <div class="widths">
+        <div class="wpanel" id="w-normal"><header><b>Limen Mono · <span data-fact="cell">600</span> units</b><span class="cols"></span></header><pre></pre></div>
+        <div class="wpanel cond" id="w-cond"><header><b>Limen Mono Cond · <span data-fact="cellCond">540</span> units</b><span class="cols"></span></header><pre></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band below" id="tester" aria-labelledby="t-h">
+  <div class="wrap">
+    <div class="head">
+      <div class="kh">05 · Try it</div>
+      <h2 id="t-h">Type your own</h2>
+    </div>
+    <div class="tester">
+      <div class="tbar">
+        <label class="ctl" for="t-size">Size <input type="range" id="t-size" min="12" max="120" value="48"><output for="t-size" id="t-size-out">48px</output></label>
+        <label class="ctl" for="t-wght">Weight <select id="t-wght"><option value="100">Thin 100</option><option value="200">ExtraLight 200</option><option value="300">Light 300</option><option value="400" selected>Regular 400</option><option value="500">Medium 500</option><option value="600">SemiBold 600</option><option value="700">Bold 700</option><option value="800">ExtraBold 800</option></select></label>
+        <div class="ctl"><span id="lbl-tw">Width</span><div class="seg" id="t-wdth" aria-labelledby="lbl-tw"><button type="button" data-v="100%" aria-pressed="true">Normal</button><button type="button" data-v="90%" aria-pressed="false">Cond</button></div></div>
+        <label class="switch"><input type="checkbox" id="t-ital"> Italic</label>
+        <label class="switch"><input type="checkbox" id="t-lig" checked> Ligatures</label>
+      </div>
+      <label class="sr-only" for="sample">Sample text</label>
+      <textarea id="sample" spellcheck="false" wrap="off">if (left != right) return next =&gt; value;
+0O 1lI| rn m {} [] ;
+Съешь же ещё этих мягких булок</textarea>
+    </div>
+  </div>
+</section>
+
+<section class="band below" id="install" aria-labelledby="i-h">
+  <div class="wrap">
+    <div class="head">
+      <div class="kh">06 · Install</div>
+      <h2 id="i-h">Get it into your tools</h2>
+      <p class="lead">Use the family name <code>Limen Mono</code> in editors and <code>Limen Mono Term</code> in terminals; add <code>Cond</code> for the narrow width. <code>Limen Mono NL</code> has no ligatures, for apps that cannot turn them off.</p>
+    </div>
+    <div class="hair install">
+      <div class="card">
+        <h3>Homebrew</h3>
+        <p>macOS. One cask per family; each holds both widths.</p>
+        <div class="block"><pre id="i-brew">brew install --cask dyriavin/tap/font-limen-mono
+brew install --cask dyriavin/tap/font-limen-mono-term</pre><button class="copy" type="button" data-copy="i-brew" aria-label="Copy the Homebrew commands"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
+        <p class="note">If Homebrew refuses to load from an untrusted tap, run <code>brew trust dyriavin/tap</code> first. Limen Mono NL has no cask; take its zip from the release.</p>
+      </div>
+      <div class="card">
+        <h3>Manual</h3>
+        <p>Each <a href="https://github.com/dyriavin/limen-mono/releases/latest">release</a> has three zips, one per family: <code>LimenMono</code>, <code>LimenMonoTerm</code> and <code>LimenMonoNL</code>. Each holds 32 <code>.ttf</code> files, the licence and a notice.</p>
+        <ul>
+          <li><b>macOS:</b> open the files in Font Book and choose Install.</li>
+          <li><b>Linux:</b> copy them to <code>~/.local/share/fonts</code>, then run <code>fc-cache -f</code>.</li>
+          <li><b>Windows:</b> select the files, right-click, Install.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ghostty</h3>
+        <p><code>~/.config/ghostty/config</code></p>
+        <div class="block"><pre id="i-ghostty">font-family = "Limen Mono Term"
+font-size = 14
+# narrower: font-family = "Limen Mono Term Cond"
+# no ligatures: font-feature = -calt</pre><button class="copy" type="button" data-copy="i-ghostty" aria-label="Copy the Ghostty config"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
+      </div>
+      <div class="card">
+        <h3>VS Code</h3>
+        <p><code>settings.json</code>; Cursor reads the same keys.</p>
+        <div class="block"><pre id="i-vscode">{
+  "editor.fontFamily": "'Limen Mono', monospace",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 14,
+  "terminal.integrated.fontFamily": "'Limen Mono Term'"
+}</pre><button class="copy" type="button" data-copy="i-vscode" aria-label="Copy the VS Code settings"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band below" id="credits" aria-labelledby="c-h">
+  <div class="wrap credits">
+    <div class="kh">07 · Credits</div>
+    <h2 id="c-h">Built on three open fonts</h2>
+    <ul>
+      <li><b><a href="https://github.com/be5invis/Iosevka">Iosevka</a></b><span>by Renzhi Li (Belleve Invis). The letters, compiled from its sources at a pinned tag. OFL 1.1.</span></li>
+      <li><b><a href="https://github.com/ahatem/IoskeleyMono">Ioskeley Mono</a></b><span>by Ahmed Hatem. Its design settings shape the letters. OFL 1.1.</span></li>
+      <li><b><a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a></b><span>by The JetBrains Mono Project Authors. The ligatures and seven punctuation glyphs, copied in by a script. OFL 1.1.</span></li>
+    </ul>
+    <p class="callout">Limen Mono is free under the <a href="fonts/OFL.txt">SIL Open Font License 1.1</a>: use, embed, modify and redistribute it. It is not affiliated with or endorsed by JetBrains or the Iosevka project.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Limen Mono <span data-fact="version">0.1.0</span></span>
+    <a href="https://github.com/dyriavin/limen-mono">GitHub</a><a href="https://github.com/dyriavin/limen-mono/releases">Releases</a><a href="https://github.com/dyriavin/limen-mono/blob/main/CHANGELOG.md">Changelog</a>
+    <span class="r">Prose set in <a href="https://github.com/rsms/inter">Inter</a> (<a href="fonts/Inter-OFL.txt">OFL</a>)</span>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
