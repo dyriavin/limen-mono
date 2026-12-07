@@ -52,7 +52,7 @@
       </figure>
     </div>
     <div class="kpis">
-      <div class="kpi"><b data-fact="glyphs">11,371</b><span>glyphs per font</span></div>
+      <div class="kpi"><b data-fact="glyphs">11,371</b><span>glyphs in Regular</span></div>
       <div class="kpi"><b>8</b><span>weights, Thin to ExtraBold, each with an italic</span></div>
       <div class="kpi"><b>2</b><span>widths: <span data-fact="cell">600</span> and <span data-fact="cellCond">540</span> units</span></div>
       <div class="kpi"><b data-fact="ligCount">10</b><span>ligatures, plus <span data-fact="glyphCount">7</span> glyphs from JetBrains Mono</span></div>
@@ -76,7 +76,7 @@
     </div>
     <div class="scenes" id="scene-root">
       <figure class="scene" data-shot="editor">
-        <figcaption><b>Editor</b><span>TypeScript · 14px</span></figcaption>
+        <figcaption><b>Editor</b><span class="say">Tree, tabs, gutter and a TypeScript buffer, where arrows and comparisons join.</span><span>TypeScript · 14px</span></figcaption>
         <div class="app">
           <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">backoff.ts · ledger</span><span class="spacer"></span></div>
           <div class="editor">
@@ -153,7 +153,7 @@ export async function drain(queue: Job[], run: (job: Job) =&gt; Promise&lt;JobSt
       </figure>
 
       <figure class="scene" data-shot="terminal">
-        <figcaption><b>Terminal</b><span>Limen Mono Term · 14px · box drawing and block elements</span></figcaption>
+        <figcaption><b>Terminal</b><span class="say">Term keeps arrows inside one cell, so box drawing and blocks line up.</span><span>Limen Mono Term · 14px · box drawing and block elements</span></figcaption>
         <div class="app term">
           <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">~/src/ledger · zsh</span><span class="spacer"></span></div>
           <div class="term-split">
@@ -196,7 +196,7 @@ src
       </figure>
 
       <figure class="scene" data-shot="diff">
-        <figcaption><b>Diff review</b><span>Go · 13px · split view</span></figcaption>
+        <figcaption><b>Diff review</b><span class="say">Two columns of the same code; every changed character still reads.</span><span>Go · 13px · split view</span></figcaption>
         <div class="app review">
           <div class="prhead">
             <h3>import: skip rows where amount == 0 <span class="d">#214</span></h3>
@@ -214,7 +214,7 @@ src
       </figure>
 
       <figure class="scene" data-shot="logs">
-        <figcaption><b>Logs</b><span>13px · level shown by glyph, word and colour</span></figcaption>
+        <figcaption><b>Logs</b><span class="say">Dense rows of timestamps and ids at 13px.</span><span>13px · level shown by glyph, word and colour</span></figcaption>
         <div class="app logs">
           <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">ledger · production · last 15 minutes</span><span class="spacer"></span></div>
           <div class="filters"><span class="fpill on">All 2,184</span><span class="fpill">→ info</span><span class="fpill">✓ ok</span><span class="fpill">▲ warn 12</span><span class="fpill">✗ error 3</span><span class="q">service:worker || level&gt;=warn</span></div>
