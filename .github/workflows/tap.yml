@@ -1,0 +1,27 @@
+name: Tap
+
+# Push a published release's casks to dyriavin/homebrew-tap: repairs a failed tap update and tests TAP_TOKEN.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v0.2.0 (an older tag rolls the casks back)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  tap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern '*.rb' --dir dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: bash scripts/tap.sh update "${TAG#v}" dist
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
