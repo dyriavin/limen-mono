@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Hero.png">
-    <img src="assets/readme/Hero-Light.png" alt="Limen Mono: the name in large type, the tagline, a specimen of letters and JetBrains Mono ligatures, and the family's numbers: 11,371 glyphs, 8 weights, 2 widths, 10 ligatures, 3 families, SIL OFL" width="100%">
+    <img src="assets/readme/Hero-Light.png" alt="Limen Mono: the name in large type, the tagline, a specimen of letters and JetBrains Mono ligatures, and the family's numbers: 11,371 glyphs in Regular, 8 weights, 2 widths, 10 ligatures, 3 families, SIL OFL" width="100%">
   </picture>
 </p>
 
