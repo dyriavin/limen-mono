@@ -114,7 +114,7 @@ jobs:
         with:
           name: limen-mono
           path: base
-      - run: unzip -j base/LimenMonoTerm-*.zip '*.ttf' -d .build/fonts
+      - run: mkdir -p .build/fonts && unzip -j base/LimenMonoTerm-*.zip '*.ttf' -d .build/fonts
       - run: python tools/build.py nerd --work-dir .build --jobs 4
       - run: python tools/build.py package --work-dir .build --zips LimenMonoNF
       - run: python tools/check_fonts.py .build/fonts .build/dist/*.zip
