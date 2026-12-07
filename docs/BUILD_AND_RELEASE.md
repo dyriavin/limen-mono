@@ -55,13 +55,17 @@ JetBrains Mono draws a ligature as blank cells plus one wide glyph in the last c
 
 ```toml
 glyphs = "!$+;`{}"
-sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "==="]
+sequences = [
+  # arrows
+  "->", "=>", "==>", "-->", "<-", "<--", "<==", "<=>", ...   # 75 in all, grouped by kind
+]
 ```
 
 - `glyphs`: a string of single characters whose Iosevka drawing is replaced by JetBrains Mono's.
-- `sequences`: text sequences that become JetBrains Mono ligatures. `transplant.py` shapes each one with JetBrains Mono (uharfbuzz) and takes whatever it produces, so any sequence JetBrains Mono ligates works. A sequence it does not ligate gets no rule and a warning.
+- `sequences`: text sequences that become JetBrains Mono ligatures. `transplant.py` shapes each one with JetBrains Mono (uharfbuzz) and takes whatever it produces, so any sequence JetBrains Mono ligates works. A sequence it does not ligate gets no rule and a warning (JetBrains Mono 2.304 has none for `** += -= *= ~= =~ !~`).
+- Rules run longest first, so `>>=` beats `>=` and `<=>` beats `<=`. Each sequence also gets two rules that match and change nothing (a feature file's `ignore sub`): the sequence right after its own first character, and the sequence right before its own last one. So nothing joins inside a longer run (`====`, `!!!`, `////`, `|---|`), close to what JetBrains Mono does. Where JetBrains Mono has a longer ligature that is not in the list (`;;;`, `???`, `####`), Limen Mono leaves the text plain.
 
-To add `<=` and `|>`, append them to `sequences` and rebuild:
+To add `<$>` and `<*>`, append them to `sequences` and rebuild:
 
 ```sh
 .venv/bin/python tools/build.py all --work-dir .build --ligatures ligatures.toml
@@ -80,7 +84,7 @@ LIMEN_BASE=<LimenMonoNL-Regular.ttf> LIMEN_JB=<JetBrainsMono-Regular.ttf> .venv/
 
 `tests/test_build.py` covers style names, font names and style bits, which fonts go into each zip, the donor mapping, the cask text (sha256 of the zip, font list) and instancing a donor at 450. It needs no built fonts; the instancing test skips unless `LIMEN_JB_VARIABLE` points to JetBrains Mono's `JetBrainsMono[wght].ttf`. The GitHub workflow runs it before building.
 
-`tests/test_transplant.py` checks the shaped output (blank cells then the wide glyph, every cell 600 wide, longest match wins), sequences added from a config, a sequence without a ligature being skipped with a warning, the names and style bits, the condensed scale, and that Chrome's font sanitizer (`ots`) accepts the file. Skipped when `LIMEN_BASE` and `LIMEN_JB` are unset; `LIMEN_BASE_BOLD` adds a per-weight naming check.
+`tests/test_transplant.py` checks the shaped output (blank cells then the wide glyph, every listed sequence joins, every cell 600 wide, longest match wins for overlapping sequences such as `>=`/`>>=` and `<=`/`<=>`, nothing joins inside `====` or `////`), sequences added from a config, a sequence without a ligature being skipped with a warning, the names and style bits, the condensed scale, and that Chrome's font sanitizer (`ots`) accepts the file. Skipped when `LIMEN_BASE` and `LIMEN_JB` are unset; `LIMEN_BASE_BOLD` adds a per-weight naming check.
 
 ## Release
 

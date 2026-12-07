@@ -57,8 +57,27 @@ class TransplantTest(unittest.TestCase):
         self.assertEqual(shape(self.out, "--->")[-2][0], "jb.hyphen_hyphen_hyphen.liga")
 
     def test_every_cell_stays_600_wide(self):
-        for text in ("=> -> ==> --> ---> !! != !== == ===", "$x = 1; {} `a` + b"):
+        import tomllib
+
+        sequences = tomllib.loads(transplant.DEFAULT_CONFIG.read_text())["sequences"]
+        for text in (" ".join(sequences), "$x = 1; {} `a` + b"):
             self.assertTrue(all(adv == 600 for _, adv in shape(self.out, text)), text)
+        for seq in sequences:  # every listed sequence joins: blank cells, then one JetBrains glyph
+            cells = shape(self.out, seq)
+            self.assertTrue(cells[-1][0].startswith("jb.") and all(g == "space" for g, _ in cells[:-1]), (seq, cells))
+
+    def test_overlapping_sequences_take_the_longest(self):
+        cases = {">>=": "jb.greater_greater_equal.liga", ">=": "jb.greater_equal.liga",
+                 "<=>": "jb.less_equal_greater.liga", "<=": "jb.less_equal.liga",
+                 "-->": "jb.hyphen_hyphen_greater.liga", "--": "jb.hyphen_hyphen.liga", "<!--": "jb.less_exclam_hyphen_hyphen.liga",
+                 "<<=": "jb.less_less_equal.liga", "::=": "jb.colon_colon_equal.liga", "...": "jb.period_period_period.liga"}
+        for text, last in cases.items():
+            self.assertEqual(shape(self.out, "a" + text + "b")[-2][0], last, text)
+
+    def test_nothing_joins_inside_a_longer_run(self):
+        for text in ("====", "!!!", "////", "----", "#####"):
+            self.assertFalse(any(g.startswith("jb.") for g, _ in shape(self.out, text)), text)
+        self.assertEqual([g for g, _ in shape(self.out, "a <- b")], ["a", "space", "space", "jb.less_hyphen.liga", "space", "b"])
 
     def test_unlisted_text_is_untouched(self):
         self.assertEqual([g for g, _ in shape(self.out, "a-b")], ["a", "hyphen", "b"])

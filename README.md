@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Hero.png">
-    <img src="assets/readme/Hero-Light.png" alt="Limen Mono: the name in large type, the tagline, a specimen of letters and JetBrains Mono ligatures, and the family's numbers: 11,371 glyphs in Regular, 8 weights, 2 widths, 10 ligatures, 3 families, SIL OFL" width="100%">
+    <img src="assets/readme/Hero-Light.png" alt="Limen Mono: the name in large type, the tagline, a specimen of letters and JetBrains Mono ligatures, and the family's numbers: 11,436 glyphs in Regular, 8 weights, 2 widths, 75 ligatures, 3 families, SIL OFL" width="100%">
   </picture>
 </p>
 
@@ -46,7 +46,7 @@ Limen Mono is a free, open-source programming typeface. The letters are
 - **Limen Mono NF:** Limen Mono Term with every [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) icon (Powerline, Font Awesome, Material Design, Devicons, Octicons, Codicons and more), for Powerlevel10k, Starship and icon-aware `ls`. Same letters, ligatures and cell.
 - **Two widths:** Normal (600 units) and Cond, a condensed cut (540 units, 90%) that fits about 11% more columns in the same window. Cond installs as its own family, such as `Limen Mono Cond`.
 - **Eight weights,** Thin to ExtraBold, each with an italic: 32 styles per family and 96 font files in all.
-- **JetBrains Mono ligatures:** `-> => ==> --> ---> != !== !! == ===`, plus JetBrains' drawings of `! $ + ; ` { }`. Other sequences stay plain until you add them.
+- **JetBrains Mono ligatures,** 75 of them: arrows `-> => ==> --> <- <-- <== <=> <==> <-> ->> <<- =>> >- -< >>- -<< ~> <~ |> <| <|>`, comparisons `== === != !== =/= >= <= <>`, `&& || !! << >> <<< >>>`, assignments `:= ::= |= ||= /= ^= <<= >>=`, `:: ::: .. ... ..< ?. ?? ?:`, comments and markup `// /// /* /** */ <!-- </ /> </> ## ### ---`, and `++ -- ;; |- -| #{ #[ #( #? #_`. Plus JetBrains' drawings of `! $ + ; ` { }`. Nothing joins inside a longer run of one character (`====`, `////`), and other sequences stay plain until you add them.
 - **Easy to tell apart:** dotted zero, serifed `i`, `l` and `I`, open `6` and `9`, single-storey `g`.
 - **Latin and Cyrillic** in every style.
 - **SIL Open Font License 1.1.** Free to use, embed, modify and redistribute.
@@ -204,16 +204,22 @@ use Settings → Editor → Color Scheme → Console Font.
 
 ```toml
 glyphs = "!$+;`{}"
-sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "==="]
+sequences = [
+  # arrows
+  "->", "=>", "==>", "-->", "<-", "<--", "<==", "<=>", ...
+]
 ```
 
 - `glyphs`: single characters redrawn as JetBrains Mono draws them.
-- `sequences`: text that becomes a JetBrains Mono ligature. Any sequence JetBrains Mono ligates can be added; one it does not ligate is skipped with a warning. Longer sequences win over shorter ones.
+- `sequences`: text that becomes a JetBrains Mono ligature. Any sequence JetBrains Mono ligates can be added; one it does not ligate is skipped with a warning. Longer sequences win over shorter ones, and nothing joins inside a longer run of the same character. JetBrains Mono 2.304 has no ligature for `** += -= *= ~= =~ !~`, so those stay plain.
 
-To add `<=` and `|>`, append them and rebuild ([build from source](#build-from-source)):
+To add Haskell's `<$>` and `<*>`, append them and rebuild ([build from source](#build-from-source)):
 
 ```toml
-sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "===", "<=", "|>"]
+sequences = [
+  # ...
+  "<$>", "<*>",
+]
 ```
 
 ## Character set

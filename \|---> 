@@ -1,0 +1,13 @@
+README.md:49:- **JetBrains Mono ligatures,** 75 of them: arrows `-> => ==> --> <- <-- <== <=> <==> <-> ->> <<- =>> >- -< >>- -<< ~> <~ |> <| <|>`, comparisons `== === != !== =/= >= <= <>`, `&& || !! << >> <<< >>>`, assignments `:= ::= |= ||= /= ^= <<= >>=`, `:: ::: .. ... ..< ?. ?? ?:`, comments and markup `// /// /* /** */ <!-- </ /> </> ## ### ---`, and `++ -- ;; |- -| #{ #[ #( #? #_`. Plus JetBrains' drawings of `! $ + ; ` { }`. Nothing joins inside a longer run of one character (`====`, `////`), and other sequences stay plain until you add them.
+README.md:228:|---|---|
+README.md:278:|---|---|---|---|---|
+docs/BUILD_AND_RELEASE.md:22:|---|---|
+docs/BUILD_AND_RELEASE.md:33:|---|---|
+docs/BUILD_AND_RELEASE.md:66:- Rules run longest first, so `>>=` beats `>=` and `<=>` beats `<=`. Each sequence also gets two rules that match and change nothing (a feature file's `ignore sub`): the sequence right after its own first character, and the sequence right before its own last one. So nothing joins inside a longer run (`====`, `!!!`, `////`, `|---|`), close to what JetBrains Mono does. Where JetBrains Mono has a longer ligature that is not in the list (`;;;`, `???`, `####`), Limen Mono leaves the text plain.
+docs/LICENSING.md:8:|---|---|---|---|
+docs/LICENSING.md:24:|---|---|
+docs/LICENSING.md:38:|---|---|---|
+docs/LICENSING.md:58:|---|---|---|
+docs/LICENSING.md:88:|---|---|---|
+docs/RELEASE_NOTES.md:12:- JetBrains shapes: `-> => ==> --> ---> != !== !! == ===` and `! $ + ; \` { }`.
+site/index.html:171:<span class="r b">--- FAIL:</span> TestImportSkipsZero (0.00s)

@@ -105,8 +105,21 @@ def add_calt(base, sequences):
             cache[(a, b)] = add(_lookup(1, [st]))
         return cache[(a, b)]
 
+    def ignore(ins, backtrack, lookahead):
+        """A rule that matches and substitutes nothing: like a feature file's `ignore sub`, it uses up the
+        position so no shorter sequence starts there."""
+        st = ot.ChainContextSubst()
+        st.Format = 3
+        st.BacktrackCoverage, st.BacktrackGlyphCount = [coverage(g) for g in backtrack], len(backtrack)
+        st.LookAheadCoverage, st.LookAheadGlyphCount = [coverage(g) for g in lookahead], len(lookahead)
+        st.InputCoverage, st.InputGlyphCount = [coverage(g) for g in ins], len(ins)
+        st.SubstLookupRecord, st.SubstCount = [], 0
+        return st
+
     subtables = []
     for ins in sorted(sequences, key=len, reverse=True):  # longest match first
+        # inside a longer run of the same character ("====", "!!!", "////") nothing joins, as in JetBrains Mono
+        subtables += [ignore(ins, [ins[0]], []), ignore(ins, [], [ins[-1]])]
         st = ot.ChainContextSubst()
         st.Format = 3
         st.BacktrackCoverage, st.BacktrackGlyphCount = [], 0
