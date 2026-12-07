@@ -57,7 +57,81 @@ function hl(src) {
   }
   return out + esc(src.slice(last));
 }
-for (const p of $$("pre[data-lang]")) p.innerHTML = hl(p.textContent);
+// editor scene: a transparent textarea over the highlighted <pre>, so typing keeps colours and ligatures
+const FILES = {
+  "backoff.ts": ["src/scheduler", $("pre[data-lang]").textContent],
+  "types.ts": ["src/scheduler", 'export type JobState = "queued" | "failed" | "done";\n\nexport interface Job {\n  id: string;\n  state: JobState;\n  attempt: number;\n  nextAt: number; // ms since epoch, due when <= now\n}'],
+  "worker.ts": ["src/scheduler", 'import { drain } from "./backoff";\nimport type { Job } from "./types";\n\nexport function start(queue: Job[], every = 1_000) {\n  return setInterval(async () => {\n    const left = await drain(queue, async (job) => (job.attempt >= 0 ? "done" : "failed"));\n    if (left !== 0) console.log("still queued ->", left);\n  }, every);\n}'],
+  "clock.ts": ["src", 'export type Clock = () => number;\n\nexport const clock: Clock = () => Date.now();'],
+  "totals.ts": ["src/report", 'import type { Job } from "../scheduler/types";\n\nexport const totals = (jobs: Job[]) =>\n  jobs.reduce((sum, job) => sum + (job.state === "done" ? 1 : 0), 0);'],
+  "package.json": [".", '{\n  "name": "ledger",\n  "type": "module",\n  "scripts": { "test": "node --test" }\n}'],
+  "tsconfig.json": [".", '{\n  "compilerOptions": { "strict": true, "target": "es2022" }\n}'],
+};
+const ed = $('[data-shot="editor"]');
+const pre = $("pre[data-lang]", ed), gutter = $(".ln", ed), ta = document.createElement("textarea");
+const buf = document.createElement("div");
+buf.className = "buf";
+pre.replaceWith(buf);
+buf.append(pre, ta);
+ta.spellcheck = false;
+ta.wrap = "off";
+ta.setAttribute("aria-label", "Sample code, editable");
+let open = "backoff.ts";
+function cursor() {
+  const lines = ta.value.slice(0, ta.selectionStart).split("\n");
+  const total = ta.value.split("\n").length;
+  gutter.innerHTML = Array.from({ length: total }, (_, i) => (i + 1 === lines.length ? '<span class="cur">' + (i + 1) + "</span>" : i + 1)).join("\n");
+  $(".status .r", ed).textContent = "Ln " + lines.length + ", Col " + (lines.at(-1).length + 1);
+}
+const paint = () => { pre.innerHTML = hl(ta.value) + "\n"; cursor(); };
+function show(name) {
+  FILES[open][1] = ta.value; // keep what was typed
+  open = name;
+  const [dir, text] = FILES[name];
+  ta.value = text;
+  $(".title", ed).textContent = name + " · ledger";
+  $(".crumbs", ed).textContent = [...dir.split("/").filter((d) => d !== "."), name].join(" › ");
+  for (const b of $$(".tabs button, .tree button", ed)) {
+    const on = b.textContent.split(" ")[0] === name;
+    (b.closest(".tree") ? b.parentElement : b).classList.toggle("on", on);
+    b.setAttribute("aria-current", String(on));
+  }
+  paint();
+}
+ta.value = FILES[open][1];
+const at = ta.value.split("\n").slice(0, 15).join("\n").length + 23; // start on line 16
+ta.setSelectionRange(at, at);
+paint();
+ta.addEventListener("input", paint);
+for (const ev of ["keyup", "click", "focus"]) ta.addEventListener(ev, cursor);
+for (const b of $$(".tabs button", ed)) b.addEventListener("click", () => show(b.textContent));
+for (const b of $$(".tree button", ed)) b.addEventListener("click", () => {
+  const li = b.parentElement;
+  if (!li.classList.contains("dir")) return show(b.textContent.split(" ")[0]);
+  b.setAttribute("aria-expanded", String(li.classList.toggle("closed") === false));
+  let shut = Infinity; // depth of the nearest closed folder above
+  for (const item of $$(".tree li", ed)) {
+    const d = Number(item.style.getPropertyValue("--d") || 0);
+    if (d <= shut) shut = Infinity;
+    item.hidden = d > shut;
+    if (!item.hidden && item.classList.contains("closed")) shut = d;
+  }
+});
+
+// logs scene: level chips and a text filter
+const rows = $$(".loggrid > div"), find = $(".filters .q");
+let level = "";
+function filterLogs() {
+  const needle = find.value.trim().toLowerCase();
+  for (const r of rows) r.hidden = (level && !$(".lv", r).classList.contains(level)) || !r.textContent.toLowerCase().includes(needle);
+  $("#logcount").textContent = rows.filter((r) => !r.hidden).length + " of 2,184 lines";
+}
+find.addEventListener("input", filterLogs);
+for (const b of $$(".filters button")) b.addEventListener("click", () => {
+  level = b.dataset.lv;
+  for (const o of $$(".filters button")) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", String(o === b)); }
+  filterLogs();
+});
 
 // weight ramp
 const WEIGHTS = [["Thin", 100], ["ExtraLight", 200], ["Light", 300], ["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700], ["ExtraBold", 800]];
