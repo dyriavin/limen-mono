@@ -76,28 +76,28 @@
     </div>
     <div class="scenes" id="scene-root">
       <figure class="scene" data-shot="editor">
-        <figcaption><b>Editor</b><span class="say">Tree, tabs, gutter and a TypeScript buffer, where arrows and comparisons join.</span><span>TypeScript · 14px</span></figcaption>
+        <figcaption><b>Editor</b><span class="say">Tree, tabs, gutter and a TypeScript buffer, where arrows and comparisons join. Open a file, or click into the code and type.</span><span>TypeScript · 14px</span></figcaption>
         <div class="app">
           <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">backoff.ts · ledger</span><span class="spacer"></span></div>
           <div class="editor">
             <nav class="tree" aria-label="Sample file tree">
               <div class="h">EXPLORER</div>
               <ul>
-                <li class="dir">ledger</li>
-                <li class="dir" style="--d:1">src</li>
-                <li style="--d:2">clock.ts</li>
-                <li class="dir" style="--d:2">scheduler</li>
-                <li class="on" style="--d:3">backoff.ts <span class="m">M</span></li>
-                <li style="--d:3">types.ts</li>
-                <li style="--d:3">worker.ts <span class="n">U</span></li>
-                <li class="dir" style="--d:2">report</li>
-                <li style="--d:3">totals.ts</li>
-                <li style="--d:1">package.json</li>
-                <li style="--d:1">tsconfig.json</li>
+                <li class="dir"><button type="button" aria-expanded="true">ledger</button></li>
+                <li class="dir" style="--d:1"><button type="button" aria-expanded="true">src</button></li>
+                <li style="--d:2"><button type="button">clock.ts</button></li>
+                <li class="dir" style="--d:2"><button type="button" aria-expanded="true">scheduler</button></li>
+                <li class="on" style="--d:3"><button type="button">backoff.ts <span class="m">M</span></button></li>
+                <li style="--d:3"><button type="button">types.ts</button></li>
+                <li style="--d:3"><button type="button">worker.ts <span class="n">U</span></button></li>
+                <li class="dir" style="--d:2"><button type="button" aria-expanded="true">report</button></li>
+                <li style="--d:3"><button type="button">totals.ts</button></li>
+                <li style="--d:1"><button type="button">package.json</button></li>
+                <li style="--d:1"><button type="button">tsconfig.json</button></li>
               </ul>
             </nav>
             <div style="min-width:0">
-              <div class="tabs"><span class="on">backoff.ts</span><span>types.ts</span><span>worker.ts</span></div>
+              <div class="tabs"><button type="button" class="on">backoff.ts</button><button type="button">types.ts</button><button type="button">worker.ts</button></div>
               <div class="crumbs">src › scheduler › backoff.ts › drain</div>
               <div class="code scroll"><pre class="ln" aria-hidden="true">1
 2
@@ -217,7 +217,7 @@ src
         <figcaption><b>Logs</b><span class="say">Dense rows of timestamps and ids at 13px.</span><span>13px · level shown by glyph, word and colour</span></figcaption>
         <div class="app logs">
           <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">ledger · production · last 15 minutes</span><span class="spacer"></span></div>
-          <div class="filters"><span class="fpill on">All 2,184</span><span class="fpill">→ info</span><span class="fpill">✓ ok</span><span class="fpill">▲ warn 12</span><span class="fpill">✗ error 3</span><span class="q">service:worker || level&gt;=warn</span></div>
+          <div class="filters"><button type="button" class="fpill on" aria-pressed="true" data-lv="">All 2,184</button><button type="button" class="fpill" aria-pressed="false" data-lv="info">→ info</button><button type="button" class="fpill" aria-pressed="false" data-lv="ok">✓ ok</button><button type="button" class="fpill" aria-pressed="false" data-lv="warn">▲ warn 12</button><button type="button" class="fpill" aria-pressed="false" data-lv="fail">✗ error 3</button><input class="q" type="search" placeholder="filter, e.g. worker" aria-label="Filter log lines"></div>
           <div class="scroll"><div class="loggrid"><div><span class="ts">14:02:11.208</span><span class="lv info">→ info</span><span class="svc">api</span><span class="msg">GET /v1/accounts 200 in 18ms<span class="kv"> req=<b>7f3a</b></span></span></div>
 <div><span class="ts">14:02:11.241</span><span class="lv ok">✓ ok</span><span class="svc">worker</span><span class="msg">job import#4411 done -&gt; 1,204 rows<span class="kv"></span></span></div>
 <div><span class="ts">14:02:11.590</span><span class="lv warn">▲ warn</span><span class="svc">api</span><span class="msg">slow query 412ms<span class="kv"> table=<b>entries</b> rows=<b>88,120</b></span></span></div>
@@ -229,7 +229,7 @@ src
 <div><span class="ts">14:02:13.877</span><span class="lv warn">▲ warn</span><span class="svc">auth</span><span class="msg">token for svc-report expires in 3d<span class="kv"></span></span></div>
 <div><span class="ts">14:02:14.010</span><span class="lv info">→ info</span><span class="svc">api</span><span class="msg">POST /v1/reports 202 in 41ms<span class="kv"> req=<b>7f3d</b></span></span></div>
 <div><span class="ts">14:02:14.355</span><span class="lv dbg">○ debug</span><span class="svc">sched</span><span class="msg">queue depth 0 =&gt; idle<span class="kv"></span></span></div></div></div>
-          <div class="logfoot"><span>11 of 2,184 lines</span><span class="r">live ◎ tailing</span></div>
+          <div class="logfoot"><span id="logcount" aria-live="polite">11 of 2,184 lines</span><span class="r">live ◎ tailing</span></div>
         </div>
       </figure>
     </div>
