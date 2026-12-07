@@ -37,10 +37,20 @@ jobs:
       - run: python -m pip install -r tools/requirements.txt
       - run: python -m unittest discover -s tests -p 'test_build.py' -v
       - run: python -m unittest discover -s tests -p 'test_release.py' -v
+      - run: python -m unittest discover -s tests -p 'test_tap.py' -v
       - id: plan
         run: |
           python scripts/release.py --notes notes.md | tee -a "$GITHUB_OUTPUT"
           if [ -f notes.md ]; then cat notes.md >> "$GITHUB_STEP_SUMMARY"; else echo "No release due." >> "$GITHUB_STEP_SUMMARY"; fi
+      # Fails a release in seconds, not after the build, when the tap push would be refused. A dry run only reports it.
+      - name: Check TAP_TOKEN
+        if: steps.plan.outputs.release == 'true' || inputs.dry_run
+        continue-on-error: ${{ inputs.dry_run == true }}
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+        run: |
+          if [ -z "$TAP_TOKEN" ]; then echo "::warning::TAP_TOKEN is not set; the tap will not be updated."; exit 0; fi
+          bash scripts/tap.sh check
 
   build:
     needs: plan
@@ -161,17 +171,7 @@ jobs:
         run: gh release create "$TAG" --verify-tag --title "Limen Mono $VERSION" --notes-file notes.md dist/*.zip dist/*.rb
       - name: Tap skipped
         if: env.TAP_TOKEN == ''
-        run: echo "::notice::TAP_TOKEN is not set; dyriavin/homebrew-tap was not updated. Copy dist/*.rb from the release into its Casks/ by hand."
+        run: echo "::notice::TAP_TOKEN is not set; dyriavin/homebrew-tap was not updated. Set it, then run the Tap workflow with tag $TAG."
       - name: Update tap
         if: env.TAP_TOKEN != ''
-        run: |
-          git clone "https://x-access-token:${TAP_TOKEN}@github.com/dyriavin/homebrew-tap.git" tap
-          mkdir -p tap/Casks
-          cp dist/*.rb tap/Casks/
-          cd tap
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks
-          git diff --cached --quiet && { echo "casks unchanged"; exit 0; }
-          git commit -m "font-limen-mono $VERSION"
-          git push origin HEAD
+        run: bash scripts/tap.sh update "$VERSION" dist
