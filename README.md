@@ -115,7 +115,7 @@ Every image here is rendered from the built font files by [`artwork/capture.mjs`
 
 ### Homebrew (macOS)
 
-Planned for the first release. The tap `dyriavin/homebrew-tap` does not exist yet, so these commands will not work until then:
+If Homebrew refuses to load from an untrusted tap, run `brew trust dyriavin/tap` first.
 
 ```sh
 brew install --cask dyriavin/tap/font-limen-mono        # Limen Mono and Limen Mono Cond
