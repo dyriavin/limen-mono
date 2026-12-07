@@ -1,39 +1,139 @@
 name: Build
 
+# push to main: plan decides from Conventional Commits whether a release is due, then build + release.
+# workflow_dispatch with dry_run: compute the version and build, but no tag, release or tap update.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Compute the version and build, but do not tag, release or update the tap
+        type: boolean
+        default: true
 
 permissions:
-  contents: write
+  contents: read
+
+# One release at a time (plans that overlap would pick the same version); dry runs get their own group.
+concurrency:
+  group: release-${{ inputs.dry_run && github.run_id || github.ref }}
+  cancel-in-progress: false
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r tools/requirements.txt
+      - run: python -m unittest discover -s tests -p 'test_build.py' -v
+      - run: python -m unittest discover -s tests -p 'test_release.py' -v
+      - id: plan
+        run: |
+          python scripts/release.py --notes notes.md | tee -a "$GITHUB_OUTPUT"
+          if [ -f notes.md ]; then cat notes.md >> "$GITHUB_STEP_SUMMARY"; else echo "No release due." >> "$GITHUB_STEP_SUMMARY"; fi
+
   build:
+    needs: plan
+    if: needs.plan.outputs.release == 'true' || inputs.dry_run
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20.20.0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      # The Iosevka clone with its node_modules; build outputs excluded. compile_ skips the clone and still checks the commit.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .build/iosevka
+            !.build/iosevka/dist
+            !.build/iosevka/.build
+          key: iosevka-${{ runner.os }}-${{ hashFiles('tools/toolchain.lock.json', 'private-build-plans.toml') }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .build/jetbrains
+            .build/JetBrainsMono.zip
+          key: jetbrains-${{ hashFiles('tools/toolchain.lock.json') }}
       - run: sudo apt-get update && sudo apt-get install -y ttfautohint
       - run: python -m pip install -r tools/requirements.txt
-      - run: python -m unittest discover -s tests -p 'test_build.py' -v
+      - name: Set VERSION
+        if: needs.plan.outputs.version != ''
+        run: echo "$VERSION" > VERSION
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
       - run: python tools/build.py all --work-dir .build --jobs 4
-      - uses: actions/upload-artifact@v4
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python tools/check_fonts.py .build/fonts .build/dist/*.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: signal-mono
+          name: limen-mono
           path: |
             .build/dist/*.zip
             .build/dist/*.rb
-      - name: Attach to release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+          if-no-files-found: error
+
+  release:
+    needs: [plan, build]
+    if: needs.plan.outputs.release == 'true' && github.ref == 'refs/heads/main' && !inputs.dry_run
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.plan.outputs.tag }}
+      VERSION: ${{ needs.plan.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          files: |
-            .build/dist/*.zip
-            .build/dist/*.rb
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: limen-mono
+          path: dist
+      # Tag-only: VERSION and CHANGELOG.md go on a detached commit; only its tag is pushed, never main.
+      - name: Tag
+        run: |
+          python3 scripts/release.py --write --notes notes.md
+          test "$(cat VERSION)" = "$VERSION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --detach
+          git commit -am "chore(release): $VERSION"
+          git tag -a "$TAG" -m "Limen Mono $VERSION"
+          git push origin "refs/tags/$TAG"
+      - name: GitHub Release
+        run: gh release create "$TAG" --verify-tag --title "Limen Mono $VERSION" --notes-file notes.md dist/*.zip dist/*.rb
+      - name: Tap skipped
+        if: env.TAP_TOKEN == ''
+        run: echo "::notice::TAP_TOKEN is not set; dyriavin/homebrew-tap was not updated. Copy dist/*.rb from the release into its Casks/ by hand."
+      - name: Update tap
+        if: env.TAP_TOKEN != ''
+        run: |
+          git clone "https://x-access-token:${TAP_TOKEN}@github.com/dyriavin/homebrew-tap.git" tap
+          mkdir -p tap/Casks
+          cp dist/*.rb tap/Casks/
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks
+          git diff --cached --quiet && { echo "casks unchanged"; exit 0; }
+          git commit -m "font-limen-mono $VERSION"
+          git push origin HEAD

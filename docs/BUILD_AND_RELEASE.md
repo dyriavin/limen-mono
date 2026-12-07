@@ -81,11 +81,24 @@ LIMEN_BASE=<LimenMonoNL-Regular.ttf> LIMEN_JB=<JetBrainsMono-Regular.ttf> .venv/
 
 ## Release
 
-1. Bump `VERSION`, tag `vX.Y.Z`. `.github/workflows/build.yml` runs the build tests, builds all weights in both widths and attaches the three zips and the two casks (`*.rb`).
-2. Fonts install through casks in a tap repo, `dyriavin/homebrew-tap`: copy the generated `font-limen-mono.rb` and `font-limen-mono-term.rb` from the release into its `Casks/` folder. Version, sha256 and the font list are already filled in.
-3. `brew install --cask dyriavin/tap/font-limen-mono`.
+Releases are automatic and tag-only. `.github/workflows/build.yml` runs on every push to `main` (the default branch) and on manual dispatch:
 
-A submission to Homebrew's core cask repo needs a notable public project; not attempted.
+1. **plan** (contents: read): runs `test_build.py` and `test_release.py`, then `scripts/release.py` reads the Conventional Commits since the highest `v*` tag. `feat` bumps minor; `fix`, `perf`, `refactor` bump patch; `type!:` or a `BREAKING CHANGE:` footer bumps major, or minor while the version is 0.x. `docs`, `chore`, `ci`, `test`, `style`, `build` and non-conventional subjects release nothing. With no tag yet, the first releasable push ships `VERSION` (0.1.0) unchanged.
+2. **build** (only when a release is due, or on a dry run): writes the computed version to `VERSION`, builds all fonts, checks them with `tools/check_fonts.py` (ots) and uploads the three zips and two casks. The Iosevka clone with its `node_modules` and the JetBrains Mono download are cached, keyed on `tools/toolchain.lock.json` and `private-build-plans.toml`.
+3. **release** (only on `main`, not a dry run; the only job with contents: write): commits `VERSION` and the new `CHANGELOG.md` section on a detached commit, pushes only its tag `vX.Y.Z`, and runs `gh release create` with the zips and casks. `main` is never pushed, so no branch-protection bypass is needed and nothing re-triggers the workflow (pushes made with `GITHUB_TOKEN` start no workflows). The released `CHANGELOG.md` lives in each tag and in the release notes; the copy on `main` stays the seed.
+4. **tap**: with the `TAP_TOKEN` secret set, the casks are copied to `Casks/` in `dyriavin/homebrew-tap` and committed to its default branch; without it the step is skipped with a notice.
+
+Dry run: `gh workflow run build.yml --ref <branch> -f dry_run=true` computes the version and builds, without tag, release or tap. A concurrency group keeps releases from overlapping; dry runs run on their own.
+
+Local preview: `python3 scripts/release.py` prints `release=`, `version=`, `tag=`; `--notes FILE` writes the section.
+
+Owner setup:
+- Create `dyriavin/homebrew-tap` (with a default branch, e.g. an initial README).
+- Fine-grained PAT, resource owner `dyriavin`, repository access only `dyriavin/homebrew-tap`, permission Contents: Read and write (Metadata: read is implied). Save it in this repo as secret `TAP_TOKEN` (`gh secret set TAP_TOKEN -R dyriavin/limen-mono`).
+- Actions settings can stay at the default read-only token; the release job asks for contents: write itself.
+- If `main` gets branch protection or a ruleset later, nothing changes: only tags are pushed. A tag ruleset on `v*` would need `github-actions` as a bypass actor.
+
+Install: `brew install --cask dyriavin/tap/font-limen-mono`. A submission to Homebrew's core cask repo needs a notable public project; not attempted.
 
 ## README screenshots
 
