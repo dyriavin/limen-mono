@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use Limen Mono, please cite it as below."
+type: software
+title: "Limen Mono"
+abstract: "A programming typeface: Iosevka's letters with JetBrains Mono's ligatures and punctuation."
+authors:
+  - family-names: Dyriavin
+    given-names: Alexander
+repository-code: "https://github.com/dyriavin/limen-mono"
+url: "https://github.com/dyriavin/limen-mono"
+license: OFL-1.1
+keywords:
+  - font
+  - typeface
+  - monospace
+  - programming font
+  - ligatures
+references:
+  - type: software
+    title: Iosevka
+    authors:
+      - name: "Renzhi Li (Belleve Invis)"
+    repository-code: "https://github.com/be5invis/Iosevka"
+    license: OFL-1.1
+  - type: software
+    title: "JetBrains Mono"
+    authors:
+      - name: "The JetBrains Mono Project Authors"
+    repository-code: "https://github.com/JetBrains/JetBrainsMono"
+    license: OFL-1.1
+  - type: software
+    title: "Ioskeley Mono"
+    authors:
+      - family-names: Hatem
+        given-names: Ahmed
+    repository-code: "https://github.com/ahatem/IoskeleyMono"
+    license: OFL-1.1

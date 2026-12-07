@@ -1,4 +1,4 @@
-# What Signal Mono takes from JetBrains Mono (read by tools/transplant.py).
+# What Limen Mono takes from JetBrains Mono (read by tools/transplant.py).
 #
 # glyphs: single characters whose Iosevka drawing is replaced by JetBrains Mono's.
 # sequences: text that becomes a JetBrains Mono ligature. Each one is shaped with
