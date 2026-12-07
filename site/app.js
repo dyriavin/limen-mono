@@ -4,6 +4,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const root = document.documentElement;
 const q = new URLSearchParams(location.search);
+const shot = q.get("shot");
 
 // theme: dark first, light from the OS, the toggle wins and is remembered
 const themeBtn = $("#theme");
@@ -64,14 +65,16 @@ const RAMP = "rows.map((r) => r.id) != 0";
 const renderRamp = () => $("#ramp").innerHTML = WEIGHTS.map(([n, w]) =>
   '<div class="row" style="font-weight:' + w + '"><span class="lab"><b>' + n + "</b><span>" + w + (w === 400 ? " · drawn 450" : "") + "</span></span><span>" + esc(RAMP) + '</span><span class="i">' + esc(RAMP) + "</span></div>").join("");
 
+let renderLigs = () => {};
 // facts and ligatures from facts.json, written by site/subset.py from the real fonts
 fetch("facts.json").then((r) => r.json()).then((f) => {
   const fill = { version: f.version, glyphs: f.glyphs.toLocaleString("en"), cell: f.cell, cellCond: f.cellCond, ligCount: f.ligatures.sequences.length, glyphCount: [...f.ligatures.glyphs].length };
   for (const el of $$("[data-fact]")) if (el.dataset.fact in fill) el.textContent = (el.dataset.fact === "version" && el.closest(".kh") ? "v" : "") + fill[el.dataset.fact];
   const card = (before, after, cap, wide) =>
     '<div class="lig' + (wide ? " wide" : "") + '"><div class="pair"><span class="before">' + esc(before) + '</span><span class="after">' + esc(after) + '</span></div><div class="cap">' + cap + "</div></div>";
-  $("#ligs").innerHTML = f.ligatures.sequences.map((s) => card(s, s, "<span>plain " + esc(s) + "</span><span>ligature</span>")).join("") +
+  renderLigs = () => $("#ligs").innerHTML = f.ligatures.sequences.map((s) => card(s, s, "<span>plain " + esc(s) + "</span><span>ligature</span>")).join("") +
     card(f.ligatures.glyphs, f.ligatures.glyphs, "<span>Iosevka's drawings (Limen Mono NL)</span><span>JetBrains Mono's, in Limen Mono</span>", true);
+  if (shot || q.get("probe")) renderLigs(); else io.observe($("#ligs"));
   document.dispatchEvent(new Event("facts"));
 }).catch(() => { $("#ligs").textContent = "Could not load facts.json."; });
 
@@ -104,7 +107,7 @@ addEventListener("resize", () => $("#w-normal .cols").textContent && requestAnim
 // lazy: the ramp needs 16 faces and the widths panel the Cond face, so build them only when they come near
 const lazy = [["#ramp", renderRamp], ["#w-normal", () => { widths(); document.fonts.ready.then(widths); }]];
 const io = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); lazy.find(([s]) => $(s) === e.target)[1](); }
+  for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); (lazy.find(([s]) => $(s) === e.target)?.[1] ?? renderLigs)(); }
 }, { rootMargin: "800px 0px" });
 for (const [s] of lazy) io.observe($(s));
 
@@ -118,7 +121,6 @@ $("#t-lig").addEventListener("change", (e) => setT("feat", e.target.checked ? "n
 segmented($("#t-wdth"), (v) => setT("wdth", v));
 
 // capture mode for artwork/capture.mjs: ?shot=<name> shows one block; ?probe=1 reports fonts and heights
-const shot = q.get("shot");
 if (shot) {
   root.classList.add("shot");
   $('[data-shot="' + shot + '"]')?.classList.add("shown");
