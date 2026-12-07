@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Hero.png">
-    <img src="assets/readme/Hero-Light.png" alt="Limen Mono: the name in large type, the tagline, a specimen of letters and JetBrains Mono ligatures, and the family's numbers: 11,371 glyphs in Regular, 8 weights, 2 widths, 10 ligatures, 3 families, SIL OFL" width="100%">
+    <img src="assets/readme/Hero-Light.png" alt="Limen Mono: the name in large type, the tagline, a specimen of letters and JetBrains Mono ligatures, and the family's numbers: 11,436 glyphs in Regular, 8 weights, 2 widths, 75 ligatures, 3 families, SIL OFL" width="100%">
   </picture>
 </p>
 
@@ -43,9 +43,10 @@ Limen Mono is a free, open-source programming typeface. The letters are
 ## Features
 
 - **Three families:** Limen Mono for editors, Limen Mono Term for terminals, and Limen Mono NL for apps that cannot turn ligatures off.
+- **Limen Mono NF:** Limen Mono Term with every [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) icon (Powerline, Font Awesome, Material Design, Devicons, Octicons, Codicons and more), for Powerlevel10k, Starship and icon-aware `ls`. Same letters, ligatures and cell.
 - **Two widths:** Normal (600 units) and Cond, a condensed cut (540 units, 90%) that fits about 11% more columns in the same window. Cond installs as its own family, such as `Limen Mono Cond`.
 - **Eight weights,** Thin to ExtraBold, each with an italic: 32 styles per family and 96 font files in all.
-- **JetBrains Mono ligatures:** `-> => ==> --> ---> != !== !! == ===`, plus JetBrains' drawings of `! $ + ; ` { }`. Other sequences stay plain until you add them.
+- **JetBrains Mono ligatures,** 75 of them: arrows `-> => ==> --> <- <-- <== <=> <==> <-> ->> <<- =>> >- -< >>- -<< ~> <~ |> <| <|>`, comparisons `== === != !== =/= >= <= <>`, `&& || !! << >> <<< >>>`, assignments `:= ::= |= ||= /= ^= <<= >>=`, `:: ::: .. ... ..< ?. ?? ?:`, comments and markup `// /// /* /** */ <!-- </ /> </> ## ### ---`, and `++ -- ;; |- -| #{ #[ #( #? #_`. Plus JetBrains' drawings of `` ! $ + ; ` { } ~ ``. Nothing joins inside a longer run of one character (`====`, `////`), and other sequences stay plain until you add them.
 - **Easy to tell apart:** dotted zero, serifed `i`, `l` and `I`, open `6` and `9`, single-storey `g`.
 - **Latin and Cyrillic** in every style.
 - **SIL Open Font License 1.1.** Free to use, embed, modify and redistribute.
@@ -85,7 +86,7 @@ More on the site: **[dyriavin.github.io/limen-mono](https://dyriavin.github.io/l
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/Ligatures.png">
-    <img src="assets/readme/Ligatures-Light.png" alt="Every sequence in ligatures.toml, plain with ligatures off beside the JetBrains Mono ligature, plus the seven single glyphs taken from JetBrains Mono beside Iosevka's drawings" width="100%">
+    <img src="assets/readme/Ligatures-Light.png" alt="Every sequence in ligatures.toml, plain with ligatures off beside the JetBrains Mono ligature, plus the eight single glyphs taken from JetBrains Mono beside Iosevka's drawings" width="100%">
   </picture>
 </p>
 
@@ -122,12 +123,14 @@ If Homebrew refuses to load from an untrusted tap, run `brew trust dyriavin/tap`
 ```sh
 brew install --cask dyriavin/tap/font-limen-mono        # Limen Mono and Limen Mono Cond
 brew install --cask dyriavin/tap/font-limen-mono-term   # Limen Mono Term and Limen Mono Term Cond
+brew install --cask dyriavin/tap/font-limen-mono-nerd-font   # Limen Mono NF and Limen Mono NF Cond (icons)
 ```
 
 ### Manual
 
-Each release has three zips: `LimenMono-<version>.zip`, `LimenMonoTerm-<version>.zip` and `LimenMonoNL-<version>.zip`.
-Each holds 32 `.ttf` files (both widths, eight weights, upright and italic), the licence and a notice.
+Each release has four zips: `LimenMono-<version>.zip`, `LimenMonoTerm-<version>.zip`, `LimenMonoNL-<version>.zip`
+and `LimenMonoNF-<version>.zip`. Each holds 32 `.ttf` files (both widths, eight weights, upright and italic), the
+licence and a notice; Limen Mono NF's notice also lists every icon set and its licence.
 No release is published yet; until the first one, [build from source](#build-from-source).
 
 - **macOS:** open the `.ttf` files in Font Book and choose Install, or copy them to `~/Library/Fonts`.
@@ -138,7 +141,7 @@ Restart open apps so they see the new fonts.
 
 ### Editors and terminals
 
-Use the family name: `Limen Mono`, `Limen Mono Term` or `Limen Mono NL`. Add ` Cond` for the narrow width, for example `Limen Mono Term Cond`.
+Use the family name: `Limen Mono`, `Limen Mono Term`, `Limen Mono NL` or `Limen Mono NF`. Add ` Cond` for the narrow width, for example `Limen Mono Term Cond`.
 
 **VS Code / Cursor** (`settings.json`)
 
@@ -158,6 +161,7 @@ font-family = "Limen Mono Term"
 font-size = 14
 # narrower: font-family = "Limen Mono Term Cond"
 # no ligatures: font-feature = -calt
+# icons (Powerlevel10k, Starship): font-family = "Limen Mono NF"
 ```
 
 **Kitty** (`kitty.conf`)
@@ -169,6 +173,11 @@ italic_font      auto
 bold_italic_font auto
 font_size        14.0
 ```
+
+**Powerlevel10k / Oh My Zsh:** install Limen Mono NF, set it as the terminal font (Ghostty: `font-family = "Limen Mono NF"`;
+VS Code: `"terminal.integrated.fontFamily": "'Limen Mono NF'"`), restart the terminal and run `p10k configure`, so the
+wizard sees the icons and sizes its prompt to them. Limen Mono NF is the plain Nerd Font variant, not "Mono": each icon
+takes one cell and may overhang into the space after it, as in the MesloLGS NF that Powerlevel10k recommends.
 
 **iTerm2:** Settings → Profiles → Text → Font, pick Limen Mono Term. Tick "Use ligatures" to see them.
 
@@ -194,17 +203,23 @@ use Settings → Editor → Color Scheme → Console Font.
 **Change the list.** Which glyphs and sequences come from JetBrains Mono is set in one file, [`ligatures.toml`](./ligatures.toml):
 
 ```toml
-glyphs = "!$+;`{}"
-sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "==="]
+glyphs = "!$+;`{}~"
+sequences = [
+  # arrows
+  "->", "=>", "==>", "-->", "<-", "<--", "<==", "<=>", ...
+]
 ```
 
 - `glyphs`: single characters redrawn as JetBrains Mono draws them.
-- `sequences`: text that becomes a JetBrains Mono ligature. Any sequence JetBrains Mono ligates can be added; one it does not ligate is skipped with a warning. Longer sequences win over shorter ones.
+- `sequences`: text that becomes a JetBrains Mono ligature. Any sequence JetBrains Mono ligates can be added; one it does not ligate is skipped with a warning. Longer sequences win over shorter ones, and nothing joins inside a longer run of the same character. JetBrains Mono 2.304 has no ligature for `** += -= *= ~= =~ !~`, so those stay plain.
 
-To add `<=` and `|>`, append them and rebuild ([build from source](#build-from-source)):
+To add Haskell's `<$>` and `<*>`, append them and rebuild ([build from source](#build-from-source)):
 
 ```toml
-sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "===", "<=", "|>"]
+sequences = [
+  # ...
+  "<$>", "<*>",
+]
 ```
 
 ## Character set
@@ -221,7 +236,8 @@ sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "===", "
 
 1. **Compile.** [`tools/build.py`](./tools/build.py) runs Iosevka's own build at a pinned tag with [`private-build-plans.toml`](./private-build-plans.toml). That file holds the Ioskeley-derived letter forms, both widths and every weight, with Iosevka's ligatures switched off.
 2. **Transplant.** [`tools/transplant.py`](./tools/transplant.py) shapes each sequence in `ligatures.toml` with the matching weight of JetBrains Mono. It copies the resulting glyphs, scales them to Iosevka's cap height and cell width, and adds one `calt` rule per sequence. No glyph is drawn by hand.
-3. **Package.** The zips and Homebrew casks are written with the real sha256 of each zip.
+3. **Nerd Fonts.** Limen Mono Term is run through the official [Nerd Fonts patcher](https://github.com/ryanoasis/nerd-fonts) (Docker image pinned by digest, every icon set) and renamed Limen Mono NF.
+4. **Package.** The zips and Homebrew casks are written with the real sha256 of each zip.
 
 Exact tool versions are in [`tools/toolchain.lock.json`](./tools/toolchain.lock.json); the full steps and the release flow are in
 [docs/BUILD_AND_RELEASE.md](./docs/BUILD_AND_RELEASE.md).

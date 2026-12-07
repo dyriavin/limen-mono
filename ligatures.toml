@@ -3,11 +3,27 @@
 # glyphs: single characters whose Iosevka drawing is replaced by JetBrains Mono's.
 # sequences: text that becomes a JetBrains Mono ligature. Each one is shaped with
 #   JetBrains Mono itself, so any ligature JetBrains Mono has works; a sequence it
-#   doesn't ligate is skipped with a warning. Longer sequences win over shorter ones.
+#   doesn't ligate is skipped with a warning. Longer sequences win over shorter ones,
+#   and nothing joins inside a longer run of the same character ("====", "////").
 #
-# Extra sequences to try (append to the list below):
-#   "<=", ">=", "<-", "|>", "<>", "::", "&&", "||"
+# Not here because JetBrains Mono 2.304 does not ligate them: ** += -= *= ~= =~ !~
+# (and ..= &&= ---> only join their first characters, so "..", "&&" and "---" cover them).
 
-glyphs = "!$+;`{}"
+glyphs = "!$+;`{}~"
 
-sequences = ["->", "=>", "==>", "-->", "--->", "!=", "!==", "!!", "==", "==="]
+sequences = [
+  # arrows
+  "->", "=>", "==>", "-->", "<-", "<--", "<==", "<=>", "<==>", "<->", "->>", "<<-", "=>>", ">-", "-<", ">>-", "-<<", "~>", "<~", "|>", "<|", "<|>",
+  # comparison
+  "==", "===", "!=", "!==", "=/=", ">=", "<=", "<>",
+  # logic and bits
+  "&&", "||", "!!", "<<", ">>", "<<<", ">>>",
+  # assignment
+  ":=", "::=", "|=", "||=", "/=", "^=", "<<=", ">>=",
+  # scope, ranges, optionals
+  "::", ":::", "..", "...", "..<", "?.", "??", "?:",
+  # comments and markup
+  "//", "///", "/*", "/**", "*/", "<!--", "</", "/>", "</>", "##", "###", "---",
+  # increments and the rest
+  "++", "--", ";;", "|-", "-|", "#{", "#[", "#(", "#?", "#_",
+]

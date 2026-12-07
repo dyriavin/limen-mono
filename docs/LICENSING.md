@@ -50,6 +50,23 @@ All three are SIL OFL 1.1. None declares a Reserved Font Name (no "with Reserved
 
 `NOTICE` (written on `feat/naming`, shipped in every zip) audited: lists Iosevka, Ioskeley Mono and JetBrains Mono with copyright lines and URLs, states OFL 1.1 with the full text in LICENSE, no Reserved Font Names, no endorsement, and the Limen Mono copyright. Consistent with LICENSE and the upstream files; no changes needed.
 
+## Limen Mono NF icons
+
+Checked against the licence files inside the pinned `nerdfonts/patcher` image (`/nerd/src/glyphs/*`), each upstream repo's licence (GitHub API) and Nerd Fonts' `license-audit.md`:
+
+| Icon set | Licence | Note |
+|---|---|---|
+| Nerd Fonts patcher, Powerline Extra | MIT (Ryan L McIntyre) | |
+| Seti-UI, Devicons, Font Awesome Extension, Octicons, IEC Power Symbols, Powerline Symbols, Hack extra glyphs | MIT | the audit's "Free License" for Powerline Symbols is MIT upstream |
+| Font Awesome Free 6.5.1 | icons CC BY 4.0, font files OFL 1.1 with RFN "Font Awesome" | attribution and licence link in NOTICE |
+| Codicons | CC BY 4.0 (Microsoft) | attribution, licence link, and the note that icons were scaled |
+| Material Design Icons | Apache 2.0 (Pictogrammers) | licence text in NOTICE; upstream has no NOTICE file to carry |
+| Pomicons | OFL 1.1 with RFN "Pomicons" | |
+| Weather Icons | OFL 1.1 | upstream's copyright line is the unfilled OFL template |
+| Font Logos | the Unlicense (the audit says "unlicensed") | the logos are trademarks of their owners |
+
+Every set may be redistributed inside a font. No family name uses a Reserved Font Name. Limen Mono NF is a font under OFL 1.1 that contains icons under these licences, like Nerd Fonts' own releases; its zip's `NOTICE` (`packaging/nerd-font/NOTICE`) lists each set with its copyright line and carries the MIT and Apache 2.0 texts, and `LICENSE` carries OFL 1.1.
+
 ## Name search
 
 ### "Signal Mono" (the working name): collision, dropped

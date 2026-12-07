@@ -105,8 +105,21 @@ def add_calt(base, sequences):
             cache[(a, b)] = add(_lookup(1, [st]))
         return cache[(a, b)]
 
+    def ignore(ins, backtrack, lookahead):
+        """A rule that matches and substitutes nothing: like a feature file's `ignore sub`, it uses up the
+        position so no shorter sequence starts there."""
+        st = ot.ChainContextSubst()
+        st.Format = 3
+        st.BacktrackCoverage, st.BacktrackGlyphCount = [coverage(g) for g in backtrack], len(backtrack)
+        st.LookAheadCoverage, st.LookAheadGlyphCount = [coverage(g) for g in lookahead], len(lookahead)
+        st.InputCoverage, st.InputGlyphCount = [coverage(g) for g in ins], len(ins)
+        st.SubstLookupRecord, st.SubstCount = [], 0
+        return st
+
     subtables = []
     for ins in sorted(sequences, key=len, reverse=True):  # longest match first
+        # inside a longer run of the same character ("====", "!!!", "////") nothing joins, as in JetBrains Mono
+        subtables += [ignore(ins, [ins[0]], []), ignore(ins, [], [ins[-1]])]
         st = ot.ChainContextSubst()
         st.Format = 3
         st.BacktrackCoverage, st.BacktrackGlyphCount = [], 0
@@ -186,6 +199,10 @@ def set_names(font, family):
     names.update(CREDITS)
     if family.endswith(" NL"):  # NL takes nothing from JetBrains Mono
         names[10] = "Limen Mono NL: Limen Mono's letters without ligatures. A Modified Version of Iosevka under OFL 1.1."
+    if family.endswith(" NF"):  # the icons come under their own licences
+        names[0] += "; Ryan L McIntyre and the icon authors (Nerd Fonts icons, see NOTICE)"
+        names[10] = ("Limen Mono NF: Limen Mono Term with the Nerd Fonts icons. A Modified Version of Iosevka and "
+                     "JetBrains Mono under OFL 1.1; the icons' licences are listed in NOTICE.")
     names[5] = f"Version {VERSION}"  # Limen Mono's version, not Iosevka's
     names[3] = f"{names[6]};{VERSION}"
     table.names = [r for r in table.names if r.nameID not in (*names, 16, 17, 18, 21, 22)]
