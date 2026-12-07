@@ -102,7 +102,7 @@ Install: `brew install --cask dyriavin/tap/font-limen-mono`. A submission to Hom
 
 ## README screenshots
 
-`artwork/readme.html` renders six views (`code`, `compare`, `glyphs`, `weights`, `widths`, `terminal`) from `.build/fonts/LimenMonoTerm-*.ttf`; a missing font file falls back to monospace. `node artwork/capture.mjs [view ...]` writes `assets/readme/<View>.png` and `<View>-Light.png`. Run it after a full build, since `weights` and `widths` need every style. The terminal view is an HTML rendering, not a capture of a real terminal.
+The README images are blocks of the site in `site/`. `python site/subset.py .build/fonts` writes the woff2 subsets, `site/fonts.css` and `site/facts.json` from the built fonts and stops if any ligature in `ligatures.toml` shapes differently in a subset. `node artwork/capture.mjs [view ...]` serves `site/` locally and writes `assets/readme/<View>.png` and `<View>-Light.png` (views: `hero`, `editor`, `terminal`, `diff`, `logs`, `ligatures`, `ambiguous`, `weights`, `widths`); it fails if any font face does not load. The scenes are HTML renderings, not captures of real apps.
 
 ## Verified
 

@@ -1,0 +1,43 @@
+/* Written by site/subset.py. "Web" family names, so an installed copy can never stand in. */
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-Thin.woff2") format("woff2");font-weight:100;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-ThinItalic.woff2") format("woff2");font-weight:100;font-style:italic;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-ExtraLight.woff2") format("woff2");font-weight:200;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-ExtraLightItalic.woff2") format("woff2");font-weight:200;font-style:italic;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-LightItalic.woff2") format("woff2");font-weight:300;font-style:italic;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-MediumItalic.woff2") format("woff2");font-weight:500;font-style:italic;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-SemiBoldItalic.woff2") format("woff2");font-weight:600;font-style:italic;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-BoldItalic.woff2") format("woff2");font-weight:700;font-style:italic;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMono-ExtraBoldItalic.woff2") format("woff2");font-weight:800;font-style:italic;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-Thin.woff2") format("woff2");font-weight:100;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-ThinItalic.woff2") format("woff2");font-weight:100;font-style:italic;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-ExtraLight.woff2") format("woff2");font-weight:200;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-ExtraLightItalic.woff2") format("woff2");font-weight:200;font-style:italic;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-LightItalic.woff2") format("woff2");font-weight:300;font-style:italic;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-MediumItalic.woff2") format("woff2");font-weight:500;font-style:italic;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-SemiBoldItalic.woff2") format("woff2");font-weight:600;font-style:italic;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-BoldItalic.woff2") format("woff2");font-weight:700;font-style:italic;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Web";src:url("fonts/LimenMonoCond-ExtraBoldItalic.woff2") format("woff2");font-weight:800;font-style:italic;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono NL Web";src:url("fonts/LimenMonoNL-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Term Web";src:url("fonts/LimenMonoTerm-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Term Web";src:url("fonts/LimenMonoTerm-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Term Web";src:url("fonts/LimenMonoTerm-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Term Web";src:url("fonts/LimenMonoTerm-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Limen Mono Term Web";src:url("fonts/LimenMonoTermCond-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Term Web";src:url("fonts/LimenMonoTermCond-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Term Web";src:url("fonts/LimenMonoTermCond-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Limen Mono Term Web";src:url("fonts/LimenMonoTermCond-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-stretch:90%;font-display:swap}
+@font-face{font-family:"Inter Web";src:url("fonts/InterVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
